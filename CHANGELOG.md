@@ -3,6 +3,8 @@
 ## [Unreleased]
 - The HUD sample has a B `HHKeyHint` beside the bag button, which sinks while the button is held,
   standing in for the key; the sample still needs neither input system.
+- The Settings sample's Video tab has an Advanced `HHFoldout`, closed at first, of Vsync and
+  Field of view, saved and reverted with the rest.
 - `HHKeyHint`: a key cap for input prompts ("Press [E] to open"), with `key` and a `pressed`
   state a game sets while the key is held, which sinks the cap.
 - `HHFoldout`: a section of settings that opens and closes under a bold header, its arrow
