@@ -1,6 +1,8 @@
 # Changelog
 
 ## [Unreleased]
+- `Tools~/lint.mjs` lints every tracked text file, and runs in the contract's quick tier, which now
+  leaves the planted cases to the full tier.
 - HUD sample: the health and lives sit in a Player `HHCard`, on the card's surface rather than the scene.
 - `Tools~/check.mjs` fails when GOAL.md's Numbers rows for controls, tokens and contrast pairs
   disagree with what it counts.

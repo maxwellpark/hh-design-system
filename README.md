@@ -62,6 +62,9 @@ controls · `HHButton`, `HHProgressBar`, `HHToggle`, `HHSlider`, `HHDropdown` an
   - a focusable control with no `:focus` or `:disabled` rule, or one the gallery never disables;
   - a listed sample without a README, or with a script its README doesn't name.
   `node Tools~/check.test.mjs` tests the check itself.
+- `node Tools~/lint.mjs` fails on trailing whitespace, tabs, a missing final newline, CRLF and em
+  dashes in any tracked text file (Unity's `.meta` files and GDScript keep their own style).
+  `node --test Tools~/lint.test.mjs` tests it.
 - `bash Tools~/unity-compile.sh` compiles every committed asmdef, following its references,
   platforms and define constraints, plus each sample, with Unity's own compiler and UI Toolkit
   source generators, warnings as errors; runtime code is built for the editor and for a player.
