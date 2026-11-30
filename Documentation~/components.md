@@ -88,7 +88,7 @@ A labelled progress bar, or with `indeterminate` a band sliding across the track
 <hh:HHProgressBar title="Connecting" indeterminate="true" />
 ```
 
-- **Classes:** `.hh-progress-bar`, `.hh-progress-bar--violet`, `.hh-progress-bar--pink`, `.hh-progress-bar--peach`, `.hh-progress-bar--indeterminate`, `.hh-progress-bar__band`
+- **Classes:** `.hh-progress-bar`, `.hh-progress-bar--violet`, `.hh-progress-bar--pink`, `.hh-progress-bar--peach`, `.hh-progress-bar--indeterminate`, `.hh-progress-bar__band-host`, `.hh-progress-bar__band`
 - **Attributes:**
   - `tone` (HHTone, default Teal): The fill colour, and the band's.
   - `indeterminate` (bool, default false): Hides the value's fill and slides a band across the track, once every 1.4 seconds; reduced motion holds it in the middle.
