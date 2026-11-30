@@ -78,6 +78,22 @@ A count or dot pinned to something that needs attention. Extends `Label`.
 - **States:** No interactive states. Tone and dot are classes.
 - **Tokens:** `--hh-color-bg`, `--hh-color-peach`, `--hh-color-pink`, `--hh-color-teal`, `--hh-color-violet-light`, `--hh-font-size-sm`, `--hh-space-1`
 
+## HHKeyHint
+
+A key cap for input prompts in a HUD ("Press [E] to open"). A game sets `Pressed` while the key is held and the cap sinks. It ignores the pointer and doesn't take focus. Extends `Label`.
+
+```xml
+<hh:HHKeyHint key="E" />
+<hh:HHKeyHint key="Space" pressed="true" />
+```
+
+- **Classes:** `.hh-key-hint`, `.hh-key-hint--pressed`
+- **Attributes:**
+  - `key` (string, default empty): The key's name on the cap; the label's `text` by another name.
+  - `pressed` (bool, default false): Sinks the cap onto its foot and fills it violet-ghost, while the key is held.
+- **States:** No interactive states. Pressed is a class a game sets.
+- **Tokens:** `--hh-color-bg`, `--hh-color-text`, `--hh-color-violet`, `--hh-color-violet-ghost`, `--hh-color-violet-light`, `--hh-font-size-sm`, `--hh-radius-sm`, `--hh-space-1`
+
 ## HHProgressBar
 
 A labelled progress bar, or with `indeterminate` a band sliding across the track for loading with no known end. Extends `ProgressBar`.

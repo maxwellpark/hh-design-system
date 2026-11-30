@@ -180,3 +180,7 @@
   is the one tab stop a foldout has, and Unity's arrow image is expected to turn when it opens
   (unverified until it runs). To change:
   the `.hh-foldout` rules in `hh-components.uss`.
+- Default 2026-11-30 [needs-review]: a pressed `HHKeyHint` sinks onto its foot and fills violet-ghost
+  under a violet edge, not solid violet. Why: white on solid violet is about 4:1, under the 4.5 its
+  bold 12px text needs. The cap has no fixed height, so large text grows it. To change: the
+  `.hh-key-hint` rules in `hh-components.uss` and their pairs in `Tools~/contrast.json`.
