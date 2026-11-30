@@ -22,7 +22,7 @@ namespace HootonHeroics.DesignSystem
             Key = key;
         }
 
-        /// The key's name on the cap, the label's text by another name.
+        /// The key's name on the cap, the label's text by another name; in UXML, key wins over text if both are set.
         [UxmlAttribute]
         public string Key
         {

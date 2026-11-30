@@ -11,7 +11,7 @@ needs a licence (Blocked on owner).
 | It carries `.hh-key-hint`, shows its key, and takes neither focus nor the pointer | `KeyHintTests.KeyHintCarriesItsClassShowsItsKeyAndTakesNoInput` | | written, not run |
 | `Pressed` adds and removes `.hh-key-hint--pressed` | `KeyHintTests.PressedSinksTheCapAndReleasingRestoresIt` | | written, not run |
 | UXML sets `key` and `pressed` | `KeyHintTests.UxmlKeyAndPressedApply` | | written, not run |
-| The text meets 4.5:1 on the cap, resting and pressed, and the edge 3:1 on a card, in both themes | `check.mjs`'s contrast pairs | pass | verified |
+| The text meets 4.5:1 on the cap, resting and pressed, and the edge 3:1 on a card and on a bare HUD's bg, in both themes | `check.mjs`'s contrast pairs | pass | verified |
 | As a `Label` it needs no focus or disabled rule | `check.mjs`'s focus check (`Label` is an unfocusable base) | pass | verified |
 | The reference lists it, both classes and both attributes | `check.mjs`'s reference check | pass | verified |
 | It looks like a key cap, and pressing doesn't move the prompt beside it | | | unverified |
