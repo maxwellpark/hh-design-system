@@ -9,6 +9,17 @@ asmdef with Unity 6000.0.85f2's own compiler and source generators; it doesn't i
 since the editor won't open a project without a licence. "Tests written" items are also held by `check.mjs`'s reference check,
 which fails on a control with no EditMode test.
 
+1. Settings sample's Advanced section: an `HHFoldout` titled Advanced on the Video tab, closed by
+   default, holding Vsync (an `HHToggle`) and Field of view (an `HHSlider`, 60 to 110, shown as a
+   number), both in the `Settings` struct, `Current` and `Revert`, and named in the sample's
+   README. Check: `check.mjs`'s sample table requires `HHFoldout` for Settings, with a planted
+   "drops a control fails" case, and the gate builds the sample.
+
+2. HUD sample's key prompt: an `HHKeyHint` reading B beside the bag button ("[B] Bag"), which sinks
+   while the button is held, standing in for the key so the sample still needs neither input
+   system; named in the README. Check: the sample table requires `HHKeyHint` for the HUD, with a
+   planted case, and the gate builds the sample.
+
 ## Blocked on owner
 
 - A transparent studio mark. `Brand~/hh-logo.png` (and the website's copy) is opaque on a ground darker than `color.bg`, so a faint square shows around it on the splash. Needs the owner's art: a cut-out of the mark, or a decision to match the field to it.
