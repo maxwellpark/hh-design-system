@@ -45,20 +45,22 @@ public class PauseMenu : MonoBehaviour
         quit.style.marginTop = 8;
         quit.Confirmed += () => toasts.Show("Quit chosen: a game would load its title scene here", HHToastTone.Warning);
         card.Add(quit);
-        // Cancel (Escape, or a pad's back button) goes to the focused element and bubbles here, under either input
-        // system. During a hold it only lets go, so cancel can never be what quits; otherwise it resumes
-        card.RegisterCallback<NavigationCancelEvent>(evt =>
-        {
-            evt.StopPropagation();
-            if (quit.IsHolding)
-            {
-                quit.Release();
-                return;
-            }
-            Resume();
-        });
+        card.RegisterCallback<NavigationCancelEvent>(OnCancel);
         menu = card;
         return card;
+    }
+
+    // Cancel (Escape, or a pad's back button) goes to the focused element and bubbles here, under either input
+    // system. During a hold it only lets go, so cancel can never be what quits; otherwise it resumes
+    private void OnCancel(NavigationCancelEvent evt)
+    {
+        evt.StopPropagation();
+        if (quit.IsHolding)
+        {
+            quit.Release();
+            return;
+        }
+        Resume();
     }
 
     // Resume with a static Esc cap after it, naming the cancel key; Resume stays the button focus lands on
@@ -67,8 +69,9 @@ public class PauseMenu : MonoBehaviour
         var row = new VisualElement();
         row.style.flexDirection = FlexDirection.Row;
         row.style.alignItems = Align.Center;
-        row.style.marginTop = 8;
         resume = new HHButton(Resume) { text = "Resume" };
+        // The button owns the gap above it, as MenuButton's do, so the menu's spacing stays even
+        resume.style.marginTop = 8;
         resume.style.flexGrow = 1;
         var esc = new HHKeyHint("Esc");
         esc.style.marginLeft = 8;
