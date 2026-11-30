@@ -93,6 +93,7 @@ namespace HootonHeroics.DesignSystem.Editor
             progress.Add(new HHProgressBar { title = "Loading", value = 40 });
             progress.Add(new HHProgressBar { title = "Health", value = 70, Tone = HHTone.Pink });
             progress.Add(new HHSegmentedBar { Segments = 5, Filled = 3, Tone = HHTone.Peach });
+            progress.Add(new HHProgressBar { title = "Connecting", Indeterminate = true, Tone = HHTone.Violet });
 
             var form = Section(scroll, "Form controls");
             form.style.flexDirection = FlexDirection.Column;
