@@ -152,6 +152,10 @@ const cases = [
     const p = join(d, "Samples~/PauseMenu/PauseMenu.cs");
     writeFileSync(p, readFileSync(p, "utf8").replace(/HHHoldButton/g, "Button"));
   }, 1, /PauseMenu\.cs: doesn't use HHHoldButton/],
+  ["the pause menu sample dropping its key hint fails", (d) => {
+    const p = join(d, "Samples~/PauseMenu/PauseMenu.cs");
+    writeFileSync(p, readFileSync(p, "utf8").replace(/HHKeyHint/g, "Label"));
+  }, 1, /PauseMenu\.cs: doesn't use HHKeyHint/],
   ["the HUD sample dropping its card fails", (d) => {
     const p = join(d, "Samples~/HUD/HudOverlay.cs");
     writeFileSync(p, readFileSync(p, "utf8").replace("new HHCard { Title = PlayerName }", "new VisualElement()"));
