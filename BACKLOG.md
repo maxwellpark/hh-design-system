@@ -16,6 +16,15 @@ which fails on a control with no EditMode test.
    pairs cover the band. Check: EditMode tests written, not run, for the band's position and the
    reduced-motion hold; the reference attribute; the compile gate.
 
+1. `HHFoldout`: Unity's `Foldout`, styled, for grouping settings into sections that open and
+   close (Advanced, Accessibility). Its header toggle takes focus, so it needs focus and disabled
+   rules, a disabled gallery instance and the gallery test's list. Check: its test, gallery and
+   reference sections, contrast pairs for the header and its arrow, and the compile gate.
+
+2. `HHKeyHint`: a key cap label for input prompts in a HUD ("Press [E] to open"), with a `key`
+   attribute and a pressed state a game can set while the key is held. Not focusable. Check: its
+   test, gallery and reference sections, contrast pairs for the cap's text and edge, and the gate.
+
 ## Blocked on owner
 
 - A transparent studio mark. `Brand~/hh-logo.png` (and the website's copy) is opaque on a ground darker than `color.bg`, so a faint square shows around it on the splash. Needs the owner's art: a cut-out of the mark, or a decision to match the field to it.
