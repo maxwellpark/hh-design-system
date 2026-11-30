@@ -9,7 +9,7 @@ editor won't open a project without a licence (Blocked on owner).
 |---|---|---|---|
 | The sample builds with the cancel handler and the Esc cap, editor and player | the compile gate | 20 of 20 | verified |
 | The sample uses `HHKeyHint`, and dropping it fails the check | `check.mjs`'s sample table; the planted case "the pause menu sample dropping its key hint fails" | pass | verified |
-| Cancel reaches the menu: `NavigationCancelEvent` bubbles, goes to the focused element, and comes from the Cancel axis under the Input Manager and the UI/Cancel action under the Input System | Unity 6000.0's `NavigationEventBase`, `DefaultEventSystem.SendFocusBasedEvent`, `LegacyInputProcessor` and `InputForUIProcessor`, read from the IL | | verified by reading, not run |
+| Cancel reaches the menu: `NavigationCancelEvent` bubbles, goes to the focused element, and comes from the Cancel button under the Input Manager; under the Input System, `InputForUIProcessor` sends a cancel navigation event the same way, though which action feeds it (the package's UI actions) wasn't read | Unity 6000.0's `NavigationEventBase`, `DefaultEventSystem.SendFocusBasedEvent`, `LegacyInputProcessor` and `InputForUIProcessor`, read from the IL | | verified by reading, not run |
 | During a hold, cancel only releases it; otherwise it resumes; `Resume` releases any hold | `PauseMenu.BuildMenu` and `Resume` | | verified by reading |
 | A key or pointer still held after a cancel can't restart the hold until it's let go | `HHHoldButton.OnKeyDown` (`holdKey` stays set until key up) and `OnPointerDown` (`holdPointer` until pointer up) | | verified by reading |
 | Resume and the Esc cap sit in one row, Resume taking the width, and focus still lands on Resume | | | unverified |
