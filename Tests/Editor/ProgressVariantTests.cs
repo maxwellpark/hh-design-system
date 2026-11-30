@@ -70,5 +70,47 @@ namespace HootonHeroics.DesignSystem.Tests
             Assert.That(health.ClassListContains(HHSegmentedBar.PinkUssClassName), Is.True);
             Assert.That(root.Q<HHSegmentedBar>("ammo").Filled, Is.EqualTo(8));
         }
+
+        [Test]
+        public void TheBandEntersFromTheLeftAndLeavesOnTheRight()
+        {
+            Assert.That(HHProgressBar.BandLeftPercent(0f), Is.EqualTo(-HHProgressBar.BandPercent).Within(0.001f));
+            Assert.That(HHProgressBar.BandLeftPercent(0.5f), Is.EqualTo(35f).Within(0.001f));
+            Assert.That(HHProgressBar.BandLeftPercent(1.5f), Is.EqualTo(35f).Within(0.001f), "phases wrap");
+        }
+
+        [Test]
+        public void IndeterminateSwapsTheFillForTheBandAndMovesIt()
+        {
+            var bar = new HHProgressBar();
+            var host = bar.Band.parent;
+            Assert.That(host.ClassListContains(HHProgressBar.BandHostUssClassName), Is.True);
+            Assert.That(host.parent.ClassListContains(AbstractProgressBar.backgroundUssClassName), Is.True);
+            Assert.That(host.Q(className: AbstractProgressBar.titleContainerUssClassName), Is.Null, "the clipping host holds only the band, never the title");
+
+            bar.AdvanceBand(0.7f);
+            Assert.That(bar.Phase, Is.EqualTo(0f), "a bar showing its value doesn't move the band");
+
+            bar.Indeterminate = true;
+            Assert.That(bar.ClassListContains(HHProgressBar.IndeterminateUssClassName), Is.True);
+            bar.AdvanceBand(HHProgressBar.CycleSeconds / 2f);
+            Assert.That(bar.Phase, Is.EqualTo(0.5f).Within(0.001f));
+            bar.AdvanceBand(HHProgressBar.CycleSeconds);
+            Assert.That(bar.Phase, Is.EqualTo(0.5f).Within(0.001f), "a whole cycle comes back round");
+        }
+
+        [Test]
+        public void ReducedMotionHoldsTheBandInTheMiddle()
+        {
+            var root = new VisualElement();
+            var bar = new HHProgressBar { Indeterminate = true };
+            root.Add(bar);
+            HHAccessibility.SetReducedMotion(root, true);
+
+            bar.AdvanceBand(0.3f);
+            Assert.That(bar.Phase, Is.EqualTo(0.5f));
+            bar.AdvanceBand(0.9f);
+            Assert.That(bar.Phase, Is.EqualTo(0.5f));
+        }
     }
 }
