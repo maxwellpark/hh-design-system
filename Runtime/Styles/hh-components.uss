@@ -389,6 +389,32 @@
     border-radius: 4px;
 }
 
+/* A key cap: bg with a violet-light edge and a thicker foot, so it reads as a key standing up. Pressed, it sinks onto
+   its foot (the margin keeps its height, so the prompt beside it doesn't move) and fills violet-ghost under a violet
+   edge. White on solid violet is under 4.5:1, which is why the pressed fill is the ghost. No fixed height, so large
+   text grows the cap */
+.hh-key-hint {
+    min-width: 24px;
+    margin: 0 var(--hh-space-1);
+    padding: 2px 6px;
+    background-color: var(--hh-color-bg);
+    border-width: 2px;
+    border-bottom-width: 4px;
+    border-color: var(--hh-color-violet-light);
+    border-radius: var(--hh-radius-sm);
+    color: var(--hh-color-text);
+    font-size: var(--hh-font-size-sm);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.hh-key-hint.hh-key-hint--pressed {
+    margin-top: 2px;
+    border-bottom-width: 2px;
+    background-color: var(--hh-color-violet-ghost);
+    border-color: var(--hh-color-violet);
+}
+
 /* The dialog is its own scrim, covering its parent; it shows only while open */
 .hh-dialog {
     position: absolute;
