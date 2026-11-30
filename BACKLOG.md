@@ -9,15 +9,6 @@ asmdef with Unity 6000.0.85f2's own compiler and source generators; it doesn't i
 since the editor won't open a project without a licence. "Tests written" items are also held by `check.mjs`'s reference check,
 which fails on a control with no EditMode test.
 
-1. HUD sample's key prompt: an `HHKeyHint` with `Key = "B"` beside the bag button, the two in a
-   small row of their own so the top bar's spacing holds. The cap sinks while the button is held
-   (`PointerDownEvent` and `PointerUpEvent` on the button, cleared on `PointerCaptureOutEvent` so a
-   cancelled press doesn't leave it sunk), standing in for the key, so the sample still needs
-   neither input system; keyboard and pad submit don't sink it. The README describes it. Check:
-   the sample table requires `HHKeyHint` for the HUD, with a planted "the HUD sample dropping its
-   key hint fails" case; a CHANGELOG line, an acceptance pack, GOAL.md's Check cases row (two
-   new cases in all), and the gate.
-
 ## Blocked on owner
 
 - A transparent studio mark. `Brand~/hh-logo.png` (and the website's copy) is opaque on a ground darker than `color.bg`, so a faint square shows around it on the splash. Needs the owner's art: a cut-out of the mark, or a decision to match the field to it.
@@ -55,6 +46,7 @@ which fails on a control with no EditMode test.
 
 ## Done
 
+- 2026-11-30: HUD sample's key prompt: a B `HHKeyHint` beside the bag button, in a row of their own, sinking while the button holds the pointer (its capture and capture-out, so only a press Clickable acts on sinks it); the sample table requires `HHKeyHint`, with a planted case (branch `max/hud-key-hint`).
 - 2026-11-30: Settings sample's Advanced section: an `HHFoldout` on the Video tab, closed at first, of Vsync and Field of view, in the `Settings` struct with saved defaults, `Current` and `Revert`; the sample table requires `HHFoldout`, with a planted case (branch `max/settings-advanced`).
 - 2026-11-30: `HHKeyHint`: a key cap for HUD input prompts with `key` and a `pressed` state that sinks it; tests, gallery (resting and pressed), reference, six contrast pairs (branch `max/key-hint`).
 - 2026-11-30: `HHFoldout`: a settings section that opens and closes, its header taking the focus ring; tests, gallery (in the form, closed, and disabled), reference, three contrast pairs, and `Foldout` added to the focus check's focusable bases (branch `max/foldout`).
