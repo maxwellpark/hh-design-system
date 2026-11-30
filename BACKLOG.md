@@ -9,6 +9,23 @@ asmdef with Unity 6000.0.85f2's own compiler and source generators; it doesn't i
 since the editor won't open a project without a licence. "Tests written" items are also held by `check.mjs`'s reference check,
 which fails on a control with no EditMode test.
 
+1. Settings sample's Advanced section: an `HHFoldout` titled Advanced on the Video tab, set closed
+   (`value = false`, since a Foldout starts open), holding Vsync (an `HHToggle`) and Field of view
+   (an `HHSlider`, 60 to 110, `ShowValue` with `HHSliderValueFormat.Number`). Both are in the
+   `Settings` struct with real saved defaults (on, 90), in `Current` and `Revert`; the foldout's
+   open state isn't a setting. The README describes the section. Check: the sample table requires
+   `HHFoldout` for Settings, with a planted "the settings sample dropping the foldout fails" case;
+   a CHANGELOG line, an acceptance pack, and the gate builds the sample.
+
+2. HUD sample's key prompt: an `HHKeyHint` with `Key = "B"` beside the bag button, the two in a
+   small row of their own so the top bar's spacing holds. The cap sinks while the button is held
+   (`PointerDownEvent` and `PointerUpEvent` on the button, cleared on `PointerCaptureOutEvent` so a
+   cancelled press doesn't leave it sunk), standing in for the key, so the sample still needs
+   neither input system; keyboard and pad submit don't sink it. The README describes it. Check:
+   the sample table requires `HHKeyHint` for the HUD, with a planted "the HUD sample dropping its
+   key hint fails" case; a CHANGELOG line, an acceptance pack, GOAL.md's Check cases row (two
+   new cases in all), and the gate.
+
 ## Blocked on owner
 
 - A transparent studio mark. `Brand~/hh-logo.png` (and the website's copy) is opaque on a ground darker than `color.bg`, so a faint square shows around it on the splash. Needs the owner's art: a cut-out of the mark, or a decision to match the field to it.
