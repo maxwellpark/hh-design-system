@@ -9,17 +9,6 @@ asmdef with Unity 6000.0.85f2's own compiler and source generators; it doesn't i
 since the editor won't open a project without a licence. "Tests written" items are also held by `check.mjs`'s reference check,
 which fails on a control with no EditMode test.
 
-1. Pause menu closes on cancel: while focus is in the open menu, UI Toolkit's
-   `NavigationCancelEvent` (Escape, or a pad's back button, under either input system) resumes, as
-   Resume does, returning focus to Pause; with the menu closed it does nothing. During a Hold to
-   quit hold, cancel only releases the hold (`quit.Release()`, propagation stopped), handled in the
-   sample since `HHHoldButton` doesn't take cancel, and `Resume` releases a hold too, so a hold
-   started through `Begin()` can't quit from a hidden menu. A static Esc `HHKeyHint` sits after
-   Resume in a row of its own, Resume still the focus target. The README says all this, and
-   `decisions.md` records the hold rule. Check: the sample table requires `HHKeyHint` for
-   PauseMenu, with a planted "the pause menu sample dropping its key hint fails" case; GOAL.md's
-   Check cases row (119/119); a CHANGELOG line, an acceptance pack (delivery verified by reading the
-   IL, nothing run), and the gate.
 
 ## Blocked on owner
 
@@ -58,6 +47,7 @@ which fails on a control with no EditMode test.
 
 ## Done
 
+- 2026-11-30: pause menu cancel: `NavigationCancelEvent` on the open menu resumes, or during a Hold to quit hold only releases it, and `Resume` releases any hold; a static Esc `HHKeyHint` after Resume; the sample table requires `HHKeyHint` for PauseMenu, with a planted case (branch `max/pause-cancel`).
 - 2026-11-30: HUD sample's key prompt: a B `HHKeyHint` beside the bag button, in a row of their own, sinking while the button holds the pointer (its capture and capture-out, so only a press Clickable acts on sinks it); the sample table requires `HHKeyHint`, with a planted case (branch `max/hud-key-hint`).
 - 2026-11-30: Settings sample's Advanced section: an `HHFoldout` on the Video tab, closed at first, of Vsync and Field of view, in the `Settings` struct with saved defaults, `Current` and `Revert`; the sample table requires `HHFoldout`, with a planted case (branch `max/settings-advanced`).
 - 2026-11-30: `HHKeyHint`: a key cap for HUD input prompts with `key` and a `pressed` state that sinks it; tests, gallery (resting and pressed), reference, six contrast pairs (branch `max/key-hint`).

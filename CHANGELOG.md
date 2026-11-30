@@ -1,6 +1,8 @@
 # Changelog
 
 ## [Unreleased]
+- The Pause menu sample closes on cancel (Escape, or a pad's back button), with an Esc
+  `HHKeyHint` beside Resume; during a Hold to quit hold, cancel only lets go of the hold.
 - The HUD sample has a B `HHKeyHint` beside the bag button, which sinks while the button is held,
   standing in for the key; the sample still needs neither input system.
 - The Settings sample's Video tab has an Advanced `HHFoldout`, closed at first, of Vsync and
