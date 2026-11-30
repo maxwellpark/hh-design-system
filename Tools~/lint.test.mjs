@@ -34,7 +34,7 @@ for (const [name, files, message] of [
   ["a tab fails", { "a.uss": ".a {\n\tcolor: red;\n}\n" }, /a\.uss:2: a tab/],
   ["a missing final newline fails", { "a.md": "# A" }, /a\.md: no final newline/],
   ["CRLF fails", { "a.cs": "class A { }\r\n" }, /a\.cs: CRLF line endings/],
-  ["an em dash fails", { "a.md": "one — two\n" }, /a\.md:1: an em dash/],
+  ["an em dash fails", { "a.md": "one \u2014 two\n" }, /a\.md:1: an em dash/],
 ]) {
   test(name, () => {
     const { code, out } = run(files);
