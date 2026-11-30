@@ -15,10 +15,11 @@ open a project without a licence (Blocked on owner).
 
 ## Behaviour transcript
 
-`node Tools~/check.test.mjs`:
+`node Tools~/check.mjs` (last line), `node Tools~/check.test.mjs`:
 
 ```
-117/117 passed
+76 .meta files ok, 32 tokens match HHTheme, 144 contrast pairs checked across 2 theme(s), 21 controls referenced, 23 types in the component reference
+118/118 passed
 ```
 
 `node Tools~/unity-compile.mjs HEAD` (excerpt):
@@ -32,7 +33,8 @@ ok   HEAD compiles: 20 assembly builds with the compiler and generators of Unity
 ## Hands-on checklist (Unity 6, two minutes)
 
 1. Run the sample: the top right reads [B] Bag, the cap centred on the button.
-2. Hold the bag button: the cap sinks. Release: it stands again, and the bag opens.
+2. Hold the bag button: the cap sinks. Release: it stands again, and the bag opens. Shift-click:
+   the cap stays up.
 3. Hold, drag off the button and release: the cap stands again and the bag doesn't open.
 
 ## Unverified
