@@ -177,5 +177,6 @@
 - Default 2026-11-30 [needs-review]: `Foldout` joins `check.mjs`'s focusable bases, its focus rule on
   the header toggle, the foldout's own child, since Foldout hands focus to it (`delegatesFocus`); the
   arrow is tinted rather than redrawn, and the content is indented by `--hh-space-6`. Why: the header
-  is the one tab stop a foldout has, and Unity's arrow image already turns when it opens. To change:
+  is the one tab stop a foldout has, and Unity's arrow image is expected to turn when it opens
+  (unverified until it runs). To change:
   the `.hh-foldout` rules in `hh-components.uss`.

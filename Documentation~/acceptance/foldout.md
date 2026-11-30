@@ -15,6 +15,8 @@ needs a licence (Blocked on owner).
 | The header text meets 4.5:1 and the arrow and focus ring 3:1 on a card, in both themes | `check.mjs`'s contrast pairs | pass | verified |
 | Every `.unity-foldout__*` class it styles exists in Unity 6000.0 | the gate's class check | pass | verified |
 | The reference lists it, its class and its inherited attributes | `check.mjs`'s reference check | pass | verified |
+| The gallery page holds a disabled foldout | `GalleryTests.ThePageHoldsEveryFocusableControlDisabled` | | written, not run |
+| The tint makes Unity's arrow image violet-light (it multiplies, so a grey image would dim it), and the arrow turns when it opens | | | unverified |
 | It looks like a settings section in Unity | | | unverified |
 
 ## Behaviour transcript
@@ -45,4 +47,5 @@ ok   HEAD compiles: 20 assembly builds with the compiler and generators of Unity
 
 ## Unverified
 
-Rendering, keyboard and pad input, and the three tests.
+Rendering, the arrow's tint and turn in both Editor skins, keyboard and pad input, the three tests
+and the gallery assertion.
