@@ -184,3 +184,8 @@
   under a violet edge, not solid violet. Why: white on solid violet is about 4:1, under the 4.5 its
   bold 12px text needs. The cap has no fixed height, so large text grows it. To change: the
   `.hh-key-hint` rules in `hh-components.uss` and their pairs in `Tools~/contrast.json`.
+- Default 2026-11-30 [needs-review]: in the Pause menu sample, cancel during a Hold to quit hold
+  only lets go of the hold; it neither resumes nor quits, and Resume lets go of any hold. Handled in
+  the sample, since `HHHoldButton` doesn't take cancel. Why: one press shouldn't both stop a
+  deliberate act and close the menu, and a hold started through `Begin()` mustn't finish inside a
+  hidden menu. To change: `PauseMenu.BuildMenu`'s cancel handler and `Resume`.
