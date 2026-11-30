@@ -80,17 +80,19 @@ A count or dot pinned to something that needs attention. Extends `Label`.
 
 ## HHProgressBar
 
-A labelled progress bar. Extends `ProgressBar`.
+A labelled progress bar, or with `indeterminate` a band sliding across the track for loading with no known end. Extends `ProgressBar`.
 
 ```xml
 <hh:HHProgressBar title="Loading" value="40" />
 <hh:HHProgressBar title="Health" value="70" tone="Pink" />
+<hh:HHProgressBar title="Connecting" indeterminate="true" />
 ```
 
-- **Classes:** `.hh-progress-bar`, `.hh-progress-bar--violet`, `.hh-progress-bar--pink`, `.hh-progress-bar--peach`
+- **Classes:** `.hh-progress-bar`, `.hh-progress-bar--violet`, `.hh-progress-bar--pink`, `.hh-progress-bar--peach`, `.hh-progress-bar--indeterminate`, `.hh-progress-bar__band`
 - **Attributes:**
-  - `tone` (HHTone, default Teal): The fill colour.
-- **States:** No interactive states. The fill width animates over `--hh-duration-normal`.
+  - `tone` (HHTone, default Teal): The fill colour, and the band's.
+  - `indeterminate` (bool, default false): Hides the value's fill and slides a band across the track, once every 1.4 seconds; reduced motion holds it in the middle.
+- **States:** No interactive states. The fill width animates over `--hh-duration-normal`; the band moves on one scheduled item, paused when not indeterminate or detached.
 - **Tokens:** `--hh-color-peach`, `--hh-color-pink`, `--hh-color-teal`, `--hh-color-text`, `--hh-color-track`, `--hh-color-violet-light`, `--hh-duration-normal`, `--hh-easing-standard`, `--hh-font-size-sm`, `--hh-radius-sm`, `--hh-space-1`, `--hh-space-3`, `--hh-space-6`
 
 ## HHSegmentedBar

@@ -109,6 +109,41 @@
     background-color: var(--hh-color-peach);
 }
 
+/* Indeterminate: the value's fill hides and a band in the tone's colour slides across the clipped track */
+.hh-progress-bar .unity-progress-bar__background {
+    overflow: hidden;
+}
+
+.hh-progress-bar .hh-progress-bar__band {
+    display: none;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 30%;
+    border-radius: var(--hh-radius-sm);
+    background-color: var(--hh-color-teal);
+}
+
+.hh-progress-bar.hh-progress-bar--indeterminate .hh-progress-bar__band {
+    display: flex;
+}
+
+.hh-progress-bar.hh-progress-bar--indeterminate .unity-progress-bar__progress {
+    display: none;
+}
+
+.hh-progress-bar.hh-progress-bar--violet .hh-progress-bar__band {
+    background-color: var(--hh-color-violet-light);
+}
+
+.hh-progress-bar.hh-progress-bar--pink .hh-progress-bar__band {
+    background-color: var(--hh-color-pink);
+}
+
+.hh-progress-bar.hh-progress-bar--peach .hh-progress-bar__band {
+    background-color: var(--hh-color-peach);
+}
+
 .hh-progress-bar .unity-progress-bar__title-container {
     top: auto;
     bottom: 100%;
