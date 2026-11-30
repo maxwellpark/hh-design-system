@@ -9,6 +9,20 @@ asmdef with Unity 6000.0.85f2's own compiler and source generators; it doesn't i
 since the editor won't open a project without a licence. "Tests written" items are also held by `check.mjs`'s reference check,
 which fails on a control with no EditMode test.
 
+1. Lint: `Tools~/lint.mjs` checks every tracked text file for trailing whitespace, tabs where the
+   repo uses spaces, a missing final newline, CRLF and em dashes, and runs in the contract's quick
+   tier, so `maxkit doctor`'s "lint inside verify" passes. Check: planted cases in
+   `Tools~/lint.test.mjs`, and the repo passing it.
+
+2. Faster quick tier: the contract's quick verify runs the planted cases (about 20 seconds); move
+   them to full, keeping `check.mjs`, the token mirror and the lint in quick. Check:
+   `maxkit verify quick` passes and is faster, and `maxkit doctor` still reports the contract valid.
+
+3. Indeterminate progress: `HHProgressBar` gains `indeterminate="true"` for loading with no known
+   end, a band sliding across the track on one cached scheduled item, standing still under
+   `.hh-reduced-motion`. Check: EditMode tests written, not run, for the band's position logic;
+   the reference attribute; a contrast pair for the band; the compile gate.
+
 ## Blocked on owner
 
 - A transparent studio mark. `Brand~/hh-logo.png` (and the website's copy) is opaque on a ground darker than `color.bg`, so a faint square shows around it on the splash. Needs the owner's art: a cut-out of the mark, or a decision to match the field to it.
