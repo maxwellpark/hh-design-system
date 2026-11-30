@@ -10,8 +10,8 @@ since the editor won't open a project without a licence. "Tests written" items a
 which fails on a control with no EditMode test.
 
 1. Lint: `Tools~/lint.mjs` checks every tracked text file for trailing whitespace, tabs where the
-   repo uses spaces, a missing final newline, CRLF and em dashes, and runs in the contract's quick
-   tier, so `maxkit doctor`'s "lint inside verify" passes. Check: planted cases in
+   repo uses spaces, a missing final newline, CRLF and em dashes (Unity-written `.meta` files may keep
+   trailing spaces and GDScript keeps its tabs, as both tools write them), and runs in the quick tier, so `maxkit doctor`'s "lint inside verify" passes. Check: planted cases in
    `Tools~/lint.test.mjs`, and the repo passing it.
 
 2. Faster quick tier: the contract's quick verify runs the planted cases (about 20 seconds); move
