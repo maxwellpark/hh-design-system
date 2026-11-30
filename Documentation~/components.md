@@ -193,6 +193,20 @@ One value from an ordered list longer than a radio row suits (resolution, text s
 - **States:** `:focus` on the field rings the value; the arrows don't take focus, so left and right step instead of moving focus; `:disabled`.
 - **Tokens:** `--hh-color-bg`, `--hh-color-focus`, `--hh-color-text`, `--hh-color-violet-light`, `--hh-font-size-md`, `--hh-radius-sm`, `--hh-space-1`, `--hh-space-2`
 
+## HHFoldout
+
+A section of settings that opens and closes under a header (Advanced, Accessibility). Children go in its content, indented under the header; `value` is whether it's open. The header is Foldout's toggle, which takes the focus. Extends `Foldout`.
+
+```xml
+<hh:HHFoldout text="Advanced" value="false">
+  <hh:HHToggle label="Vsync" />
+</hh:HHFoldout>
+```
+
+- **Classes:** `.hh-foldout`
+- **States:** `:focus` on the header rings it; `:hover` on the header turns its arrow the text colour; `:disabled` fades the foldout and what's in it.
+- **Tokens:** `--hh-color-focus`, `--hh-color-text`, `--hh-color-violet-light`, `--hh-font-size-md`, `--hh-radius-sm`, `--hh-space-1`, `--hh-space-2`, `--hh-space-6`
+
 ## HHTabs
 
 Tabs whose headers take keyboard focus. `SetBadge(tab, count)` puts a count on a tab's header (new items), and 0 removes it. Extends `TabView`.
