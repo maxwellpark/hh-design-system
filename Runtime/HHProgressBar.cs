@@ -13,6 +13,7 @@ namespace HootonHeroics.DesignSystem
         public const string PeachUssClassName = UssClassName + "--peach";
         public const string IndeterminateUssClassName = UssClassName + "--indeterminate";
         public const string BandUssClassName = UssClassName + "__band";
+        public const string BandHostUssClassName = UssClassName + "__band-host";
 
         /// Seconds for the band to cross the track once.
         public const float CycleSeconds = 1.4f;
@@ -28,9 +29,15 @@ namespace HootonHeroics.DesignSystem
         public HHProgressBar()
         {
             AddToClassList(UssClassName);
+            // The band clips inside a host of its own, not the track, because the title sits above the track and
+            // a clip on the track would cut it off
+            var host = new VisualElement { pickingMode = PickingMode.Ignore };
+            host.AddToClassList(BandHostUssClassName);
             band = new VisualElement { pickingMode = PickingMode.Ignore };
             band.AddToClassList(BandUssClassName);
-            this.Q(className: backgroundUssClassName)?.Add(band);
+            band.style.width = Length.Percent(BandPercent);
+            host.Add(band);
+            this.Q(className: backgroundUssClassName)?.Add(host);
             RegisterCallback<AttachToPanelEvent>(_ => UpdateTicker());
             RegisterCallback<DetachFromPanelEvent>(_ => ticker?.Pause());
             PlaceBand();

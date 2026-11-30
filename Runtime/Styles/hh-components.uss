@@ -109,9 +109,17 @@
     background-color: var(--hh-color-peach);
 }
 
-/* Indeterminate: the value's fill hides and a band in the tone's colour slides across the clipped track */
-.hh-progress-bar .unity-progress-bar__background {
+/* Indeterminate: the value's fill hides and a band in the tone's colour slides across the track. The band's host
+   fills the track and clips it; the track itself doesn't clip, since the title sits above it. HHProgressBar sets
+   the band's width from BandPercent */
+.hh-progress-bar .hh-progress-bar__band-host {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
     overflow: hidden;
+    border-radius: var(--hh-radius-sm);
 }
 
 .hh-progress-bar .hh-progress-bar__band {
@@ -119,7 +127,6 @@
     position: absolute;
     top: 0;
     bottom: 0;
-    width: 30%;
     border-radius: var(--hh-radius-sm);
     background-color: var(--hh-color-teal);
 }

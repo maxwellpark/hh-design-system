@@ -83,7 +83,10 @@ namespace HootonHeroics.DesignSystem.Tests
         public void IndeterminateSwapsTheFillForTheBandAndMovesIt()
         {
             var bar = new HHProgressBar();
-            Assert.That(bar.Band.parent.ClassListContains(AbstractProgressBar.backgroundUssClassName), Is.True);
+            var host = bar.Band.parent;
+            Assert.That(host.ClassListContains(HHProgressBar.BandHostUssClassName), Is.True);
+            Assert.That(host.parent.ClassListContains(AbstractProgressBar.backgroundUssClassName), Is.True);
+            Assert.That(host.Q(className: AbstractProgressBar.titleContainerUssClassName), Is.Null, "the clipping host holds only the band, never the title");
 
             bar.AdvanceBand(0.7f);
             Assert.That(bar.Phase, Is.EqualTo(0f), "a bar showing its value doesn't move the band");

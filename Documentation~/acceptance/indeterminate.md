@@ -13,7 +13,8 @@ needs a licence (Blocked on owner).
 | Under `.hh-reduced-motion` on an ancestor the band holds in the middle | `ProgressVariantTests.ReducedMotionHoldsTheBandInTheMiddle` | | written, not run |
 | One scheduled item moves it, paused when not indeterminate or detached, so nothing allocates per frame | `UpdateTicker`, `Tick`, `InReducedMotion` (a parent walk) | | verified by reading |
 | The band in each tone meets 3:1 on the track | the existing fill pairs, since the band uses the fill's colours | pass | verified |
-| The reference names `indeterminate`, `.hh-progress-bar--indeterminate` and `.hh-progress-bar__band`, and every `.unity-*` class exists | `check.mjs`; the gate's class check | pass | verified |
+| The reference names `indeterminate`, `.hh-progress-bar--indeterminate`, `.hh-progress-bar__band-host` and `.hh-progress-bar__band`, and every `.unity-*` class exists | `check.mjs`; the gate's class check | pass | verified |
+| The band clips inside its own host, which holds nothing else, so the title above the track isn't cut off | `ProgressVariantTests.IndeterminateSwapsTheFillForTheBandAndMovesIt`; the USS has no `overflow` on the track | | written, not run |
 | It looks like a loading band in Unity | | | unverified |
 
 ## Behaviour transcript
@@ -40,6 +41,7 @@ ok   HEAD compiles: 20 assembly builds with the compiler and generators of Unity
 1. Open the gallery's Progress card: "Connecting" shows a violet band sliding left to right over
    and over.
 2. Tick Reduce motion: the band stops in the middle. Untick it: it slides again.
+3. Every bar's title, "Connecting" and the value bars, still shows in full above its track.
 
 ## Unverified
 
