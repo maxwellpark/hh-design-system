@@ -174,3 +174,7 @@
   submit as a single event with no release. Why: a second is
   long enough to be deliberate and short enough not to annoy; a pad hold would need the game's own
   input binding. To change: `HoldSeconds`, or call `Begin` and `Release` from the game's own input binding.
+- Default 2026-11-30 [needs-review]: a pressed `HHKeyHint` sinks onto its foot and fills violet-ghost
+  under a violet edge, not solid violet. Why: white on solid violet is about 4:1, under the 4.5 its
+  bold 12px text needs. The cap has no fixed height, so large text grows it. To change: the
+  `.hh-key-hint` rules in `hh-components.uss` and their pairs in `Tools~/contrast.json`.
