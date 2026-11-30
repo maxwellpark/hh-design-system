@@ -9,12 +9,17 @@ asmdef with Unity 6000.0.85f2's own compiler and source generators; it doesn't i
 since the editor won't open a project without a licence. "Tests written" items are also held by `check.mjs`'s reference check,
 which fails on a control with no EditMode test.
 
-1. Pause menu closes on cancel: while the menu is open, UI Toolkit's `NavigationCancelEvent`
-   (Escape, or a pad's back button, under either input system) on the menu resumes, as Resume does,
-   returning focus to Pause. An Esc `HHKeyHint` beside Resume names the key. Cancel while Hold to
-   quit is held only releases the hold, so it can't quit. The README says so. Check: the sample table
-   requires `HHKeyHint` for PauseMenu, with a planted "the pause menu sample dropping its key hint
-   fails" case; GOAL.md's Check cases row; a CHANGELOG line, an acceptance pack, and the gate.
+1. Pause menu closes on cancel: while focus is in the open menu, UI Toolkit's
+   `NavigationCancelEvent` (Escape, or a pad's back button, under either input system) resumes, as
+   Resume does, returning focus to Pause; with the menu closed it does nothing. During a Hold to
+   quit hold, cancel only releases the hold (`quit.Release()`, propagation stopped), handled in the
+   sample since `HHHoldButton` doesn't take cancel, and `Resume` releases a hold too, so a hold
+   started through `Begin()` can't quit from a hidden menu. A static Esc `HHKeyHint` sits after
+   Resume in a row of its own, Resume still the focus target. The README says all this, and
+   `decisions.md` records the hold rule. Check: the sample table requires `HHKeyHint` for
+   PauseMenu, with a planted "the pause menu sample dropping its key hint fails" case; GOAL.md's
+   Check cases row (119/119); a CHANGELOG line, an acceptance pack (delivery verified by reading the
+   IL, nothing run), and the gate.
 
 ## Blocked on owner
 
