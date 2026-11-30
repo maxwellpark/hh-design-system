@@ -63,8 +63,11 @@ public class SettingsMenu : MonoBehaviour
         fieldOfView = new HHSlider { label = "Field of view", lowValue = 60f, highValue = 110f, ShowValue = true, ValueFormat = HHSliderValueFormat.Number };
         // Rarely changed, so tucked away; whether it's open isn't a setting, and a Foldout starts open
         var advanced = new HHFoldout { text = "Advanced", value = false };
-        advanced.Add(vsync);
-        advanced.Add(fieldOfView);
+        foreach (var control in new VisualElement[] { vsync, fieldOfView })
+        {
+            control.style.marginBottom = 8;
+            advanced.Add(control);
+        }
         difficulty = new HHRadioGroup("Difficulty", new List<string> { "Story", "Normal", "Hard" });
         playerName = new HHTextField { label = "Name" };
         reduceMotion = new HHToggle { label = "Reduce motion" };
