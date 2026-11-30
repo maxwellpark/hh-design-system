@@ -322,9 +322,10 @@ for (const name of readdirSync("Runtime").filter((file) => file.endsWith(".cs"))
 // Every control built on a focusable Unity base shows focus. A rule counts when its selector starts with the control's own
 // class (not a variant, not inside another control) and :focus sits on that element or the part right after it, as the tab
 // headers' and radio choices' do. TabView stands for the headers HHTabs makes focusable, and ScrollView for its
-// scrollers, which are sliders Unity puts in the tab order; HHDialog takes focus outside the tab
+// scrollers, which are sliders Unity puts in the tab order, and Foldout for its header toggle, which it hands focus
+// to; HHDialog takes focus outside the tab
 // order on purpose, on a base that isn't listed as focusable. A base in neither list fails, so a new one gets decided.
-const focusableBases = new Set(["Button", "Toggle", "Slider", "DropdownField", "TextField", "RadioButtonGroup", "ListView", "TabView", "BaseField", "ScrollView"]);
+const focusableBases = new Set(["Button", "Toggle", "Slider", "DropdownField", "TextField", "RadioButtonGroup", "ListView", "TabView", "BaseField", "ScrollView", "Foldout"]);
 const unfocusableBases = new Set(["VisualElement", "Label", "ProgressBar"]);
 const focusSelectors = [...componentRules.matchAll(/([^{}]+)\{/g)].flatMap((m) => m[1].split(",")).map((sel) => sel.trim().split(/\s*>\s*|\s+/));
 // Most controls show focus on themselves or the part right after; a scroll view shows it deeper, on a scroller's Unity
@@ -499,6 +500,7 @@ if (existsSync(referencePath)) {
     ScrollView: ["mode", "nested-interaction-kind", "horizontal-scroller-visibility", "vertical-scroller-visibility", "horizontal-page-size", "vertical-page-size", "mouse-wheel-scroll-size", "scroll-deceleration-rate", "elasticity", "elastic-animation-interval-ms", "touch-scroll-type"],
     ListView: ["fixed-item-height", "virtualization-method", "show-border", "selection-type", "show-alternating-row-backgrounds", "reorderable", "reorder-mode", "horizontal-scrolling", "show-foldout-header", "header-title", "show-add-remove-footer", "allow-add", "allow-remove", "show-bound-collection-size"],
     TabView: ["reorderable"],
+    Foldout: ["text", "value", "toggle-on-label-click"],
     VisualElement: [],
   };
   const bases = new Map();
