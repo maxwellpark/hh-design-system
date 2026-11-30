@@ -10,6 +10,21 @@ since the editor won't open a project without a licence. "Tests written" items a
 which fails on a control with no EditMode test.
 
 
+1. `HHFoldout`: Unity's `Foldout`, styled, for grouping settings into sections that open and
+   close (Advanced, Accessibility). Its header toggle takes focus, so `Foldout` first joins
+   `check.mjs`'s focusable bases, with a `decisions.md` entry. Then a `:focus` rule on
+   `.hh-foldout` or its `.unity-foldout__toggle`, a single-compound `:disabled` rule, and a
+   uniquely named disabled instance in the gallery, held by
+   `GalleryTests.ThePageHoldsEveryFocusableControlDisabled`. Check: its test, gallery and reference
+   sections, contrast pairs for the header and its arrow, GOAL.md's controls count, and the gate,
+   which also holds the `.unity-*` names it styles.
+
+2. `HHKeyHint`: a key cap `Label` for input prompts in a HUD ("Press [E] to open"), with a `key`
+   attribute and a public `Pressed` property, also a UXML attribute, that a game sets while the
+   key is held; it adds a `--pressed` class. Not focusable, as a `Label`. Check: its test, gallery
+   and reference sections (`key` and `pressed` in the attributes), contrast pairs for the cap's
+   text and edge in both states, GOAL.md's controls count, and the gate.
+
 ## Blocked on owner
 
 - A transparent studio mark. `Brand~/hh-logo.png` (and the website's copy) is opaque on a ground darker than `color.bg`, so a faint square shows around it on the splash. Needs the owner's art: a cut-out of the mark, or a decision to match the field to it.
