@@ -38,7 +38,7 @@ for (const path of listed.stdout.split("\0").filter(Boolean)) {
     if (!gdscript && line.includes("\t")) {
       problems.push(`${at}: a tab`);
     }
-    if (line.includes("—")) {
+    if (line.includes("\u2014")) {
       problems.push(`${at}: an em dash`);
     }
   });
