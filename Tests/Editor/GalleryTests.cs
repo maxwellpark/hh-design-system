@@ -60,6 +60,7 @@ namespace HootonHeroics.DesignSystem.Tests
             Assert.That(HasDisabled<HHTextField>(page), Is.True, "text field");
             Assert.That(HasDisabled<HHRadioGroup>(page), Is.True, "radio group");
             Assert.That(HasDisabled<HHStepper>(page), Is.True, "stepper");
+            Assert.That(HasDisabled<HHFoldout>(page), Is.True, "foldout");
             Assert.That(HasDisabled<HHTabs>(page), Is.True, "tabs");
             Assert.That(HasDisabled<HHListView>(page), Is.True, "list");
             Assert.That(HasDisabled<HHScrollView>(page), Is.True, "scroll view");

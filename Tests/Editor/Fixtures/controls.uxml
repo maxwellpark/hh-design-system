@@ -34,4 +34,7 @@
     <hh:HHToggle name="switch" label="Subtitles" switch="true" />
     <hh:HHHoldButton name="hold" text="Hold to quit" hold-seconds="1.5" />
     <hh:HHKeyHint name="key-hint" key="E" pressed="true" />
+    <hh:HHFoldout name="foldout" text="Advanced" value="false">
+        <hh:HHToggle name="foldout-toggle" label="Vsync" />
+    </hh:HHFoldout>
 </ui:UXML>

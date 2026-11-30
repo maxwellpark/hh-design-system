@@ -3,6 +3,8 @@
 ## [Unreleased]
 - `HHKeyHint`: a key cap for input prompts ("Press [E] to open"), with `key` and a `pressed`
   state a game sets while the key is held, which sinks the cap.
+- `HHFoldout`: a section of settings that opens and closes under a bold header, its arrow
+  violet-light, its controls indented under it; the header takes the focus ring.
 - `HHProgressBar` gains `indeterminate`: a band in the tone's colour slides across the track for
   loading with no known end, and reduced motion holds it in the middle.
 - `Tools~/lint.mjs` lints every tracked text file, and runs in the contract's quick tier, which now

@@ -66,6 +66,9 @@
     { "use": "Pressed key hint edge against a card", "text": "violet", "on": "surface", "min": 3 },
     { "use": "Key hint edge on a bare HUD", "text": "violet-light", "on": "bg", "min": 3 },
     { "use": "Pressed key hint edge on a bare HUD", "text": "violet", "on": "bg", "min": 3 },
+    { "use": "Foldout header text on a card", "text": "text", "on": "surface" },
+    { "use": "Foldout arrow against a card", "text": "violet-light", "on": "surface", "min": 3 },
+    { "use": "Focus ring on a foldout header against a card", "text": "focus", "on": "surface", "min": 3 },
     {
       "use": "Empty track of a slider, progress bar, segmented bar or scroller against a card",
       "text": "track",

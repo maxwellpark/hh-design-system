@@ -9,15 +9,6 @@ asmdef with Unity 6000.0.85f2's own compiler and source generators; it doesn't i
 since the editor won't open a project without a licence. "Tests written" items are also held by `check.mjs`'s reference check,
 which fails on a control with no EditMode test.
 
-1. `HHFoldout`: Unity's `Foldout`, styled, for grouping settings into sections that open and
-   close (Advanced, Accessibility). Its header toggle takes focus, so `Foldout` first joins
-   `check.mjs`'s focusable bases, with a `decisions.md` entry. Then a `:focus` rule on
-   `.hh-foldout` or its `.unity-foldout__toggle`, a single-compound `:disabled` rule, and a
-   uniquely named disabled instance in the gallery, held by
-   `GalleryTests.ThePageHoldsEveryFocusableControlDisabled`. Check: its test, gallery and reference
-   sections, contrast pairs for the header and its arrow, GOAL.md's controls count, and the gate,
-   which also holds the `.unity-*` names it styles.
-
 ## Blocked on owner
 
 - A transparent studio mark. `Brand~/hh-logo.png` (and the website's copy) is opaque on a ground darker than `color.bg`, so a faint square shows around it on the splash. Needs the owner's art: a cut-out of the mark, or a decision to match the field to it.
@@ -55,7 +46,8 @@ which fails on a control with no EditMode test.
 
 ## Done
 
-- 2026-11-30: `HHKeyHint`: a key cap for HUD input prompts with `key` and a `pressed` state that sinks it; tests, gallery (resting and pressed), reference, four contrast pairs (branch `max/key-hint`).
+- 2026-11-30: `HHKeyHint`: a key cap for HUD input prompts with `key` and a `pressed` state that sinks it; tests, gallery (resting and pressed), reference, six contrast pairs (branch `max/key-hint`).
+- 2026-11-30: `HHFoldout`: a settings section that opens and closes, its header taking the focus ring; tests, gallery (in the form, closed, and disabled), reference, three contrast pairs, and `Foldout` added to the focus check's focusable bases (branch `max/foldout`).
 - 2026-11-30: indeterminate progress: `HHProgressBar`'s `indeterminate` hides the fill and slides a band in the tone's colour across the track, placed by a pure function on one cached scheduled item paused when idle; each tick reads `.hh-reduced-motion` on an ancestor and holds the band in the middle; three tests, the reference and a gallery bar (branch `max/indeterminate`).
 - 2026-11-30: lint and a faster quick tier: `Tools~/lint.mjs` checks every tracked text file (trailing whitespace, tabs, final newline, CRLF, em dashes; `.meta` and `.gd` keep their own style), eight planted cases in `lint.test.mjs`; the quick tier is lint, `check.mjs` and the token mirror (0.2s, from 21s), the planted cases run in `verify.sh` (branch `max/lint`).
 - 2026-11-26: HUD sample card: the HUD's health and lives sit in an `HHCard` titled `Player` (a const); the sample table requires `HHCard` for the HUD (branch `max/hud-card`).
