@@ -140,6 +140,10 @@ const cases = [
     const p = join(d, "Samples~/Settings/SettingsMenu.cs");
     writeFileSync(p, readFileSync(p, "utf8").replace(/HHStepper/g, "DropdownField"));
   }, 1, /SettingsMenu\.cs: doesn't use HHStepper/],
+  ["the settings sample dropping the foldout fails", (d) => {
+    const p = join(d, "Samples~/Settings/SettingsMenu.cs");
+    writeFileSync(p, readFileSync(p, "utf8").replace(/HHFoldout/g, "Foldout"));
+  }, 1, /SettingsMenu\.cs: doesn't use HHFoldout/],
   ["the HUD sample dropping a control fails", (d) => {
     const p = join(d, "Samples~/HUD/HudOverlay.cs");
     writeFileSync(p, readFileSync(p, "utf8").replace(/HHSegmentedBar/g, "ProgressBar").replace("Segments = MaxLives, Tone = HHTone.Peach", "").replace("lives.Filled = livesLeft;", ""));

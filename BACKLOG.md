@@ -9,14 +9,6 @@ asmdef with Unity 6000.0.85f2's own compiler and source generators; it doesn't i
 since the editor won't open a project without a licence. "Tests written" items are also held by `check.mjs`'s reference check,
 which fails on a control with no EditMode test.
 
-1. Settings sample's Advanced section: an `HHFoldout` titled Advanced on the Video tab, set closed
-   (`value = false`, since a Foldout starts open), holding Vsync (an `HHToggle`) and Field of view
-   (an `HHSlider`, 60 to 110, `ShowValue` with `HHSliderValueFormat.Number`). Both are in the
-   `Settings` struct with real saved defaults (on, 90), in `Current` and `Revert`; the foldout's
-   open state isn't a setting. The README describes the section. Check: the sample table requires
-   `HHFoldout` for Settings, with a planted "the settings sample dropping the foldout fails" case;
-   a CHANGELOG line, an acceptance pack, and the gate builds the sample.
-
 ## Blocked on owner
 
 - A transparent studio mark. `Brand~/hh-logo.png` (and the website's copy) is opaque on a ground darker than `color.bg`, so a faint square shows around it on the splash. Needs the owner's art: a cut-out of the mark, or a decision to match the field to it.
@@ -55,6 +47,7 @@ which fails on a control with no EditMode test.
 ## Done
 
 - 2026-11-30: HUD sample's key prompt: a B `HHKeyHint` beside the bag button, in a row of their own, sinking while the button holds the pointer (its capture and capture-out, so only a press Clickable acts on sinks it); the sample table requires `HHKeyHint`, with a planted case (branch `max/hud-key-hint`).
+- 2026-11-30: Settings sample's Advanced section: an `HHFoldout` on the Video tab, closed at first, of Vsync and Field of view, in the `Settings` struct with saved defaults, `Current` and `Revert`; the sample table requires `HHFoldout`, with a planted case (branch `max/settings-advanced`).
 - 2026-11-30: `HHKeyHint`: a key cap for HUD input prompts with `key` and a `pressed` state that sinks it; tests, gallery (resting and pressed), reference, six contrast pairs (branch `max/key-hint`).
 - 2026-11-30: `HHFoldout`: a settings section that opens and closes, its header taking the focus ring; tests, gallery (in the form, closed, and disabled), reference, three contrast pairs, and `Foldout` added to the focus check's focusable bases (branch `max/foldout`).
 - 2026-11-30: indeterminate progress: `HHProgressBar`'s `indeterminate` hides the fill and slides a band in the tone's colour across the track, placed by a pure function on one cached scheduled item paused when idle; each tick reads `.hh-reduced-motion` on an ancestor and holds the band in the middle; three tests, the reference and a gallery bar (branch `max/indeterminate`).
