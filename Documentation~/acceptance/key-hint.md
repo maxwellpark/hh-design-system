@@ -21,16 +21,16 @@ needs a licence (Blocked on owner).
 `node Tools~/unity-compile.mjs HEAD` (excerpt):
 
 ```
-ok   HootonHeroics.DesignSystem.Tests.Editor [editor] (19 files)
-ok   HootonHeroics.DesignSystem [player] (29 files)
-ok   186 .unity-* class uses checked against 319 Unity class names
+ok   HootonHeroics.DesignSystem.Tests.Editor [editor] (20 files)
+ok   HootonHeroics.DesignSystem [player] (30 files)
+ok   200 .unity-* class uses checked against 319 Unity class names
 ok   HEAD compiles: 20 assembly builds with the compiler and generators of Unity 6000.0.85f2
 ```
 
 `node Tools~/check.mjs` (last line), `node Tools~/check.test.mjs`:
 
 ```
-74 .meta files ok, 32 tokens match HHTheme, 134 contrast pairs checked across 2 theme(s), 20 controls referenced, 22 types in the component reference
+76 .meta files ok, 32 tokens match HHTheme, 144 contrast pairs checked across 2 theme(s), 21 controls referenced, 23 types in the component reference
 116/116 passed
 ```
 
