@@ -1,0 +1,6 @@
+# LF everywhere, so checks and Unity agree on every machine; images and fonts are binary
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ttf binary
+*.otf binary

@@ -1,0 +1,2 @@
+# osv-diff's ignore list for this repo: advisories accepted here, one id per line with why.
+# The UPM package has no dependencies; the Node tools use only Node's standard library.
