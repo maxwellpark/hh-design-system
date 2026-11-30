@@ -14,6 +14,7 @@ public class HudOverlay : MonoBehaviour
     private HHProgressBar health;
     private HHSegmentedBar lives;
     private HHBadge bagBadge;
+    private HHKeyHint bagKey;
     private HHToastStack toasts;
     private int hp = MaxHealth;
     private int livesLeft = MaxLives;
@@ -55,7 +56,19 @@ public class HudOverlay : MonoBehaviour
         bagBadge.style.top = -6;
         bagBadge.style.right = -6;
         bag.Add(bagBadge);
-        bar.Add(bag);
+
+        // The cap names the key a game would bind to the bag. Holding the button stands in for holding the key, so
+        // the sample needs no input system. Clickable stops pointer-down for the button's own callbacks, so these
+        // listen on the way down, before it; losing the pointer (a cancelled press) lifts the cap too
+        bagKey = new HHKeyHint("B");
+        bag.RegisterCallback<PointerDownEvent>(evt => bagKey.Pressed = evt.button == 0, TrickleDown.TrickleDown);
+        bag.RegisterCallback<PointerUpEvent>(_ => bagKey.Pressed = false, TrickleDown.TrickleDown);
+        bag.RegisterCallback<PointerCaptureOutEvent>(_ => bagKey.Pressed = false);
+        var bagRow = Row(Justify.FlexEnd);
+        bagRow.style.alignItems = Align.Center;
+        bagRow.Add(bagKey);
+        bagRow.Add(bag);
+        bar.Add(bagRow);
         return bar;
     }
 
