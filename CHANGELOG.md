@@ -1,6 +1,8 @@
 # Changelog
 
 ## [Unreleased]
+- `HHProgressBar` gains `indeterminate`: a band in the tone's colour slides across the track for
+  loading with no known end, and reduced motion holds it in the middle.
 - `Tools~/lint.mjs` lints every tracked text file, and runs in the contract's quick tier, which now
   leaves the planted cases to the full tier.
 - HUD sample: the health and lives sit in a Player `HHCard`, on the card's surface rather than the scene.
