@@ -88,6 +88,13 @@ namespace HootonHeroics.DesignSystem.Editor
             badges.Add(new HHBadge { Count = 1, Tone = HHTone.Peach });
             badges.Add(new HHBadge { Dot = true });
 
+            var keys = Section(scroll, "Key hints");
+            keys.Add(new Label("Press"));
+            keys.Add(new HHKeyHint("E"));
+            keys.Add(new Label("to open, hold"));
+            keys.Add(new HHKeyHint("Space") { Pressed = true });
+            keys.Add(new Label("to skip"));
+
             var progress = Section(scroll, "Progress");
             progress.style.flexDirection = FlexDirection.Column;
             progress.Add(new HHProgressBar { title = "Loading", value = 40 });
