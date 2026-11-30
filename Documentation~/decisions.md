@@ -174,3 +174,9 @@
   submit as a single event with no release. Why: a second is
   long enough to be deliberate and short enough not to annoy; a pad hold would need the game's own
   input binding. To change: `HoldSeconds`, or call `Begin` and `Release` from the game's own input binding.
+- Default 2026-11-30 [needs-review]: `Foldout` joins `check.mjs`'s focusable bases, its focus rule on
+  the header toggle, the foldout's own child, since Foldout hands focus to it (`delegatesFocus`); the
+  arrow is tinted rather than redrawn, and the content is indented by `--hh-space-6`. Why: the header
+  is the one tab stop a foldout has, and Unity's arrow image is expected to turn when it opens
+  (unverified until it runs). To change:
+  the `.hh-foldout` rules in `hh-components.uss`.
