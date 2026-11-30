@@ -19,7 +19,9 @@ Done), and `Documentation~/decisions.md` the defaults chosen without the owner.
 
 ## Verify
 
-- Quick: `node Tools~/check.mjs`, its planted cases, and the token mirror check (`.maxkit/factory.json`).
-- Full: `bash Tools~/verify.sh`, which adds the Unity compile gate (Unity 6000.0 under Unity Hub, or
-  `HH_UNITY_EDITOR`) and the Godot add-on's tests (`GODOT`). No Unity licence is needed for the gate.
+- Quick: `node Tools~/lint.mjs`, `node Tools~/check.mjs` and the token mirror check
+  (`.maxkit/factory.json`).
+- Full: `bash Tools~/verify.sh`, which adds the planted cases of all three, the Unity compile gate
+  (Unity 6000.0 under Unity Hub, or `HH_UNITY_EDITOR`) and the Godot add-on's tests (`GODOT`). No
+  Unity licence is needed for the gate.
 - EditMode tests in `Tests/Editor` need Unity itself; none can run in a cloud session.
