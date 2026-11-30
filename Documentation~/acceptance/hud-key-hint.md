@@ -9,8 +9,7 @@ open a project without a licence (Blocked on owner).
 |---|---|---|---|
 | The sample builds with the key hint, editor and player | the compile gate | 20 of 20 | verified |
 | The sample uses `HHKeyHint`, and dropping it fails the check | `check.mjs`'s sample table; the planted case "the HUD sample dropping its key hint fails" | pass | verified |
-| The cap's listeners run despite the button's Clickable: it calls `StopImmediatePropagation` on pointer down and `StopPropagation` on up, in the bubble phase, so they listen trickling down | Unity 6000.0's `Clickable.ProcessDownEvent` and `ProcessUpEvent`, read from the IL | | verified by reading |
-| A press with another button doesn't sink it, and a lost capture lifts it | `HudOverlay.BuildTopBar` | | verified by reading |
+| The cap follows the button's hold on the pointer: it sinks on `PointerCaptureEvent` and lifts on `PointerCaptureOutEvent`. Clickable captures only a press it acts on (left, no modifiers) and releases on up and on cancel, both of which send capture-out, so a press it ignores can't sink the cap and none can leave it sunk | Unity 6000.0's `Clickable.ProcessDownEvent`, `ProcessUpEvent` and `ProcessCancelEvent`, read from the IL | | verified by reading |
 | The sample still uses no input system | `HudOverlay.cs` reads only UI Toolkit pointer events | | verified by reading |
 | Holding the bag button sinks the cap and releasing it, inside or outside the button, lifts it | | | unverified |
 

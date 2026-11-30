@@ -54,7 +54,7 @@ which fails on a control with no EditMode test.
 
 ## Done
 
-- 2026-11-30: HUD sample's key prompt: a B `HHKeyHint` beside the bag button, in a row of their own, sinking while the button is held (pointer down and up on the way down, past Clickable, lifted on losing capture); the sample table requires `HHKeyHint`, with a planted case (branch `max/hud-key-hint`).
+- 2026-11-30: HUD sample's key prompt: a B `HHKeyHint` beside the bag button, in a row of their own, sinking while the button holds the pointer (its capture and capture-out, so only a press Clickable acts on sinks it); the sample table requires `HHKeyHint`, with a planted case (branch `max/hud-key-hint`).
 - 2026-11-30: `HHKeyHint`: a key cap for HUD input prompts with `key` and a `pressed` state that sinks it; tests, gallery (resting and pressed), reference, six contrast pairs (branch `max/key-hint`).
 - 2026-11-30: `HHFoldout`: a settings section that opens and closes, its header taking the focus ring; tests, gallery (in the form, closed, and disabled), reference, three contrast pairs, and `Foldout` added to the focus check's focusable bases (branch `max/foldout`).
 - 2026-11-30: indeterminate progress: `HHProgressBar`'s `indeterminate` hides the fill and slides a band in the tone's colour across the track, placed by a pure function on one cached scheduled item paused when idle; each tick reads `.hh-reduced-motion` on an ancestor and holds the band in the middle; three tests, the reference and a gallery bar (branch `max/indeterminate`).

@@ -50,6 +50,13 @@ public class HudOverlay : MonoBehaviour
         vitals.Add(lives);
         bar.Add(vitals);
 
+        bar.Add(BuildBag());
+        return bar;
+    }
+
+    // The bag button with its badge, and beside it the cap of the key a game would bind to the bag
+    private VisualElement BuildBag()
+    {
         var bag = new HHButton(OpenBag) { text = "Bag", Ghost = true };
         bagBadge = new HHBadge { Tone = HHTone.Teal };
         bagBadge.style.position = Position.Absolute;
@@ -57,19 +64,17 @@ public class HudOverlay : MonoBehaviour
         bagBadge.style.right = -6;
         bag.Add(bagBadge);
 
-        // The cap names the key a game would bind to the bag. Holding the button stands in for holding the key, so
-        // the sample needs no input system. Clickable stops pointer-down for the button's own callbacks, so these
-        // listen on the way down, before it; losing the pointer (a cancelled press) lifts the cap too
+        // Holding the button stands in for holding the key, so the sample needs no input system. The cap follows the
+        // button's hold on the pointer, which its Clickable takes only for a press it will act on, so a press it
+        // ignores can't sink the cap and a release or cancel always lifts it
         bagKey = new HHKeyHint("B");
-        bag.RegisterCallback<PointerDownEvent>(evt => bagKey.Pressed = evt.button == 0, TrickleDown.TrickleDown);
-        bag.RegisterCallback<PointerUpEvent>(_ => bagKey.Pressed = false, TrickleDown.TrickleDown);
+        bag.RegisterCallback<PointerCaptureEvent>(_ => bagKey.Pressed = true);
         bag.RegisterCallback<PointerCaptureOutEvent>(_ => bagKey.Pressed = false);
-        var bagRow = Row(Justify.FlexEnd);
-        bagRow.style.alignItems = Align.Center;
-        bagRow.Add(bagKey);
-        bagRow.Add(bag);
-        bar.Add(bagRow);
-        return bar;
+        var row = Row(Justify.FlexEnd);
+        row.style.alignItems = Align.Center;
+        row.Add(bagKey);
+        row.Add(bag);
+        return row;
     }
 
     private VisualElement BuildDebugRow()
