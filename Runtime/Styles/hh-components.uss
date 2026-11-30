@@ -794,8 +794,42 @@
     opacity: 1;
 }
 
-/* Tabs, lists and scroll views fade when disabled, as the fields do; the Unity class outranks the default theme's rule.
-   A control inside one fades again, to about 0.16, as decisions.md records */
+/* The foldout: a bold header in the text colour, its arrow violet-light until hovered, and its section indented
+   under it. The header is Foldout's own child toggle, which takes the focus; its border is always 2px, clear until
+   focused, so focus doesn't shift the layout. The Unity class outranks the default theme's foldout rules */
+.hh-foldout.unity-foldout > .unity-foldout__toggle {
+    margin: 0;
+    padding: var(--hh-space-1) var(--hh-space-2);
+    border-width: 2px;
+    border-color: rgba(0, 0, 0, 0);
+    border-radius: var(--hh-radius-sm);
+}
+
+.hh-foldout.unity-foldout .unity-foldout__text {
+    color: var(--hh-color-text);
+    font-size: var(--hh-font-size-md);
+    -unity-font-style: bold;
+}
+
+.hh-foldout.unity-foldout .unity-foldout__checkmark {
+    -unity-background-image-tint-color: var(--hh-color-violet-light);
+}
+
+.hh-foldout.unity-foldout > .unity-foldout__toggle:hover:enabled .unity-foldout__checkmark {
+    -unity-background-image-tint-color: var(--hh-color-text);
+}
+
+.hh-foldout.unity-foldout > .unity-foldout__toggle:focus:enabled {
+    border-color: var(--hh-color-focus);
+}
+
+.hh-foldout.unity-foldout > .unity-foldout__content {
+    margin-left: var(--hh-space-6);
+}
+
+/* Tabs, lists, scroll views and foldouts fade when disabled, as the fields do; the Unity class outranks the default
+   theme's rule. A control inside one fades again, to about 0.16, as decisions.md records */
+.hh-foldout.unity-foldout:disabled,
 .hh-tabs.unity-tab-view:disabled,
 .hh-list-view.unity-list-view:disabled,
 .hh-scroll-view.unity-scroll-view:disabled {
