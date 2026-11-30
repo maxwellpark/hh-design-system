@@ -9,15 +9,7 @@ asmdef with Unity 6000.0.85f2's own compiler and source generators; it doesn't i
 since the editor won't open a project without a licence. "Tests written" items are also held by `check.mjs`'s reference check,
 which fails on a control with no EditMode test.
 
-1. Lint and a faster quick tier: `Tools~/lint.mjs` checks every tracked text file for trailing
-   whitespace, tabs, a missing final newline, CRLF and em dashes, skipping binary assets; `.meta`
-   files may keep trailing spaces and `.gd` files their tabs, as Unity and Godot write them. The
-   contract's quick tier becomes the lint, `check.mjs` and the token mirror, with every planted case
-   (`lint.test.mjs` among them) in `Tools~/verify.sh`, the full tier. Check: planted cases in
-   `Tools~/lint.test.mjs`, the repo passing, `maxkit verify quick` faster, and `maxkit doctor`'s
-   lint check passing.
-
-2. Indeterminate progress: `HHProgressBar` gains `indeterminate="true"` for loading with no known
+1. Indeterminate progress: `HHProgressBar` gains `indeterminate="true"` for loading with no known
    end, a band in the tone's colour sliding across the track. A pure function places the band, one
    cached scheduled item moves it, paused when not indeterminate or detached, and each tick reads
    `.hh-reduced-motion` on an ancestor so reduced motion holds the band still. The fill's existing
@@ -61,6 +53,7 @@ which fails on a control with no EditMode test.
 
 ## Done
 
+- 2026-11-30: lint and a faster quick tier: `Tools~/lint.mjs` checks every tracked text file (trailing whitespace, tabs, final newline, CRLF, em dashes; `.meta` and `.gd` keep their own style), eight planted cases in `lint.test.mjs`; the quick tier is lint, `check.mjs` and the token mirror (0.2s, from 21s), the planted cases run in `verify.sh` (branch `max/lint`).
 - 2026-11-26: HUD sample card: the HUD's health and lives sit in an `HHCard` titled `Player` (a const); the sample table requires `HHCard` for the HUD (branch `max/hud-card`).
 - 2026-11-26: goal numbers check: `check.mjs` fails when GOAL.md's Controls, Tokens or contrast row disagrees with what it counts, naming the value expected; the other rows stay hand-kept (branch `max/goal-numbers`).
 - 2026-11-26: adding a control guide: `Documentation~/adding-a-control.md` lists what the checks hold a new control to, naming `check.mjs` as the authority, with a doc-only example the gate compiles (branch `max/control-guide`).
