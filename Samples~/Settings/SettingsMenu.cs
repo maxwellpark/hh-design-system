@@ -11,6 +11,8 @@ public class SettingsMenu : MonoBehaviour
     private HHSlider volume;
     private HHDropdown quality;
     private HHStepper resolution;
+    private HHToggle vsync;
+    private HHSlider fieldOfView;
     private HHRadioGroup difficulty;
     private HHTextField playerName;
     private HHToggle reduceMotion;
@@ -18,7 +20,7 @@ public class SettingsMenu : MonoBehaviour
     private VisualElement root;
     private HHDialog discard;
     private HHToastStack toasts;
-    private Settings saved = new Settings { Music = true, Volume = 0.8f, Quality = 1, Resolution = 1, Difficulty = 1, PlayerName = "Northwind" };
+    private Settings saved = new Settings { Music = true, Volume = 0.8f, Quality = 1, Resolution = 1, Vsync = true, FieldOfView = 90f, Difficulty = 1, PlayerName = "Northwind" };
 
     private struct Settings
     {
@@ -26,6 +28,8 @@ public class SettingsMenu : MonoBehaviour
         public float Volume;
         public int Quality;
         public int Resolution;
+        public bool Vsync;
+        public float FieldOfView;
         public int Difficulty;
         public string PlayerName;
         public bool ReduceMotion;
@@ -55,13 +59,19 @@ public class SettingsMenu : MonoBehaviour
         volume = new HHSlider { label = "Volume", lowValue = 0f, highValue = 1f, ShowValue = true };
         quality = new HHDropdown { label = "Quality", choices = new List<string> { "Low", "Medium", "High" } };
         resolution = new HHStepper("Resolution", new List<string> { "1280x720", "1920x1080", "2560x1440", "3840x2160" });
+        vsync = new HHToggle { label = "Vsync" };
+        fieldOfView = new HHSlider { label = "Field of view", lowValue = 60f, highValue = 110f, ShowValue = true, ValueFormat = HHSliderValueFormat.Number };
+        // Rarely changed, so tucked away; whether it's open isn't a setting, and a Foldout starts open
+        var advanced = new HHFoldout { text = "Advanced", value = false };
+        advanced.Add(vsync);
+        advanced.Add(fieldOfView);
         difficulty = new HHRadioGroup("Difficulty", new List<string> { "Story", "Normal", "Hard" });
         playerName = new HHTextField { label = "Name" };
         reduceMotion = new HHToggle { label = "Reduce motion" };
         largeText = new HHToggle { label = "Large text" };
         var tabs = new HHTabs();
         tabs.Add(TabWith("Audio", music, volume));
-        tabs.Add(TabWith("Video", quality, resolution));
+        tabs.Add(TabWith("Video", quality, resolution, advanced));
         tabs.Add(TabWith("Player", playerName, difficulty));
         tabs.Add(TabWith("Access", reduceMotion, largeText));
         card.Add(tabs);
@@ -106,6 +116,8 @@ public class SettingsMenu : MonoBehaviour
         Volume = volume.value,
         Quality = quality.index,
         Resolution = resolution.Index,
+        Vsync = vsync.value,
+        FieldOfView = fieldOfView.value,
         Difficulty = difficulty.value,
         PlayerName = playerName.value,
         ReduceMotion = reduceMotion.value,
@@ -135,6 +147,8 @@ public class SettingsMenu : MonoBehaviour
         volume.value = saved.Volume;
         quality.index = saved.Quality;
         resolution.Index = saved.Resolution;
+        vsync.value = saved.Vsync;
+        fieldOfView.value = saved.FieldOfView;
         difficulty.value = saved.Difficulty;
         playerName.value = saved.PlayerName;
         reduceMotion.value = saved.ReduceMotion;
