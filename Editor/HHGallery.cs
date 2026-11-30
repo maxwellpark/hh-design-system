@@ -106,6 +106,10 @@ namespace HootonHeroics.DesignSystem.Editor
             form.Add(new HHSlider { label = "Volume", lowValue = 0, highValue = 1, value = 0.6f, ShowValue = true });
             form.Add(new HHDropdown { label = "Quality", choices = new List<string> { "Low", "High" }, index = 1 });
             form.Add(new HHTextField { label = "Name", value = "Northwind" });
+            var advanced = new HHFoldout { text = "Advanced", value = false };
+            advanced.Add(new HHToggle { label = "Vsync", value = true });
+            advanced.Add(new HHSlider { label = "Field of view", lowValue = 60, highValue = 110, value = 90, ShowValue = true, ValueFormat = HHSliderValueFormat.Number });
+            form.Add(advanced);
             var callsign = new HHTextField { label = "Callsign" };
             callsign.textEdition.placeholder = "Pick a callsign";
             form.Add(callsign);
@@ -159,6 +163,8 @@ namespace HootonHeroics.DesignSystem.Editor
             var textField = new HHTextField { label = "Name", value = "Northwind" };
             var radio = new HHRadioGroup("Difficulty", new List<string> { "Easy", "Hard" }) { value = 0 };
             var stepper = new HHStepper("Resolution", new List<string> { "720p", "1080p" }) { Index = 0 };
+            var lockedFoldout = new HHFoldout { text = "Locked section" };
+            lockedFoldout.Add(new Label("Locked"));
             var lockedTabs = new HHTabs();
             lockedTabs.Add(new Tab("Locked"));
             var lockedList = new HHListView { fixedItemHeight = 32, itemsSource = new List<string> { "Locked" }, makeItem = () => new Label(), bindItem = (e, i) => ((Label)e).text = "Locked" };
@@ -166,7 +172,7 @@ namespace HootonHeroics.DesignSystem.Editor
             var scroller = new HHScrollView();
             scroller.style.height = 40;
             scroller.Add(new Label("Locked"));
-            foreach (var control in new VisualElement[] { iconButton, lockedHold, slider, dropdown, textField, radio, stepper, lockedTabs, lockedList, scroller })
+            foreach (var control in new VisualElement[] { iconButton, lockedHold, slider, dropdown, textField, radio, stepper, lockedFoldout, lockedTabs, lockedList, scroller })
             {
                 row.Add(control);
             }
@@ -177,6 +183,7 @@ namespace HootonHeroics.DesignSystem.Editor
             textField.SetEnabled(false);
             radio.SetEnabled(false);
             stepper.SetEnabled(false);
+            lockedFoldout.SetEnabled(false);
             lockedTabs.SetEnabled(false);
             lockedList.SetEnabled(false);
             scroller.SetEnabled(false);
