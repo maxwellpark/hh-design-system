@@ -11,13 +11,19 @@ which fails on a control with no EditMode test.
 
 
 1. `HHFoldout`: Unity's `Foldout`, styled, for grouping settings into sections that open and
-   close (Advanced, Accessibility). Its header toggle takes focus, so it needs focus and disabled
-   rules, a disabled gallery instance and the gallery test's list. Check: its test, gallery and
-   reference sections, contrast pairs for the header and its arrow, and the compile gate.
+   close (Advanced, Accessibility). Its header toggle takes focus, so `Foldout` first joins
+   `check.mjs`'s focusable bases, with a `decisions.md` entry. Then a `:focus` rule on
+   `.hh-foldout` or its `.unity-foldout__toggle`, a single-compound `:disabled` rule, and a
+   uniquely named disabled instance in the gallery, held by
+   `GalleryTests.ThePageHoldsEveryFocusableControlDisabled`. Check: its test, gallery and reference
+   sections, contrast pairs for the header and its arrow, GOAL.md's controls count, and the gate,
+   which also holds the `.unity-*` names it styles.
 
-2. `HHKeyHint`: a key cap label for input prompts in a HUD ("Press [E] to open"), with a `key`
-   attribute and a pressed state a game can set while the key is held. Not focusable. Check: its
-   test, gallery and reference sections, contrast pairs for the cap's text and edge, and the gate.
+2. `HHKeyHint`: a key cap `Label` for input prompts in a HUD ("Press [E] to open"), with a `key`
+   attribute and a public `Pressed` property, also a UXML attribute, that a game sets while the
+   key is held; it adds a `--pressed` class. Not focusable, as a `Label`. Check: its test, gallery
+   and reference sections (`key` and `pressed` in the attributes), contrast pairs for the cap's
+   text and edge in both states, GOAL.md's controls count, and the gate.
 
 ## Blocked on owner
 
