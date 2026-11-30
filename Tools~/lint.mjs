@@ -5,20 +5,36 @@ import { readFileSync } from "node:fs";
 
 const BINARY = /\.(png|jpe?g|gif|ttf|otf|ico|psd|unitypackage|zip)$/i;
 const listed = spawnSync("git", ["ls-files", "-z"], { encoding: "utf8" });
-if (listed.status !== 0) {
-  console.log("lint: run from inside the repo");
+if (listed.error || listed.status !== 0) {
+  console.error(listed.error ? `lint: could not run git (${listed.error.code})` : "lint: run from inside the repo");
   process.exit(2);
 }
+const utf8 = new TextDecoder("utf-8", { fatal: true });
 const problems = [];
 let files = 0;
 for (const path of listed.stdout.split("\0").filter(Boolean)) {
   if (BINARY.test(path)) {
     continue;
   }
+  let bytes;
+  try {
+    bytes = readFileSync(path);
+  } catch (error) {
+    // A tracked file removed from the work tree is git's business, not the lint's
+    if (error.code === "ENOENT") {
+      continue;
+    }
+    throw error;
+  }
+  // A NUL byte means binary, whatever the extension; anything else must be UTF-8
+  if (bytes.includes(0)) {
+    continue;
+  }
   let text;
   try {
-    text = readFileSync(path, "utf8");
+    text = utf8.decode(bytes);
   } catch {
+    problems.push(`${path}: not UTF-8`);
     continue;
   }
   files += 1;
