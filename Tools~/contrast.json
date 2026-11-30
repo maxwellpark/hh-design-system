@@ -64,6 +64,8 @@
     { "use": "Key hint edge against a card", "text": "violet-light", "on": "surface", "min": 3 },
     { "use": "Pressed key hint text", "text": "text", "on": "violet-ghost", "over": "bg" },
     { "use": "Pressed key hint edge against a card", "text": "violet", "on": "surface", "min": 3 },
+    { "use": "Key hint edge on a bare HUD", "text": "violet-light", "on": "bg", "min": 3 },
+    { "use": "Pressed key hint edge on a bare HUD", "text": "violet", "on": "bg", "min": 3 },
     {
       "use": "Empty track of a slider, progress bar, segmented bar or scroller against a card",
       "text": "track",

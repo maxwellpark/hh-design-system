@@ -89,7 +89,6 @@ namespace HootonHeroics.DesignSystem.Editor
             badges.Add(new HHBadge { Dot = true });
 
             var keys = Section(scroll, "Key hints");
-            keys.style.alignItems = Align.Center;
             keys.Add(new Label("Press"));
             keys.Add(new HHKeyHint("E"));
             keys.Add(new Label("to open, hold"));
