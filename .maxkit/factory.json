@@ -1,0 +1,12 @@
+{
+  "$schema": "https://github.com/maxwellpark/max-kit/tools/maxkit/factory.schema.json",
+  "profile": "unity",
+  "verify": {
+    "quick": "node Tools~/check.mjs && node --test Tools~/check.test.mjs Tools~/check-tokens.test.mjs && node Tools~/check-tokens.mjs",
+    "full": "bash Tools~/verify.sh",
+    "heavy": ["full"]
+  },
+  "commits": "allowed",
+  "docsOnly": ["*.md", "Documentation~/**"],
+  "tracker": "backlog"
+}

@@ -6,3 +6,6 @@
 *.csproj
 *.sln
 .DS_Store
+
+# Agent worktrees
+.claude/worktrees/
