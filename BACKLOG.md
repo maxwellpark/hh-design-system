@@ -9,41 +9,6 @@ asmdef with Unity 6000.0.85f2's own compiler and source generators; it doesn't i
 since the editor won't open a project without a licence. "Tests written" items are also held by `check.mjs`'s reference check,
 which fails on a control with no EditMode test.
 
-1. An MCP server for the design system, so an agent building a game's UI uses the real controls
-   and tokens rather than guessing: `Tools~/mcp/server.mjs`, read-only, over stdio, on Node 22 with
-   no npm dependencies like the other tools. It reads the package's own files each call, so it
-   can't drift.
-   - Tools, each declared with an `inputSchema` and `readOnlyHint`:
-     - `list_controls` and `get_control`: a control's UXML, classes, attributes, states and tokens,
-       from `Documentation~/components.md`.
-     - `get_tokens`: every token's value in each theme, from `hh-tokens*.uss`.
-     - `check_contrast`: two colours or tokens, with a theme and a minimum, by `check.mjs`'s own
-       maths, translucent colours and `over` included.
-     - `check_uxml`: a snippet held to the reference's attribute lists plus the Unity base and
-       common tables, as `check.mjs` holds the guides'.
-   - Refactor first, with no feature change: the parsing and maths move into a shared module that
-     takes the package root, returns data and problems instead of exiting, and leaves `check.mjs`'s
-     git and `.meta` checks behind. `check.mjs`'s output and exit codes stay byte for byte, and
-     `check.test.mjs` passes unchanged before any server code.
-   - Protocol: newline-delimited JSON-RPC 2.0 on stdout, logs on stderr only.
-     - `initialize` answers with a supported `protocolVersion` (2024-11-05, 2025-03-26, 2025-06-18),
-       `capabilities.tools` and `serverInfo` (version from `package.json`).
-     - Notifications get no reply, and `ping` returns `{}`.
-     - Bad tool input is a result with `isError: true`. JSON-RPC errors are for protocol faults only
-       (-32700, -32600, -32601, -32602), echoing the request's `id`.
-   - Safety: it reads only inside the package root, found from its own location; it never writes,
-     spawns a process or opens the network. No tool takes a path, names are checked against the
-     reference and token lists, and input sizes are capped.
-   - Check: `Tools~/mcp/server.test.mjs` drives it over stdio (initialize, the tool list, each tool
-     on real input, and bad input including a `../` name and an oversize snippet), added to
-     `verify.sh`'s test list. Also lint, a CHANGELOG line, a `decisions.md` entry for the tool set
-     and the read-only rule, and an acceptance pack (a live Claude Code, Codex or Cursor connection
-     stays unverified unless one is run).
-   - Docs: the README shows registering it in Claude Code (`claude mcp add` or `.mcp.json`), Codex
-     (`[mcp_servers]` in `config.toml`) and Cursor (`mcp.json`), from a local checkout, since a git
-     install's `Library/PackageCache` path changes each version. The README and AGENTS.md verify
-     sections name the new test.
-
 ## Blocked on owner
 
 - A transparent cut-out of the studio mark. `Brand~/hh-logo.png` (and the website's copy) is
@@ -67,6 +32,7 @@ which fails on a control with no EditMode test.
 
 ## Done
 
+- 2026-12-02: design system MCP server: `Tools~/mcp/server.mjs`, read-only over stdio with no dependencies, five tools (`list_controls`, `get_control`, `get_tokens`, `check_contrast`, `check_uxml`); `check.mjs`'s parsing and maths moved to `Tools~/lib/design.mjs` with its output byte for byte; 11 stdio tests in `verify.sh`; README setup for Claude Code, Codex and Cursor (branch `max/mcp-server`).
 - 2026-12-02: text caret and selection colour: `--unity-cursor-color` (`text`) and `--unity-selection-color` (`violet-ghost-hover`) on the text field's input, names read from 6000.0's `TextInputBaseField`; two contrast pairs in each theme; resolving `var()` there and the look are left to a Unity run (branch `max/caret-colours`).
 - 2026-12-02: stacked dialogs and Escape: `HHDialog.HandleCancelOnce` lets one press, sent as a key and as a cancel, close only the top dialog, using up the second in the same frame within 0.1s; a two-dialog test with injected frame and time, the decision updated (branch `max/dialog-escape`).
 - 2026-12-02: badge corner class: `HHBadge.Corner` and `.hh-badge--corner` pin a badge over its parent's top-right corner (a dot closer in); the HUD sample's bag badge and a gallery Inbox button use it; a test with a UXML fixture, the reference and the decision updated (branch `max/badge-corner`).

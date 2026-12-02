@@ -1,6 +1,11 @@
 # Changelog
 
 ## [Unreleased]
+- `Tools~/mcp/server.mjs`: a read-only MCP server so an AI coding agent can list the controls, read
+  one's reference, get each theme's tokens, check a colour pair's contrast and check UXML against
+  the reference. The README shows how to register it in Claude Code, Codex and Cursor. The parsing
+  and maths it shares with `Tools~/check.mjs` moved into `Tools~/lib/design.mjs`, with the check's
+  output unchanged.
 - `HHTextField`'s caret and text selection take their colours from the tokens (`text` and
   `violet-ghost-hover`) through Unity's `--unity-cursor-color` and `--unity-selection-color`, so they
   read on the input in every theme, the light one included.
