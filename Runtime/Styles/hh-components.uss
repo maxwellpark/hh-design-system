@@ -33,7 +33,7 @@
 
 .hh-button {
     background-color: var(--hh-color-button);
-    color: var(--hh-color-text);
+    color: var(--hh-color-on-button);
     border-radius: var(--hh-radius-md);
     padding: var(--hh-space-3) var(--hh-space-6);
     /* Always 2px, transparent until focused, so focus doesn't shift the layout */
@@ -840,7 +840,7 @@
     opacity: 0.4;
 }
 
-/* A hold button is a button with a bar along its foot, in the text colour, filling while held; the bar is driven from C#
+/* A hold button is a button with a bar along its foot, in the button's text colour, filling while held; the bar is driven from C#
    each tick, linearly, with no transition, so reduced motion changes nothing about it */
 .hh-hold-button {
     overflow: hidden;
@@ -851,7 +851,7 @@
     left: 0;
     bottom: 0;
     height: 4px;
-    background-color: var(--hh-color-text);
+    background-color: var(--hh-color-on-button);
 }
 
 /* It keeps the button's own fill when hovered, so its bar always sits on button, where it meets 3:1 */
