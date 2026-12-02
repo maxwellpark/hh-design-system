@@ -37,7 +37,7 @@ from one tokens file, with the controls a game's menus, settings screens and HUD
 ## Out of scope
 
 - uGUI and IMGUI controls.
-- Paid Pro components, until the open-core split is decided.
+- Paid Pro components: a Pro pack, if one comes, is a separate package (decided 2026-12-02).
 - The planned sibling packages (`com.hootonheroics.ai`, `...procgen`).
 
 ## Last checked

@@ -27,6 +27,23 @@ which fails on a control with no EditMode test.
    and `--unity-selection-color` on `.hh-text-field`'s input from the tokens (names checked against
    6000.0). Check: the gate's class check, and a capture in the light theme.
 
+6. An MCP server for the design system, so an agent building a game's UI asks the package rather
+   than guessing: `Tools~/mcp/server.mjs`, read-only, over stdio, on Node 22 with no npm
+   dependencies like the other tools. It reads the package's own files each call, so it can't
+   drift. The tools:
+   - `list_controls` and `get_control`: a control's UXML, classes, attributes, states and tokens,
+     from `Documentation~/components.md`.
+   - `get_tokens`: every token's value in each theme, from `hh-tokens*.uss`.
+   - `check_contrast`: two colours or tokens, with a theme and a minimum, by the same maths as
+     `check.mjs`.
+   - `check_uxml`: a snippet held to the reference's attribute lists, as `check.mjs` holds the
+     guides'.
+
+   The parsing `check.mjs` already does moves into a shared module both use. The README says how
+   to register it in Claude Code, Codex and Cursor, and a `decisions.md` entry records the tool
+   set. Check: `node:test` cases driving it over stdio (initialize, the tool list, and each tool
+   on real and bad input), run by `verify.sh` and the planted cases, lint, and an acceptance pack.
+
 ## Blocked on owner
 
 - A transparent cut-out of the studio mark. `Brand~/hh-logo.png` (and the website's copy) is
