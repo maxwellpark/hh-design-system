@@ -16,8 +16,8 @@ from one tokens file, with the controls a game's menus, settings screens and HUD
 - [x] 2026-11-26, `Runtime/` (17 UXML controls): menus, settings and HUD are covered: button, toggle, slider, dropdown, text field, dialog,
   tabs, tooltip, toast and progress bar each have a file in `Runtime/` and rules in
   `hh-components.uss`. Check: the controls count in Numbers reaches 10.
-- [ ] Every text colour meets WCAG AA contrast on the surfaces it sits on. Check:
-  `node Tools~/check.mjs`.
+- [x] 2026-12-02, darker button violets: every text colour meets WCAG AA contrast on the surfaces it
+  sits on. Check: `node Tools~/check.mjs` (its one accepted pair, the empty track, isn't text).
 - [ ] Switching between dark, light and high-contrast themes at runtime restyles every control.
   Check: a capture of the sample in each theme.
 - [ ] EditMode tests pass through unity-packages' `unity-verify`. Check: its exit code (it runs on
@@ -31,7 +31,7 @@ from one tokens file, with the controls a game's menus, settings screens and HUD
 | Assembly builds with Unity's compiler (editor and player) | `bash Tools~/unity-compile.sh` | 20 of 20 |
 | Tokens | `node Tools~/check.mjs` | 32 |
 | Check cases | `node Tools~/check.test.mjs` | 119/119 |
-| Contrast pairs below AA | `node Tools~/check.mjs` (accepted lines) | 3 of 144, all owner decisions |
+| Contrast pairs below AA | `node Tools~/check.mjs` (accepted lines) | 1 of 144, the empty track, accepted by the owner |
 | EditMode tests | unity-packages' `unity-verify` | 98 written, 0 run |
 
 ## Out of scope
