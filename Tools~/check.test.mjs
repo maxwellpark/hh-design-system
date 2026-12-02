@@ -214,6 +214,8 @@ const cases = [
   ["a script named only inside a longer name fails", (d) => writeFileSync(join(d, "Samples~/PauseMenu/Menu.cs"), "public class Menu { }\n"), 1, /PauseMenu\/README\.md: doesn't name Menu\.cs/],
   ["a focusable control with no disabled rule fails", (d) => edit(d, "Runtime/Styles/hh-components.uss", ".hh-tabs.unity-tab-view:disabled,\n", ""), 1, /HHTabs\.cs: HHTabs can take focus but no :disabled rule/],
   ["a focusable control the gallery never disables fails", (d) => edit(d, "Editor/HHGallery.cs", "            lockedList.SetEnabled(false);\n", ""), 1, /HHListView\.cs: HHListView is never built disabled in the gallery/],
+  ["a control left out of the single-fade rule fails", (d) => edit(d, "Runtime/Styles/hh-components.uss", ".hh-tabs.unity-tab-view:disabled .hh-stepper,\n", ""), 1, /a \.hh-stepper inside a disabled \.hh-tabs fades twice/],
+  ["a new fading control must join the single-fade rule", (d) => edit(d, "Runtime/Styles/hh-components.uss", ".hh-icon-button:disabled {", ".hh-badge:disabled {\n    opacity: 0.4;\n}\n\n.hh-icon-button:disabled {"), 1, /a \.hh-badge inside a disabled \.hh-foldout fades twice/],
   ["a disabled control is matched by type, not variable name", (d) => {
     const p = join(d, "Editor/HHGallery.cs");
     writeFileSync(p, readFileSync(p, "utf8").replace(/\bstepper\b/g, "lockedPicker"));
