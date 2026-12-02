@@ -236,6 +236,13 @@ corner class (done 2026-12-02), and stacked dialogs ignore the cancel of an Esca
   the default and high-contrast themes, so they look as before. Badges keep `bg` on the tones: an
   on-tone token wouldn't lighten the light theme's tones, since the track, not the badges, holds
   them deep.
+- Default 2026-12-02 [needs-review]: a text field's caret is `text` and its selection
+  `violet-ghost-hover`, set through `--unity-cursor-color` and `--unity-selection-color` on the
+  input, the two custom properties Unity 6000.0's `TextInputBase` reads. Set in every theme rather
+  than after checking the default's colours in Unity, since a token always reads on the theme's
+  own input; if Unity can't resolve the `var()` there, it keeps its own colours. Why: the light
+  theme's pale input would otherwise rely on Unity's dark-skin caret. To change: the rule above the
+  placeholder rule in `hh-components.uss`.
 - Default 2026-12-02 [needs-review]: the design system's MCP server (owner's item) has five tools,
   `list_controls`, `get_control`, `get_tokens`, `check_contrast` and `check_uxml`, all read-only.
   It reads only the package it sits in, found from its own location, never writes, spawns a process
