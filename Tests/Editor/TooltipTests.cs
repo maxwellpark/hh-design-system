@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace HootonHeroics.DesignSystem.Tests
@@ -74,6 +75,41 @@ namespace HootonHeroics.DesignSystem.Tests
             button.Tooltip.Show();
             Assert.That(button.Tooltip.Label.text, Is.EqualTo("Settings"));
             Assert.That(button.Tooltip.Label.parent, Is.SameAs(layer));
+        }
+
+        [Test]
+        public void PlacementGoesBelowLeftWhenThereIsRoom()
+        {
+            var area = new Rect(0, 0, 800, 600);
+            var at = HHTooltip.Place(new Rect(100, 100, 40, 20), new Vector2(120, 24), area);
+            Assert.That(at, Is.EqualTo(new Vector2(100, 120 + HHTooltip.Gap)));
+        }
+
+        [Test]
+        public void PlacementFlipsAboveAtTheBottomAndShiftsLeftAtTheRight()
+        {
+            var area = new Rect(0, 0, 800, 600);
+            var size = new Vector2(120, 24);
+
+            var bottom = HHTooltip.Place(new Rect(100, 570, 40, 20), size, area);
+            Assert.That(bottom, Is.EqualTo(new Vector2(100, 570 - HHTooltip.Gap - 24)), "above the target");
+
+            var right = HHTooltip.Place(new Rect(760, 100, 40, 20), size, area);
+            Assert.That(right, Is.EqualTo(new Vector2(800 - 120, 120 + HHTooltip.Gap)), "its right edge on the area's");
+
+            var corner = HHTooltip.Place(new Rect(760, 570, 40, 20), size, area);
+            Assert.That(corner, Is.EqualTo(new Vector2(680, 570 - HHTooltip.Gap - 24)), "both");
+        }
+
+        [Test]
+        public void PlacementStaysBelowWithNoRoomAboveAndNeverPastTheLeftEdge()
+        {
+            var area = new Rect(0, 0, 100, 40);
+            var at = HHTooltip.Place(new Rect(10, 10, 20, 20), new Vector2(300, 24), area);
+            Assert.That(at, Is.EqualTo(new Vector2(0, 30 + HHTooltip.Gap)), "below, since above doesn't fit, and at the left edge");
+
+            var unlaid = HHTooltip.Place(new Rect(700, 500, 40, 20), new Vector2(120, 24), Rect.zero);
+            Assert.That(unlaid, Is.EqualTo(new Vector2(700, 520 + HHTooltip.Gap)), "an area with no size leaves it below-left");
         }
     }
 }
