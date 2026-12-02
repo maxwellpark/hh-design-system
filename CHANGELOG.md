@@ -1,6 +1,8 @@
 # Changelog
 
 ## [Unreleased]
+- With two `HHDialog`s open, one Escape closes only the top one: Unity sends the press as a key and
+  as a cancel, and the second is now used up in that frame instead of closing the dialog beneath.
 - `HHBadge` gains `corner`: it pins the badge over its parent's top-right corner, out of the
   parent's layout, as on a button. The HUD sample's bag badge uses it in place of inline styles.
 - A control inside a disabled tab view, list, scroll view or foldout fades once, to 0.4, instead
