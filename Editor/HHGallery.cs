@@ -87,6 +87,9 @@ namespace HootonHeroics.DesignSystem.Editor
             badges.Add(new HHBadge { Count = 7, Tone = HHTone.Teal });
             badges.Add(new HHBadge { Count = 1, Tone = HHTone.Peach });
             badges.Add(new HHBadge { Dot = true });
+            var inbox = new HHButton { text = "Inbox", Ghost = true };
+            inbox.Add(new HHBadge { Count = 3, Corner = true, Tone = HHTone.Pink });
+            badges.Add(inbox);
 
             var keys = Section(scroll, "Key hints");
             keys.Add(new Label("Press"));

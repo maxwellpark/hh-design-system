@@ -68,14 +68,18 @@ A count or dot pinned to something that needs attention. Extends `Label`.
 ```xml
 <hh:HHBadge count="3" />
 <hh:HHBadge dot="true" tone="Pink" />
+<hh:HHButton text="Inbox">
+  <hh:HHBadge count="3" corner="true" />
+</hh:HHButton>
 ```
 
-- **Classes:** `.hh-badge`, `.hh-badge--dot`, `.hh-badge--teal`, `.hh-badge--pink`, `.hh-badge--peach`
+- **Classes:** `.hh-badge`, `.hh-badge--dot`, `.hh-badge--teal`, `.hh-badge--pink`, `.hh-badge--peach`, `.hh-badge--corner`
 - **Attributes:**
   - `count` (int, default 0): Shown as text; above 99 it reads `99+`; ignored while `dot` is set.
   - `dot` (bool, default false): A small dot with no number.
   - `tone` (HHTone, default Violet): Violet, Teal, Pink or Peach.
-- **States:** No interactive states. Tone and dot are classes.
+  - `corner` (bool, default false): Pins it over its parent's top-right corner, out of the parent's layout, as on a button.
+- **States:** No interactive states. Tone, dot and corner are classes.
 - **Tokens:** `--hh-color-bg`, `--hh-color-peach`, `--hh-color-pink`, `--hh-color-teal`, `--hh-color-violet-light`, `--hh-font-size-sm`, `--hh-space-1`
 
 ## HHKeyHint
