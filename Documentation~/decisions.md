@@ -90,8 +90,8 @@
 - Default 2026-11-26 [reviewed 2026-12-02]: tooltips draw as the last child of the target's document (its
   ancestor just under the panel root), 4px below the target's left edge, after 500ms. Why: the
   document carries the HH stylesheets when they're added per document rather than as a theme, and
-  below-left reads naturally under buttons. To change: `HHTooltip.Show` and `DefaultDelayMs`; it doesn't yet flip near screen
-  edges.
+  below-left reads naturally under buttons. To change: `HHTooltip.Place` and `DefaultDelayMs`. Since 2026-12-02 it
+  flips above near the document's bottom edge and shifts left near its right edge (Ready item, owner).
 - Default 2026-11-26 [reviewed 2026-12-02]: a selected list row has a 3px violet-light left edge as well
   as its tint. Why: the tint alone is 1.3:1 against the card; the edge is 6.2:1. To change: the
   `.unity-collection-view__item--selected` rule under `.hh-list-view`.

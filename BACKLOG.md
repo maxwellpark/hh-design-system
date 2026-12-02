@@ -9,58 +9,53 @@ asmdef with Unity 6000.0.85f2's own compiler and source generators; it doesn't i
 since the editor won't open a project without a licence. "Tests written" items are also held by `check.mjs`'s reference check,
 which fails on a control with no EditMode test.
 
-1. Tooltips flip near an edge: `HHTooltip` places itself above the target, or shifts left, when
-   below-left would leave the panel. Check: a test of the placement function for each edge, and
-   the gate.
-2. One fade under a disabled container: a control inside a disabled tab view, list or scroll view
+1. One fade under a disabled container: a control inside a disabled tab view, list or scroll view
    fades once, to 0.4, not twice. Check: `check.mjs` (or a planted case) holds an `opacity: 1`
    rule for each focusable control under each container, and the gate.
-3. A badge corner class: `.hh-badge--corner` anchors a badge to its parent's top-right corner,
+2. A badge corner class: `.hh-badge--corner` anchors a badge to its parent's top-right corner,
    replacing the four inline styles the HUD sample uses today, which then switches to the class.
    Check: the reference, a test, the HUD sample, and the gate.
-4. Stacked dialogs and Escape: with two dialogs open, the `NavigationCancelEvent` for an Escape a
+3. Stacked dialogs and Escape: with two dialogs open, the `NavigationCancelEvent` for an Escape a
    dialog already handled on its key event doesn't also close the one beneath. Check: a test with
    two dialogs, the decisions entry updated, and the gate.
-
-5. Text caret and selection colour from the tokens: check in Unity 6 whether the default theme's
+4. Text caret and selection colour from the tokens: check in Unity 6 whether the default theme's
    caret and selection colours read on the light theme's inputs; if not, set `--unity-cursor-color`
    and `--unity-selection-color` on `.hh-text-field`'s input from the tokens (names checked against
    6000.0). Check: the gate's class check, and a capture in the light theme.
-
-6. An MCP server for the design system, so an agent building a game's UI uses the real controls
+5. An MCP server for the design system, so an agent building a game's UI uses the real controls
    and tokens rather than guessing: `Tools~/mcp/server.mjs`, read-only, over stdio, on Node 22 with
    no npm dependencies like the other tools. It reads the package's own files each call, so it
    can't drift.
    - Tools, each declared with an `inputSchema` and `readOnlyHint`:
-     - `list_controls` and `get_control`: a control's UXML, classes, attributes, states and tokens,
-       from `Documentation~/components.md`.
-     - `get_tokens`: every token's value in each theme, from `hh-tokens*.uss`.
-     - `check_contrast`: two colours or tokens, with a theme and a minimum, by `check.mjs`'s own
-       maths, translucent colours and `over` included.
-     - `check_uxml`: a snippet held to the reference's attribute lists plus the Unity base and
-       common tables, as `check.mjs` holds the guides'.
+   - `list_controls` and `get_control`: a control's UXML, classes, attributes, states and tokens,
+   from `Documentation~/components.md`.
+   - `get_tokens`: every token's value in each theme, from `hh-tokens*.uss`.
+   - `check_contrast`: two colours or tokens, with a theme and a minimum, by `check.mjs`'s own
+   maths, translucent colours and `over` included.
+   - `check_uxml`: a snippet held to the reference's attribute lists plus the Unity base and
+   common tables, as `check.mjs` holds the guides'.
    - Refactor first, with no feature change: the parsing and maths move into a shared module that
-     takes the package root, returns data and problems instead of exiting, and leaves `check.mjs`'s
-     git and `.meta` checks behind. `check.mjs`'s output and exit codes stay byte for byte, and
-     `check.test.mjs` passes unchanged before any server code.
+   takes the package root, returns data and problems instead of exiting, and leaves `check.mjs`'s
+   git and `.meta` checks behind. `check.mjs`'s output and exit codes stay byte for byte, and
+   `check.test.mjs` passes unchanged before any server code.
    - Protocol: newline-delimited JSON-RPC 2.0 on stdout, logs on stderr only.
-     - `initialize` answers with a supported `protocolVersion` (2024-11-05, 2025-03-26, 2025-06-18),
-       `capabilities.tools` and `serverInfo` (version from `package.json`).
-     - Notifications get no reply, and `ping` returns `{}`.
-     - Bad tool input is a result with `isError: true`. JSON-RPC errors are for protocol faults only
-       (-32700, -32600, -32601, -32602), echoing the request's `id`.
+   - `initialize` answers with a supported `protocolVersion` (2024-11-05, 2025-03-26, 2025-06-18),
+   `capabilities.tools` and `serverInfo` (version from `package.json`).
+   - Notifications get no reply, and `ping` returns `{}`.
+   - Bad tool input is a result with `isError: true`. JSON-RPC errors are for protocol faults only
+   (-32700, -32600, -32601, -32602), echoing the request's `id`.
    - Safety: it reads only inside the package root, found from its own location; it never writes,
-     spawns a process or opens the network. No tool takes a path, names are checked against the
-     reference and token lists, and input sizes are capped.
+   spawns a process or opens the network. No tool takes a path, names are checked against the
+   reference and token lists, and input sizes are capped.
    - Check: `Tools~/mcp/server.test.mjs` drives it over stdio (initialize, the tool list, each tool
-     on real input, and bad input including a `../` name and an oversize snippet), added to
-     `verify.sh`'s test list. Also lint, a CHANGELOG line, a `decisions.md` entry for the tool set
-     and the read-only rule, and an acceptance pack (a live Claude Code, Codex or Cursor connection
-     stays unverified unless one is run).
+   on real input, and bad input including a `../` name and an oversize snippet), added to
+   `verify.sh`'s test list. Also lint, a CHANGELOG line, a `decisions.md` entry for the tool set
+   and the read-only rule, and an acceptance pack (a live Claude Code, Codex or Cursor connection
+   stays unverified unless one is run).
    - Docs: the README shows registering it in Claude Code (`claude mcp add` or `.mcp.json`), Codex
-     (`[mcp_servers]` in `config.toml`) and Cursor (`mcp.json`), from a local checkout, since a git
-     install's `Library/PackageCache` path changes each version. The README and AGENTS.md verify
-     sections name the new test.
+   (`[mcp_servers]` in `config.toml`) and Cursor (`mcp.json`), from a local checkout, since a git
+   install's `Library/PackageCache` path changes each version. The README and AGENTS.md verify
+   sections name the new test.
 
 ## Blocked on owner
 
@@ -85,6 +80,7 @@ which fails on a control with no EditMode test.
 
 ## Done
 
+- 2026-12-02: tooltip edge flipping: `HHTooltip.Place` puts the label below-left, above near the bottom and shifted left near the right, kept inside the document, applied once the label is laid out; three placement tests (branch `max/tooltip-flip`).
 - 2026-12-02: light theme draft: `hh-tokens-light.uss` and `hh-theme-light.tss`, every pair passing AA outright (76 pairs, a third theme in the check), dark text on white cards, violet buttons under a new `on-button` token, deep tones; the gallery picker finds it, the Basic UI sample's themes, the READMEs and the guides name it, and a planted light-theme case; the palette approved by the owner (branch `max/light-theme`).
 - 2026-12-02: darker button violets (owner's choice): `button` #754EE6 and `button-hover` #6E4AD9 in the tokens, `HHTheme`, `tokens.json` and Godot; the two button exceptions are now plain AA pairs, the focus ring on a button is a new pair (accepted at 2.93 by the owner), the accepted-pair planted cases use the empty track, and GOAL's AA line is ticked (branch `max/button-violets`).
 - 2026-12-02: owner decisions: the Blocked choices decided, the empty track's exception accepted, and the 52 defaults in `decisions.md` reviewed (20 look and feel one by one, the rest accepted); GOAL.md confirmed; six items added to Ready (branch `max/owner-decisions`).
