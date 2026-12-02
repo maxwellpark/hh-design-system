@@ -214,3 +214,6 @@ corner class, and stacked dialogs ignore the cancel of an Escape already handled
 - Owner 2026-12-02: the empty track stays an accepted exception, 1.39:1 against a card. The fill
   and a slider's handle carry the value and are 4.1:1 or more against the track; the empty part
   is background, and lightening it would drop the fills under 3:1.
+- Owner 2026-12-02: the teal focus ring on a filled button is accepted at 2.93:1 against the
+  button's fill. Its outer edge is about 8:1 against the card, so the ring stands out, and the
+  button keeps the owner's colour; on a hovered button it is 3.2:1. Both are pairs the check holds.

@@ -77,6 +77,14 @@
       "accepted": { "ratio": 1.39, "why": "accepted by the owner 2026-12-02: the fill and handle carry the value, and lightening the track drops the fills under 3:1" }
     },
     { "use": "Button text", "text": "text", "on": "button" },
-    { "use": "Button text, hovered", "text": "text", "on": "button-hover" }
+    { "use": "Button text, hovered", "text": "text", "on": "button-hover" },
+    {
+      "use": "Focus ring on a button, against its fill",
+      "text": "focus",
+      "on": "button",
+      "min": 3,
+      "accepted": { "ratio": 2.93, "why": "accepted by the owner 2026-12-02: the ring's outer edge is about 8:1 against the card, and the button keeps the owner's colour" }
+    },
+    { "use": "Focus ring on a hovered button, against its fill", "text": "focus", "on": "button-hover", "min": 3 }
   ]
 }

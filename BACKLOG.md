@@ -50,7 +50,7 @@ which fails on a control with no EditMode test.
 
 ## Done
 
-- 2026-12-02: darker button violets (owner's choice): `button` #754EE6 and `button-hover` #6E4AD9 in the tokens, `HHTheme`, `tokens.json` and Godot; the two button exceptions are now plain AA pairs, the accepted-pair planted cases use the empty track, and GOAL's AA line is ticked (branch `max/button-violets`).
+- 2026-12-02: darker button violets (owner's choice): `button` #754EE6 and `button-hover` #6E4AD9 in the tokens, `HHTheme`, `tokens.json` and Godot; the two button exceptions are now plain AA pairs, the focus ring on a button is a new pair (accepted at 2.93 by the owner), the accepted-pair planted cases use the empty track, and GOAL's AA line is ticked (branch `max/button-violets`).
 - 2026-12-02: owner decisions: the Blocked choices decided, the empty track's exception accepted, and the 52 defaults in `decisions.md` reviewed (20 look and feel one by one, the rest accepted); GOAL.md confirmed; six items added to Ready (branch `max/owner-decisions`).
 - 2026-11-30: pause menu cancel: `NavigationCancelEvent` on the open menu resumes, or during a Hold to quit hold only releases it, and `Resume` releases any hold; a static Esc `HHKeyHint` after Resume; the sample table requires `HHKeyHint` for PauseMenu, with a planted case (branch `max/pause-cancel`).
 - 2026-11-30: HUD sample's key prompt: a B `HHKeyHint` beside the bag button, in a row of their own, sinking while the button holds the pointer (its capture and capture-out, so only a press Clickable acts on sinks it); the sample table requires `HHKeyHint`, with a planted case (branch `max/hud-key-hint`).

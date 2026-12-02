@@ -17,7 +17,7 @@ from one tokens file, with the controls a game's menus, settings screens and HUD
   tabs, tooltip, toast and progress bar each have a file in `Runtime/` and rules in
   `hh-components.uss`. Check: the controls count in Numbers reaches 10.
 - [x] 2026-12-02, darker button violets: every text colour meets WCAG AA contrast on the surfaces it
-  sits on. Check: `node Tools~/check.mjs` (its one accepted pair, the empty track, isn't text).
+  sits on. Check: `node Tools~/check.mjs` (its accepted pairs, the empty track and the focus ring on a button, aren't text).
 - [ ] Switching between dark, light and high-contrast themes at runtime restyles every control.
   Check: a capture of the sample in each theme.
 - [ ] EditMode tests pass through unity-packages' `unity-verify`. Check: its exit code (it runs on
@@ -31,7 +31,7 @@ from one tokens file, with the controls a game's menus, settings screens and HUD
 | Assembly builds with Unity's compiler (editor and player) | `bash Tools~/unity-compile.sh` | 20 of 20 |
 | Tokens | `node Tools~/check.mjs` | 32 |
 | Check cases | `node Tools~/check.test.mjs` | 119/119 |
-| Contrast pairs below AA | `node Tools~/check.mjs` (accepted lines) | 1 of 144, the empty track, accepted by the owner |
+| Contrast pairs below AA | `node Tools~/check.mjs` (accepted lines) | 2 of 148, the empty track and the focus ring on a button, accepted by the owner |
 | EditMode tests | unity-packages' `unity-verify` | 98 written, 0 run |
 
 ## Out of scope
