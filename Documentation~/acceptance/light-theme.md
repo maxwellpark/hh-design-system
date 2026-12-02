@@ -39,7 +39,8 @@ without a licence (Blocked on owner).
 | Buttons use `on-button`, which equals `text` in the dark and high-contrast themes, so neither changes | the token files; `check.mjs` (33 tokens match `HHTheme`); `check-tokens.mjs` | pass | verified |
 | Toasts draw the card edge, so one over the light page is outlined (the default theme's edge equals its surface, so nothing changes there) | `.hh-toast` in `hh-components.uss` | | verified by reading |
 | It compiles, editor and player | the compile gate | 20 of 20 | verified |
-| It looks like a coherent light theme | | | unverified, the owner's call |
+| The palette suits the brand | the owner, from an HTML mock-up in the token colours | approved 2026-12-02 | verified |
+| It renders as the mock-up suggests | | | unverified |
 
 The tightest pairs, all 3:1 minimums:
 
@@ -73,5 +74,4 @@ ok   HEAD compiles: 20 assembly builds with the compiler and generators of Unity
 
 ## Unverified
 
-Rendering, the default theme's caret and selection colours on the light inputs (Ready item 5), and
-whether the palette suits the brand: the owner's call, under Blocked on owner.
+Rendering, and the default theme's caret and selection colours on the light inputs (Ready item 5).
