@@ -32,8 +32,9 @@
 - Default 2026-11-26 [reviewed 2026-12-02]: the ghost hover tint is 22%, not 28%. Why: 28% put its text at
   4.4:1. To change: `--hh-color-violet-ghost-hover` and `HHTheme.violetGhostHover`.
 - Default 2026-11-26 [reviewed 2026-12-02]: the 0.1 button colours are accepted exceptions in the
-  contrast check rather than changed. Why: they are the brand palette, so changing them is the
-  owner's call (Blocked on owner in BACKLOG.md). To change: drop the two `accepted` entries.
+  contrast check rather than changed. Why: they are the brand palette, so changing them was the
+  owner's call, decided 2026-12-02 (see the Owner entries below). To change: drop the two
+  `accepted` entries, which Ready item 1 does.
 - Default 2026-11-26 [reviewed 2026-12-02]: motion tokens only, no font tokens beyond sizes. Why: USS has
   no `font-weight`, and whether a `var()` can carry `-unity-font-style` keywords is unverified.
   To change: add `--hh-font-style-*` tokens once a capture shows the keyword resolving.
@@ -116,8 +117,8 @@
   the hover background under white text and accent text on dark cards, and no value serves both, so
   no theme could pass contrast for both. To change: point the `.hh-button` rules back at `violet` and `violet-light`.
 - Default 2026-11-26 [reviewed 2026-12-02]: runtime token reading is a new `HHTokens`; whether to drop
-  `HHTheme`'s mirror, as the item first asked, is under Blocked on owner. Why: `HHTheme` serves code
-  with no styled element to read from (sprites, materials). To change: the owner's answer there.
+  `HHTheme`'s mirror, as the item first asked, was decided 2026-12-02: it stays. Why: `HHTheme` serves
+  code with no styled element to read from (sprites, materials). To change: the owner's call.
 - Default 2026-11-26 [reviewed 2026-12-02]: the high-contrast palette is black (`bg`) and near-black (`surface`)
   with white text, a light violet accent, a yellow focus ring (`#FFE14D`) and darker buttons
   (`#5225C8`, hover `#3E1A9E`). Why: every pair then passes AA without exceptions, and yellow focus
@@ -202,12 +203,14 @@ corner class, and stacked dialogs ignore the cancel of an Escape already handled
   check, and its palette is approved or adjusted by the owner in its PR.
 - Owner 2026-12-02: GOAL.md is confirmed as written.
 - Owner 2026-12-02: `HHTheme`'s mirror stays, for code with no styled element (sprites, materials).
-- Owner 2026-12-02: everything here stays MIT. A Pro pack, if one comes, is a separate private
-  package of new controls or themes built on this one.
-- Owner 2026-12-02: an OpenUPM listing follows the `v0.2.0` tag; the Asset Store waits for captures
-  and a Pro pack.
+- Owner 2026-12-02: everything here stays MIT. A Pro pack, if one comes, is a separate package
+  of new work.
+- Owner 2026-12-02: an OpenUPM listing follows the `v0.2.0` tag; the Asset Store waits.
 - Owner 2026-12-02: EditMode tests and a clean import run on the owner's machine through
   unity-packages' `unity-verify`, as the other Unity repos do; cloud sessions keep the compile
   gate. No automation licence for now.
 - Owner 2026-12-02: the splash's faint square is fixed by a transparent cut-out of the mark, which
   the owner supplies.
+- Owner 2026-12-02: the empty track stays an accepted exception, 1.39:1 against a card. The fill
+  and a slider's handle carry the value and are 4.1:1 or more against the track; the empty part
+  is background, and lightening it would drop the fills under 3:1.

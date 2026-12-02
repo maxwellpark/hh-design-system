@@ -10,14 +10,19 @@ since the editor won't open a project without a licence. "Tests written" items a
 which fails on a control with no EditMode test.
 
 1. Darker button violets (owner, 2026-12-02): `--hh-color-button` #754EE6 and
-   `--hh-color-button-hover` #6E4AD9 in `hh-tokens.uss`, `HHTheme`, `tokens.json` and Godot, and
-   the two `accepted` entries leave `Tools~/contrast.json`. Check: `check.mjs` with no accepted
-   lines for buttons, GOAL.md's below-AA row (1 of N), `check-tokens.mjs`, and the gate.
+   `--hh-color-button-hover` #6E4AD9 in `hh-tokens.uss`, `HHTheme`, `Brand~/tokens.json` and
+   Godot's `hh_tokens.gd`, and the two button `accepted` entries leave `Tools~/contrast.json`. The
+   planted cases "accepted pair getting worse" and "accepted pair that now passes fails" in
+   `check.test.mjs` edit the old button values, so they move to the empty track's entry. Check:
+   `check.mjs` with only the track accepted, GOAL.md's below-AA row at "1 of 144, the empty track,
+   accepted by the owner" and its "every text colour meets AA" line ticked, `check-tokens.mjs`,
+   the planted cases, a CHANGELOG line, and the gate.
 
 2. A light theme, drafted for the owner's review: `hh-tokens-light.uss` and `hh-theme-light.tss`,
-   every role inverted, with no accepted exceptions; the gallery's theme preview offers it.
-   Check: `check.mjs` holds every pair to AA in the light theme, the reference and theming guide
-   name it, and the gate. The palette is the owner's to approve in the PR.
+   every role inverted, with no accepted exceptions; the gallery's theme picker finds it by name,
+   and the Basic UI sample's `themes` list and the sample READMEs gain it. Check: `check.mjs` holds
+   every pair to AA in the light theme (3 themes), its `.meta` files, the theming guide and getting
+   started name it, and the gate. The palette is the owner's to approve in the PR.
 
 3. Tooltips flip near an edge: `HHTooltip` places itself above the target, or shifts left, when
    below-left would leave the panel. Check: a test of the placement function for each edge, and
@@ -27,9 +32,9 @@ which fails on a control with no EditMode test.
    fades once, to 0.4, not twice. Check: `check.mjs` (or a planted case) holds an `opacity: 1`
    rule for each focusable control under each container, and the gate.
 
-5. A badge corner class: `.hh-badge--corner` anchors a badge to its parent's top-right corner, as
-   the HUD sample does with four inline styles, which it then uses. Check: the reference, a test,
-   the HUD sample, and the gate.
+5. A badge corner class: `.hh-badge--corner` anchors a badge to its parent's top-right corner,
+   replacing the four inline styles the HUD sample uses today, which then switches to the class.
+   Check: the reference, a test, the HUD sample, and the gate.
 
 6. Stacked dialogs and Escape: with two dialogs open, the `NavigationCancelEvent` for an Escape a
    dialog already handled on its key event doesn't also close the one beneath. Check: a test with
@@ -58,7 +63,7 @@ which fails on a control with no EditMode test.
 
 ## Done
 
-- 2026-12-02: owner decisions: the eight Blocked choices decided and the 52 defaults in `decisions.md` reviewed (20 look and feel one by one, the rest accepted); GOAL.md confirmed; six follow-ups in Ready (branch `max/owner-decisions`).
+- 2026-12-02: owner decisions: the Blocked choices decided, the empty track's exception accepted, and the 52 defaults in `decisions.md` reviewed (20 look and feel one by one, the rest accepted); GOAL.md confirmed; six items added to Ready (branch `max/owner-decisions`).
 - 2026-11-30: pause menu cancel: `NavigationCancelEvent` on the open menu resumes, or during a Hold to quit hold only releases it, and `Resume` releases any hold; a static Esc `HHKeyHint` after Resume; the sample table requires `HHKeyHint` for PauseMenu, with a planted case (branch `max/pause-cancel`).
 - 2026-11-30: HUD sample's key prompt: a B `HHKeyHint` beside the bag button, in a row of their own, sinking while the button holds the pointer (its capture and capture-out, so only a press Clickable acts on sinks it); the sample table requires `HHKeyHint`, with a planted case (branch `max/hud-key-hint`).
 - 2026-11-30: Settings sample's Advanced section: an `HHFoldout` on the Video tab, closed at first, of Vsync and Field of view, in the `Settings` struct with saved defaults, `Current` and `Revert`; the sample table requires `HHFoldout`, with a planted case (branch `max/settings-advanced`).
