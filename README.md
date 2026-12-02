@@ -80,6 +80,38 @@ controls · `HHButton`, `HHProgressBar`, `HHToggle`, `HHSlider`, `HHDropdown` an
 - Roadmap: full component set, a theme-switcher, an editor preview window, OpenUPM + Asset Store,
   then a paid "Pro" pack (open-core). Siblings planned: `com.hootonheroics.ai`, `...procgen`.
 
+## Design system MCP server
+
+`Tools~/mcp/server.mjs` lets an AI coding agent ask the package rather than guess. It's a read-only
+MCP server over stdio on Node 22, with no dependencies. It reads only the package it sits in, on each
+call, never writes, spawns a process or opens the network, and no tool takes a path. Its tools:
+
+- `list_controls` and `get_control`: each control's UXML, classes, attributes, states and tokens,
+  from `Documentation~/components.md`.
+- `get_tokens`: every token's value in each theme, optionally filtered by a prefix such as `color-`.
+- `check_contrast`: WCAG contrast of two colours or tokens in a theme, by the package check's maths.
+- `check_uxml`: a UXML snippet's `hh:` elements and attributes against the reference.
+
+Point it at a local checkout of this repository (or a copy embedded under a project's `Packages/`).
+A git install's `Library/PackageCache` path changes with each version, so don't register that one.
+With the checkout at `/path/to/hh-design-system`:
+
+- **Claude Code:** `claude mcp add hh-design-system -- node /path/to/hh-design-system/Tools~/mcp/server.mjs`,
+  or in a project's `.mcp.json`:
+  ```json
+  { "mcpServers": { "hh-design-system": { "command": "node", "args": ["/path/to/hh-design-system/Tools~/mcp/server.mjs"] } } }
+  ```
+- **Codex:** in `~/.codex/config.toml`:
+  ```toml
+  [mcp_servers.hh-design-system]
+  command = "node"
+  args = ["/path/to/hh-design-system/Tools~/mcp/server.mjs"]
+  ```
+- **Cursor:** in `.cursor/mcp.json` or `~/.cursor/mcp.json`, the same `mcpServers` object as Claude
+  Code's.
+
+`node --test Tools~/mcp/server.test.mjs` drives it over stdio; `Tools~/verify.sh` runs it.
+
 ## Brand kit and other engines
 
 `Runtime/Styles/hh-tokens.uss` is the source of the look; `Brand~/tokens.json` carries it to every other engine with the studio splash values, and `Brand~/README.md` has the studio splash, logo and credits rules. Unity ignores folders ending in `~`, so these ride along without touching a Unity project.

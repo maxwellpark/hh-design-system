@@ -1,6 +1,11 @@
 # Changelog
 
 ## [Unreleased]
+- `Tools~/mcp/server.mjs`: a read-only MCP server so an AI coding agent can list the controls, read
+  one's reference, get each theme's tokens, check a colour pair's contrast and check UXML against
+  the reference. The README shows how to register it in Claude Code, Codex and Cursor. The parsing
+  and maths it shares with `Tools~/check.mjs` moved into `Tools~/lib/design.mjs`, with the check's
+  output unchanged.
 - With two `HHDialog`s open, one Escape closes only the top one: Unity sends the press as a key and
   as a cancel, and the second is now used up in that frame instead of closing the dialog beneath.
 - `HHBadge` gains `corner`: it pins the badge over its parent's top-right corner, out of the
