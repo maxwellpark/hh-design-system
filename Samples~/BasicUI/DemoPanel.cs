@@ -8,7 +8,7 @@ public class DemoPanel : MonoBehaviour
 {
     public StyleSheet tokens;      // Runtime/Styles/hh-tokens.uss
     public StyleSheet components;  // Runtime/Styles/hh-components.uss
-    public ThemeStyleSheet[] themes;  // hh-theme.tss, hh-theme-high-contrast.tss; empty hides the Theme button
+    public ThemeStyleSheet[] themes;  // hh-theme.tss, hh-theme-high-contrast.tss, hh-theme-light.tss; empty hides the Theme button
 
     private HHProgressBar progress;
     private UIDocument document;

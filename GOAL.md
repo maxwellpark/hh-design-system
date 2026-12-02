@@ -30,8 +30,8 @@ from one tokens file, with the controls a game's menus, settings screens and HUD
 | Controls with a UXML element | `node Tools~/check.mjs` (controls referenced) | 21 |
 | Assembly builds with Unity's compiler (editor and player) | `bash Tools~/unity-compile.sh` | 20 of 20 |
 | Tokens | `node Tools~/check.mjs` | 32 |
-| Check cases | `node Tools~/check.test.mjs` | 119/119 |
-| Contrast pairs below AA | `node Tools~/check.mjs` (accepted lines) | 2 of 148, the empty track and the focus ring on a button, accepted by the owner |
+| Check cases | `node Tools~/check.test.mjs` | 120/120 |
+| Contrast pairs below AA | `node Tools~/check.mjs` (accepted lines) | 2 of 222, the empty track and the focus ring on a button, accepted by the owner |
 | EditMode tests | unity-packages' `unity-verify` | 98 written, 0 run |
 
 ## Out of scope
