@@ -3,6 +3,8 @@
 ## [Unreleased]
 - `HHBadge` gains `corner`: it pins the badge over its parent's top-right corner, out of the
   parent's layout, as on a button. The HUD sample's bag badge uses it in place of inline styles.
+- A control inside a disabled tab view, list, scroll view or foldout fades once, to 0.4, instead
+  of twice; `Tools~/check.mjs` fails on a fading control left out of that rule.
 - `HHTooltip` stays on screen: near the bottom of its document it shows above its target, and near
   the right edge it shifts left, once it knows its own size.
 - A light theme, `hh-theme-light.tss` with `hh-tokens-light.uss`, a draft for review: dark text on
