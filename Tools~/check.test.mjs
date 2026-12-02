@@ -215,6 +215,7 @@ const cases = [
   ["a focusable control with no disabled rule fails", (d) => edit(d, "Runtime/Styles/hh-components.uss", ".hh-tabs.unity-tab-view:disabled,\n", ""), 1, /HHTabs\.cs: HHTabs can take focus but no :disabled rule/],
   ["a focusable control the gallery never disables fails", (d) => edit(d, "Editor/HHGallery.cs", "            lockedList.SetEnabled(false);\n", ""), 1, /HHListView\.cs: HHListView is never built disabled in the gallery/],
   ["a control left out of the single-fade rule fails", (d) => edit(d, "Runtime/Styles/hh-components.uss", ".hh-tabs.unity-tab-view:disabled .hh-stepper,\n", ""), 1, /a \.hh-stepper inside a disabled \.hh-tabs fades twice/],
+  ["a fade written across two compounds fails", (d) => edit(d, "Runtime/Styles/hh-components.uss", ".hh-icon-button:disabled {", ".hh-card .hh-badge:disabled {\n    opacity: 0.4;\n}\n\n.hh-icon-button:disabled {"), 1, /`\.hh-card \.hh-badge:disabled` fades on :disabled across two compounds/],
   ["a new fading control must join the single-fade rule", (d) => edit(d, "Runtime/Styles/hh-components.uss", ".hh-icon-button:disabled {", ".hh-badge:disabled {\n    opacity: 0.4;\n}\n\n.hh-icon-button:disabled {"), 1, /a \.hh-badge inside a disabled \.hh-foldout fades twice/],
   ["a disabled control is matched by type, not variable name", (d) => {
     const p = join(d, "Editor/HHGallery.cs");
