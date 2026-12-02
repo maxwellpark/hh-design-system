@@ -129,15 +129,20 @@ namespace HootonHeroics.DesignSystem
 
         // One Escape press reaches the dialogs twice, as a key event and as Unity's cancel, and closing the top dialog
         // moves focus into the one beneath, so the second would close that too. Whichever comes first closes a dialog;
-        // the other, in the same frame, is used up without closing anything. Tests set CurrentFrame.
+        // the other, in the same frame and within SamePressSeconds, is used up without closing anything. The time
+        // matters where the frame doesn't advance between presses, as it may not in an editor window. Tests set both.
+        internal const double SamePressSeconds = 0.1;
         internal static int cancelFrame = -1;
+        internal static double cancelTime = double.NegativeInfinity;
         internal static Func<int> CurrentFrame = () => Time.frameCount;
+        internal static Func<double> Now = () => Time.realtimeSinceStartupAsDouble;
 
-        /// True when the cancel was used: it closed this dialog, or a dialog already closed on this frame's cancel.
+        /// True when the cancel was used: it closed this dialog, or a dialog already closed on this press.
         internal bool HandleCancelOnce()
         {
             var frame = CurrentFrame();
-            if (frame == cancelFrame)
+            var now = Now();
+            if (frame == cancelFrame && now - cancelTime < SamePressSeconds)
             {
                 return true;
             }
@@ -146,6 +151,7 @@ namespace HootonHeroics.DesignSystem
                 return false;
             }
             cancelFrame = frame;
+            cancelTime = now;
             return true;
         }
 

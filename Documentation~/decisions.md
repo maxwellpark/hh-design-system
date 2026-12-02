@@ -79,7 +79,8 @@
   apart from a busy game scene behind it. To change: `--hh-color-scrim` and its mirrors.
 - Default 2026-11-26 [reviewed 2026-12-02]: Escape closes a dialog on its `KeyDownEvent`, and on
   Unity's `NavigationCancelEvent` for the same press. Since 2026-12-02 (owner), whichever reaches a
-  dialog first closes it and the other is used up in that frame, so with two dialogs open one
+  dialog first closes it and the other is used up in that frame (within 0.1s, since an editor
+  window's frame may not advance between presses), so with two dialogs open one
   press closes only the top one, though closing it moves focus into the one beneath. Why: a press
   is one request. A cancel that lands outside every dialog (focus returned to, say, a pause menu)
   isn't caught, so the pause menu would also see it. To change: `HHDialog.HandleCancelOnce`.

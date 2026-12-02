@@ -152,8 +152,13 @@ namespace HootonHeroics.DesignSystem.Tests
         public void OneEscapeClosesOnlyTheTopOfTwoDialogs()
         {
             var frame = 100;
-            var previous = HHDialog.CurrentFrame;
+            var time = 10.0;
+            var previousFrame = HHDialog.CurrentFrame;
+            var previousNow = HHDialog.Now;
             HHDialog.CurrentFrame = () => frame;
+            HHDialog.Now = () => time;
+            HHDialog.cancelFrame = -1;
+            HHDialog.cancelTime = double.NegativeInfinity;
             try
             {
                 var root = new VisualElement();
@@ -166,19 +171,23 @@ namespace HootonHeroics.DesignSystem.Tests
 
                 Assert.That(over.HandleCancelOnce(), Is.True, "the key event closes the top dialog");
                 Assert.That(over.IsOpen, Is.False);
+                time += 0.01;
                 Assert.That(under.HandleCancelOnce(), Is.True, "the same press's cancel is used up");
                 Assert.That(under.IsOpen, Is.True, "so the dialog beneath stays open");
 
-                frame++;
-                Assert.That(under.HandleCancelOnce(), Is.True, "the next press closes it");
+                time += 0.5;
+                Assert.That(under.HandleCancelOnce(), Is.True, "a later press in a frame that hasn't advanced, as in an editor window, still closes it");
                 Assert.That(under.IsOpen, Is.False);
                 frame++;
+                time += 0.5;
                 Assert.That(under.HandleCancelOnce(), Is.False, "a closed dialog doesn't take a later press");
             }
             finally
             {
-                HHDialog.CurrentFrame = previous;
+                HHDialog.CurrentFrame = previousFrame;
+                HHDialog.Now = previousNow;
                 HHDialog.cancelFrame = -1;
+                HHDialog.cancelTime = double.NegativeInfinity;
             }
         }
 
