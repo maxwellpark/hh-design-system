@@ -395,6 +395,9 @@ for (const [selectors, body] of ruleBodies) {
   for (const selector of selectors) {
     const compounds = selector.split(/\s*>\s*|\s+/);
     const own = compounds[0].match(/^\.(hh-[\w-]+)/);
+    if (/:disabled(?![\w-])/.test(selector) && opacity !== null && opacity < 1 && compounds.length > 1) {
+      problems.push(`hh-components.uss: \`${selector}\` fades on :disabled across two compounds; write a control's fade as one compound so the single-fade check sees it`);
+    }
     if (compounds.length === 1 && own && /:disabled(?![\w-])/.test(compounds[0]) && opacity !== null && opacity < 1) {
       fadeCompounds.set(own[1], compounds[0]);
     }
