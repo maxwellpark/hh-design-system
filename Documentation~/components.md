@@ -292,7 +292,7 @@ One notification card. `HHToastStack.Show` creates these; `Dismiss()` removes on
   - `text` (string, default empty): The message.
   - `tone` (HHToastTone, default Info): Info, Success, Warning or Danger; Info has no modifier class.
 - **States:** No interactive states. Tone is a class.
-- **Tokens:** `--hh-color-peach`, `--hh-color-pink`, `--hh-color-surface`, `--hh-color-teal`, `--hh-color-text`, `--hh-color-violet-light`, `--hh-font-size-md`, `--hh-radius-md`, `--hh-space-1`, `--hh-space-2`, `--hh-space-3`, `--hh-space-4`
+- **Tokens:** `--hh-color-card-edge`, `--hh-color-peach`, `--hh-color-pink`, `--hh-color-surface`, `--hh-color-teal`, `--hh-color-text`, `--hh-color-violet-light`, `--hh-font-size-md`, `--hh-radius-md`, `--hh-space-1`, `--hh-space-2`, `--hh-space-3`, `--hh-space-4`
 
 ## HHToastStack
 
