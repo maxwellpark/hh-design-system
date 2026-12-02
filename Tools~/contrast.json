@@ -74,7 +74,7 @@
       "text": "track",
       "on": "surface",
       "min": 3,
-      "accepted": { "ratio": 1.39, "why": "palette from 0.1; lightening the track drops the fills under 3:1, so it waits on the owner's choice in BACKLOG.md" }
+      "accepted": { "ratio": 1.39, "why": "accepted by the owner 2026-12-02: the fill and handle carry the value, and lightening the track drops the fills under 3:1" }
     },
     {
       "use": "Button text",
