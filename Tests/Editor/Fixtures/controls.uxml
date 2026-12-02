@@ -9,6 +9,9 @@
     <hh:HHIconButton name="icon-button" tooltip="Settings" />
     <hh:HHBadge name="badge" count="120" tone="Pink" />
     <hh:HHBadge name="dot" dot="true" count="4" />
+    <hh:HHButton name="corner-host" text="Inbox">
+        <hh:HHBadge name="corner-badge" count="2" corner="true" />
+    </hh:HHButton>
     <hh:HHDialog name="dialog" title="Quit?" require-choice="true">
         <ui:Label name="dialog-body" text="Unsaved progress will be lost." />
     </hh:HHDialog>

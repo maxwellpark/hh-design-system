@@ -65,9 +65,11 @@
   length reads from the gaps rather than the empty segments' edges. Why: filled segments, which
   carry the value, are 4.1:1 or more against empty ones. To change: give empty segments a
   `violet-light` border, which the contrast check would then hold to 3:1.
-- Default 2026-11-26 [reviewed 2026-12-02]: a badge sits beside or over a control by the game's own
-  layout; nothing positions it inside a button. Why: a Label inside a Button overlaps the button's
-  text, which isn't a layout child. To change: add a corner-anchored `.hh-badge--corner` rule.
+- Default 2026-11-26 [reviewed 2026-12-02]: a badge sits beside a control by the game's own layout,
+  or, since 2026-12-02 (owner), over a control's top-right corner with `corner`
+  (`.hh-badge--corner`: absolute, 6px out, a dot 2px). Why: a Label inside a Button overlaps the
+  button's text, which isn't a layout child, so the corner badge leaves the layout. To change: the
+  `.hh-badge--corner` rules.
 - Default 2026-11-26 [reviewed 2026-12-02]: toast tones show as a 4px left edge on a `surface` card, not
   a filled background. Why: text stays white on `surface` (15:1) for every tone, and each edge is
   5.7:1 or more against the card. To change: the `.hh-toast--*` rules.
@@ -198,7 +200,7 @@
 Owner decisions, 2026-12-02. Every default above was reviewed: the look-and-feel ones one by one,
 the tooling and layout ones accepted as they stand. Four were kept with a follow-up in BACKLOG.md:
 tooltips flip near a panel edge (done 2026-12-02), a control under a disabled container fades once, badges gain a
-corner class, and stacked dialogs ignore the cancel of an Escape already handled (done 2026-12-02).
+corner class (done 2026-12-02), and stacked dialogs ignore the cancel of an Escape already handled (done 2026-12-02).
 
 - Owner 2026-12-02: buttons move to darker violets, `button` #754EE6 (4.8:1 with white text) and
   `button-hover` #6E4AD9 (5.2:1), replacing the two accepted exceptions. The hover fill is 2.9:1
