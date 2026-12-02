@@ -9,33 +9,45 @@ asmdef with Unity 6000.0.85f2's own compiler and source generators; it doesn't i
 since the editor won't open a project without a licence. "Tests written" items are also held by `check.mjs`'s reference check,
 which fails on a control with no EditMode test.
 
+1. Darker button violets (owner, 2026-12-02): `--hh-color-button` #754EE6 and
+   `--hh-color-button-hover` #6E4AD9 in `hh-tokens.uss`, `HHTheme`, `tokens.json` and Godot, and
+   the two `accepted` entries leave `Tools~/contrast.json`. Check: `check.mjs` with no accepted
+   lines for buttons, GOAL.md's below-AA row (1 of N), `check-tokens.mjs`, and the gate.
+
+2. A light theme, drafted for the owner's review: `hh-tokens-light.uss` and `hh-theme-light.tss`,
+   every role inverted, with no accepted exceptions; the gallery's theme preview offers it.
+   Check: `check.mjs` holds every pair to AA in the light theme, the reference and theming guide
+   name it, and the gate. The palette is the owner's to approve in the PR.
+
+3. Tooltips flip near an edge: `HHTooltip` places itself above the target, or shifts left, when
+   below-left would leave the panel. Check: a test of the placement function for each edge, and
+   the gate.
+
+4. One fade under a disabled container: a control inside a disabled tab view, list or scroll view
+   fades once, to 0.4, not twice. Check: `check.mjs` (or a planted case) holds an `opacity: 1`
+   rule for each focusable control under each container, and the gate.
+
+5. A badge corner class: `.hh-badge--corner` anchors a badge to its parent's top-right corner, as
+   the HUD sample does with four inline styles, which it then uses. Check: the reference, a test,
+   the HUD sample, and the gate.
+
+6. Stacked dialogs and Escape: with two dialogs open, the `NavigationCancelEvent` for an Escape a
+   dialog already handled on its key event doesn't also close the one beneath. Check: a test with
+   two dialogs, the decisions entry updated, and the gate.
+
 ## Blocked on owner
 
-- A transparent studio mark. `Brand~/hh-logo.png` (and the website's copy) is opaque on a ground darker than `color.bg`, so a faint square shows around it on the splash. Needs the owner's art: a cut-out of the mark, or a decision to match the field to it.
-- Confirm GOAL.md.
-- Open v0.2 in Unity 6: it compiles, the Basic UI sample runs, `hh-theme.tss` finds its two
-  stylesheets, `HHProgressBar` takes `value` and `title` from UXML. Nothing here has run in Unity.
-- Tag `v0.2.0` once it opens cleanly; tags wait on an ask.
-- Button contrast, from the 0.1 palette: white on `--hh-color-button` is 4.0:1 and on
-  `--hh-color-button-hover` 2.5:1, both under AA's 4.5:1 (accepted in `Tools~/contrast.json` until
-  decided). Options: set `button` to `#754EE6` (4.8:1) and `button-hover` to `#6E4AD9` (5.2:1), or
-  dark (`bg`) text on the current hover colour, 7.0:1. Recommended: the darker violets, which keep
-  the look. Since the button tokens are their own, this no longer touches accent text or borders.
-- A Unity licence for batch mode, so the gate can also import USS, TSS and UXML and run the tests:
-  on Linux, 6000.0 exits 198 ("No valid Unity Editor license found") before importing anything.
-  The house standards' route is a Unity account made for automation, activated through `op run`.
-- Run the EditMode tests (`Tests/Editor`) in Unity 6: none has run, since batch mode refuses tests
-  without a licence. Also decide whether they run through unity-packages' unity-verify, as other
-  Unity repos do.
-- The open-core split: which controls stay MIT and which go in the paid Pro pack.
-- Publishing: an OpenUPM listing, then the Asset Store.
-- A light theme's palette. Mechanically it's a `hh-tokens-light.uss` the contrast check holds to AA,
-  but it inverts every colour role (accent text dark on white, button text dark or light), which is
-  a brand choice. With the palette, the theme sheet and check are a short item.
-- Drop `HHTheme`'s hand-kept mirror, as the runtime-token item first asked? `HHTokens` now reads
-  resolved tokens, but `HHTheme` also serves code with no styled element (sprites, materials),
-  so the mirror and its check were kept. Keep it, or drop `HHTheme`?
-- Captures of the component gallery and both samples in each theme, from an editor with graphics.
+- A transparent cut-out of the studio mark. `Brand~/hh-logo.png` (and the website's copy) is
+  opaque on a ground darker than `color.bg`, so a faint square shows around it on the splash; the
+  owner supplies the cut-out (decided 2026-12-02).
+- Open v0.2 in Unity 6 on the owner's machine: it compiles, the Basic UI sample runs, `hh-theme.tss`
+  finds its two stylesheets, `HHProgressBar` takes `value` and `title` from UXML. Nothing here has
+  run in Unity. Check the foldout's arrow tint while there.
+- Run the EditMode tests (`Tests/Editor`) through unity-packages' `unity-verify` on the owner's
+  machine (decided 2026-12-02); none has run, since batch mode in the cloud has no licence.
+- Tag `v0.2.0` once it opens cleanly; tags wait on an ask. Then an OpenUPM submission, prepared for
+  the owner to send (decided 2026-12-02).
+- Captures of the component gallery and the samples in each theme, from an editor with graphics.
 
 ## Ideas
 
@@ -46,6 +58,7 @@ which fails on a control with no EditMode test.
 
 ## Done
 
+- 2026-12-02: owner decisions: the eight Blocked choices decided and the 52 defaults in `decisions.md` reviewed (20 look and feel one by one, the rest accepted); GOAL.md confirmed; six follow-ups in Ready (branch `max/owner-decisions`).
 - 2026-11-30: pause menu cancel: `NavigationCancelEvent` on the open menu resumes, or during a Hold to quit hold only releases it, and `Resume` releases any hold; a static Esc `HHKeyHint` after Resume; the sample table requires `HHKeyHint` for PauseMenu, with a planted case (branch `max/pause-cancel`).
 - 2026-11-30: HUD sample's key prompt: a B `HHKeyHint` beside the bag button, in a row of their own, sinking while the button holds the pointer (its capture and capture-out, so only a press Clickable acts on sinks it); the sample table requires `HHKeyHint`, with a planted case (branch `max/hud-key-hint`).
 - 2026-11-30: Settings sample's Advanced section: an `HHFoldout` on the Video tab, closed at first, of Vsync and Field of view, in the `Settings` struct with saved defaults, `Current` and `Revert`; the sample table requires `HHFoldout`, with a planted case (branch `max/settings-advanced`).
