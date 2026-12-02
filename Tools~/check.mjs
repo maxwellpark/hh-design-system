@@ -382,6 +382,51 @@ for (const name of readdirSync("Runtime").filter((file) => file.endsWith(".cs"))
   }
 }
 
+// A control inside a disabled container fades once: every class with a single-compound :disabled rule under 1 opacity
+// keeps opacity 1 under each container's :disabled compound, since Unity marks the container's descendants disabled too
+const ruleBodies = [...componentRules.matchAll(/([^{}]+)\{([^}]*)\}/g)].map(([, selector, body]) => [selector.split(",").map((s) => s.trim()), body]);
+const opacityOf = (body) => {
+  const m = body.match(/(?:^|;|\s)opacity\s*:\s*([\d.]+)/);
+  return m ? parseFloat(m[1]) : null;
+};
+const fadeCompounds = new Map();
+for (const [selectors, body] of ruleBodies) {
+  const opacity = opacityOf(body);
+  for (const selector of selectors) {
+    const compounds = selector.split(/\s*>\s*|\s+/);
+    const own = compounds[0].match(/^\.(hh-[\w-]+)/);
+    if (compounds.length === 1 && own && /:disabled(?![\w-])/.test(compounds[0]) && opacity !== null && opacity < 1) {
+      fadeCompounds.set(own[1], compounds[0]);
+    }
+  }
+}
+const fadeContainers = ["hh-foldout", "hh-tabs", "hh-list-view", "hh-scroll-view"];
+const restored = new Set();
+for (const [selectors, body] of ruleBodies) {
+  if (opacityOf(body) !== 1) {
+    continue;
+  }
+  for (const selector of selectors) {
+    const compounds = selector.split(/\s+/);
+    const inner = compounds.length === 2 && compounds[1].match(/^\.(hh-[\w-]+)$/);
+    if (inner) {
+      restored.add(`${compounds[0]} ${inner[1]}`);
+    }
+  }
+}
+for (const container of fadeContainers) {
+  const outer = fadeCompounds.get(container);
+  if (!outer) {
+    problems.push(`hh-components.uss: container .${container} has no single-compound :disabled fade`);
+    continue;
+  }
+  for (const control of fadeCompounds.keys()) {
+    if (!restored.has(`${outer} ${control}`)) {
+      problems.push(`hh-components.uss: a .${control} inside a disabled .${container} fades twice; add \`${outer} .${control}\` to the opacity: 1 rule`);
+    }
+  }
+}
+
 // Accessibility modifiers override every token of their kind, and only tokens: motion to 0s, type to 1.25x rounded
 const modifiers = { "hh-reduced-motion": ["duration-", () => "0s"], "hh-large-text": ["font-size-", (raw) => `${Math.round(parseFloat(raw) * 1.25)}px`] };
 for (const [className, [kind, expect]] of Object.entries(modifiers)) {

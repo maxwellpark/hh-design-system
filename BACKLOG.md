@@ -12,22 +12,19 @@ which fails on a control with no EditMode test.
 1. Tooltips flip near an edge: `HHTooltip` places itself above the target, or shifts left, when
    below-left would leave the panel. Check: a test of the placement function for each edge, and
    the gate.
-2. One fade under a disabled container: a control inside a disabled tab view, list or scroll view
-   fades once, to 0.4, not twice. Check: `check.mjs` (or a planted case) holds an `opacity: 1`
-   rule for each focusable control under each container, and the gate.
-3. A badge corner class: `.hh-badge--corner` anchors a badge to its parent's top-right corner,
+2. A badge corner class: `.hh-badge--corner` anchors a badge to its parent's top-right corner,
    replacing the four inline styles the HUD sample uses today, which then switches to the class.
    Check: the reference, a test, the HUD sample, and the gate.
-4. Stacked dialogs and Escape: with two dialogs open, the `NavigationCancelEvent` for an Escape a
+3. Stacked dialogs and Escape: with two dialogs open, the `NavigationCancelEvent` for an Escape a
    dialog already handled on its key event doesn't also close the one beneath. Check: a test with
    two dialogs, the decisions entry updated, and the gate.
 
-5. Text caret and selection colour from the tokens: check in Unity 6 whether the default theme's
+4. Text caret and selection colour from the tokens: check in Unity 6 whether the default theme's
    caret and selection colours read on the light theme's inputs; if not, set `--unity-cursor-color`
    and `--unity-selection-color` on `.hh-text-field`'s input from the tokens (names checked against
    6000.0). Check: the gate's class check, and a capture in the light theme.
 
-6. An MCP server for the design system, so an agent building a game's UI uses the real controls
+5. An MCP server for the design system, so an agent building a game's UI uses the real controls
    and tokens rather than guessing: `Tools~/mcp/server.mjs`, read-only, over stdio, on Node 22 with
    no npm dependencies like the other tools. It reads the package's own files each call, so it
    can't drift.
@@ -85,6 +82,7 @@ which fails on a control with no EditMode test.
 
 ## Done
 
+- 2026-12-02: one fade under a disabled container: an `opacity: 1` rule for each of the 13 fading controls under each of the four containers' `:disabled`, held by a new `check.mjs` rule that derives both lists from the stylesheet, with two planted cases (branch `max/single-fade`).
 - 2026-12-02: light theme draft: `hh-tokens-light.uss` and `hh-theme-light.tss`, every pair passing AA outright (76 pairs, a third theme in the check), dark text on white cards, violet buttons under a new `on-button` token, deep tones; the gallery picker finds it, the Basic UI sample's themes, the READMEs and the guides name it, and a planted light-theme case; the palette approved by the owner (branch `max/light-theme`).
 - 2026-12-02: darker button violets (owner's choice): `button` #754EE6 and `button-hover` #6E4AD9 in the tokens, `HHTheme`, `tokens.json` and Godot; the two button exceptions are now plain AA pairs, the focus ring on a button is a new pair (accepted at 2.93 by the owner), the accepted-pair planted cases use the empty track, and GOAL's AA line is ticked (branch `max/button-violets`).
 - 2026-12-02: owner decisions: the Blocked choices decided, the empty track's exception accepted, and the 52 defaults in `decisions.md` reviewed (20 look and feel one by one, the rest accepted); GOAL.md confirmed; six items added to Ready (branch `max/owner-decisions`).

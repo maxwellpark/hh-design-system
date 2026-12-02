@@ -1,6 +1,8 @@
 # Changelog
 
 ## [Unreleased]
+- A control inside a disabled tab view, list, scroll view or foldout fades once, to 0.4, instead
+  of twice; `Tools~/check.mjs` fails on a fading control left out of that rule.
 - A light theme, `hh-theme-light.tss` with `hh-tokens-light.uss`, a draft for review: dark text on
   white cards, violet buttons under white text, a deep navy focus ring, and deep teal, pink and
   peach, with every contrast pair passing AA outright.

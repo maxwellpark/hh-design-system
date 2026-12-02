@@ -166,10 +166,11 @@
   and nothing in `Scroller`, `ScrollerSlider`, `ScrollView` or the slider classes turns that off (read
   in `UnityEngine.UIElementsModule.dll`'s IL). So `.hh-scroll-view` and `.hh-list-view` colour a
   focused scroller's handle, and the focus check treats `ScrollView` as focusable.
-- Default 2026-11-26 [reviewed 2026-12-02]: a control inside a disabled tab view, list or scroll view fades
-  twice, to about 0.16, since Unity marks every descendant disabled and each fades itself. Why: a
-  disabled screen reads as clearly off, and undoing it would need a rule per control per container.
-  To change: add `opacity: 1` rules for controls under a disabled container, as the stepper's arrows have.
+- Default 2026-11-26 [reviewed 2026-12-02]: a control inside a disabled tab view, list, scroll view
+  or foldout fades once, to 0.4, like any disabled control. Unity marks every descendant disabled,
+  so each would fade itself again, to about 0.16; since 2026-12-02 (owner) an `opacity: 1` rule
+  for every fading control under every container's `:disabled` stops that, and `check.mjs` holds
+  the list. To change: that rule in `hh-components.uss` and `fadeContainers` in `check.mjs`.
 - Default 2026-11-26 [reviewed 2026-12-02]: `HHHoldButton` holds for one second by default, has no Clickable so
   `clicked` never fires (listen to `Confirmed`), and a gamepad's submit does nothing, since Unity sends
   submit as a single event with no release. Why: a second is
