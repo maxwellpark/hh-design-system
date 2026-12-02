@@ -1,6 +1,9 @@
 # Changelog
 
 ## [Unreleased]
+- A light theme, `hh-theme-light.tss` with `hh-tokens-light.uss`, a draft for review: dark text on
+  white cards, lavender buttons under dark text, and deep teal, pink and peach, with every contrast
+  pair passing AA outright. The gallery's theme picker and the Basic UI sample's Theme button offer it.
 - Buttons use darker violets, `--hh-color-button` #754EE6 and `--hh-color-button-hover` #6E4AD9,
   so their white text meets AA (4.8:1 and 5.2:1, from 4.0 and 2.5); hover is now slightly darker
   than rest rather than lighter. Games that set these tokens themselves are unaffected.

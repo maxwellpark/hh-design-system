@@ -1,0 +1,5 @@
+/* The light theme: pick it as a PanelSettings' Theme Style Sheet in place of hh-theme.tss */
+@import url("unity-theme://default");
+@import url("hh-tokens-light.uss");
+@import url("hh-components.uss");
+@import url("hh-dropdown-menu.uss");
