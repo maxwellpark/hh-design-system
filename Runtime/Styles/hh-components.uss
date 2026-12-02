@@ -844,12 +844,70 @@
 }
 
 /* Tabs, lists, scroll views and foldouts fade when disabled, as the fields do; the Unity class outranks the default
-   theme's rule. A control inside one fades again, to about 0.16, as decisions.md records */
+   theme's rule */
 .hh-foldout.unity-foldout:disabled,
 .hh-tabs.unity-tab-view:disabled,
 .hh-list-view.unity-list-view:disabled,
 .hh-scroll-view.unity-scroll-view:disabled {
     opacity: 0.4;
+}
+
+/* Unity marks everything inside a disabled container disabled too, so a control in one would fade again, to about
+   0.16. Each fading control keeps its full opacity there, so the container's one fade is all it gets. check.mjs
+   holds this list to every control with a :disabled fade, under every container */
+.hh-foldout.unity-foldout:disabled .hh-button,
+.hh-foldout.unity-foldout:disabled .hh-icon-button,
+.hh-foldout.unity-foldout:disabled .hh-hold-button,
+.hh-foldout.unity-foldout:disabled .hh-toggle,
+.hh-foldout.unity-foldout:disabled .hh-slider,
+.hh-foldout.unity-foldout:disabled .hh-dropdown,
+.hh-foldout.unity-foldout:disabled .hh-text-field,
+.hh-foldout.unity-foldout:disabled .hh-radio-group,
+.hh-foldout.unity-foldout:disabled .hh-stepper,
+.hh-foldout.unity-foldout:disabled .hh-foldout,
+.hh-foldout.unity-foldout:disabled .hh-tabs,
+.hh-foldout.unity-foldout:disabled .hh-list-view,
+.hh-foldout.unity-foldout:disabled .hh-scroll-view,
+.hh-tabs.unity-tab-view:disabled .hh-button,
+.hh-tabs.unity-tab-view:disabled .hh-icon-button,
+.hh-tabs.unity-tab-view:disabled .hh-hold-button,
+.hh-tabs.unity-tab-view:disabled .hh-toggle,
+.hh-tabs.unity-tab-view:disabled .hh-slider,
+.hh-tabs.unity-tab-view:disabled .hh-dropdown,
+.hh-tabs.unity-tab-view:disabled .hh-text-field,
+.hh-tabs.unity-tab-view:disabled .hh-radio-group,
+.hh-tabs.unity-tab-view:disabled .hh-stepper,
+.hh-tabs.unity-tab-view:disabled .hh-foldout,
+.hh-tabs.unity-tab-view:disabled .hh-tabs,
+.hh-tabs.unity-tab-view:disabled .hh-list-view,
+.hh-tabs.unity-tab-view:disabled .hh-scroll-view,
+.hh-list-view.unity-list-view:disabled .hh-button,
+.hh-list-view.unity-list-view:disabled .hh-icon-button,
+.hh-list-view.unity-list-view:disabled .hh-hold-button,
+.hh-list-view.unity-list-view:disabled .hh-toggle,
+.hh-list-view.unity-list-view:disabled .hh-slider,
+.hh-list-view.unity-list-view:disabled .hh-dropdown,
+.hh-list-view.unity-list-view:disabled .hh-text-field,
+.hh-list-view.unity-list-view:disabled .hh-radio-group,
+.hh-list-view.unity-list-view:disabled .hh-stepper,
+.hh-list-view.unity-list-view:disabled .hh-foldout,
+.hh-list-view.unity-list-view:disabled .hh-tabs,
+.hh-list-view.unity-list-view:disabled .hh-list-view,
+.hh-list-view.unity-list-view:disabled .hh-scroll-view,
+.hh-scroll-view.unity-scroll-view:disabled .hh-button,
+.hh-scroll-view.unity-scroll-view:disabled .hh-icon-button,
+.hh-scroll-view.unity-scroll-view:disabled .hh-hold-button,
+.hh-scroll-view.unity-scroll-view:disabled .hh-toggle,
+.hh-scroll-view.unity-scroll-view:disabled .hh-slider,
+.hh-scroll-view.unity-scroll-view:disabled .hh-dropdown,
+.hh-scroll-view.unity-scroll-view:disabled .hh-text-field,
+.hh-scroll-view.unity-scroll-view:disabled .hh-radio-group,
+.hh-scroll-view.unity-scroll-view:disabled .hh-stepper,
+.hh-scroll-view.unity-scroll-view:disabled .hh-foldout,
+.hh-scroll-view.unity-scroll-view:disabled .hh-tabs,
+.hh-scroll-view.unity-scroll-view:disabled .hh-list-view,
+.hh-scroll-view.unity-scroll-view:disabled .hh-scroll-view {
+    opacity: 1;
 }
 
 /* A hold button is a button with a bar along its foot, in the button's text colour, filling while held; the bar is driven from C#
