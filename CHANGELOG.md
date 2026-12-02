@@ -1,6 +1,8 @@
 # Changelog
 
 ## [Unreleased]
+- `HHTooltip` stays on screen: near the bottom of its document it shows above its target, and near
+  the right edge it shifts left, once it knows its own size.
 - A light theme, `hh-theme-light.tss` with `hh-tokens-light.uss`, a draft for review: dark text on
   white cards, violet buttons under white text, a deep navy focus ring, and deep teal, pink and
   peach, with every contrast pair passing AA outright.

@@ -3,11 +3,13 @@ using UnityEngine.UIElements;
 
 namespace HootonHeroics.DesignSystem
 {
-    /// Shows a label below its target after a hover or focus delay, since runtime panels don't show `tooltip`; icon buttons have one already.
+    /// Shows a label below its target (above it near the bottom of the document) after a hover or focus delay, since runtime panels don't show `tooltip`; icon buttons have one already.
     public class HHTooltip : Manipulator
     {
         public const string UssClassName = "hh-tooltip";
         public const long DefaultDelayMs = 500;
+        /// The space between the target and the label.
+        public const float Gap = 4f;
 
         private readonly string text;
         private readonly Label label;
@@ -84,7 +86,8 @@ namespace HootonHeroics.DesignSystem
             }
         }
 
-        /// Shows the label below the target at once, if there's text and somewhere to draw it.
+        /// Shows the label below the target at once, if there's text and somewhere to draw it. Once the label has a
+        /// size it moves above the target, or left, if below-left would leave the layer.
         internal void Show()
         {
             var layer = Layer ?? (target?.panel != null ? TopLevel(target) : null);
@@ -93,11 +96,64 @@ namespace HootonHeroics.DesignSystem
                 return;
             }
             label.text = Text;
-            var bounds = target.worldBound;
-            var origin = layer.WorldToLocal(new Vector2(bounds.xMin, bounds.yMax));
-            label.style.left = origin.x;
-            label.style.top = origin.y + 4f;
+            if (label.parent == layer)
+            {
+                // Shown already, as when focus follows a hover: place it again rather than restart below-left
+                Reposition(layer);
+                return;
+            }
+            // A label never laid out has no size, so it waits hidden for its first layout rather than show unplaced
+            var size = label.layout.size;
+            var known = size.x > 0f && size.y > 0f;
+            label.style.visibility = known ? Visibility.Visible : Visibility.Hidden;
+            MoveTo(Place(layer.WorldToLocal(target.worldBound), known ? size : Vector2.zero, Area(layer)));
             layer.Add(label);
+            label.RegisterCallbackOnce<GeometryChangedEvent>(_ => Reposition(layer));
+        }
+
+        // Places the label with its laid-out size, and shows it; new text that changes its size moves it again
+        private void Reposition(VisualElement layer)
+        {
+            if (label.parent != layer || target == null)
+            {
+                return;
+            }
+            MoveTo(Place(layer.WorldToLocal(target.worldBound), label.layout.size, Area(layer)));
+            label.style.visibility = Visibility.Visible;
+        }
+
+        private static Rect Area(VisualElement layer)
+        {
+            return new Rect(Vector2.zero, layer.layout.size);
+        }
+
+        private void MoveTo(Vector2 position)
+        {
+            label.style.left = position.x;
+            label.style.top = position.y;
+        }
+
+        /// Where a label of this size goes for a target, both in the layer's space: below the target's left edge;
+        /// above it instead when below would leave the area and above fits; shifted left to keep its right edge in
+        /// the area, but never past the area's left edge. An area with no size (not laid out) leaves it below-left.
+        internal static Vector2 Place(Rect target, Vector2 size, Rect area)
+        {
+            var x = target.xMin;
+            var y = target.yMax + Gap;
+            if (!(area.width > 0f && area.height > 0f))
+            {
+                return new Vector2(x, y);
+            }
+            var above = target.yMin - Gap - size.y;
+            if (y + size.y > area.yMax && above >= area.yMin)
+            {
+                y = above;
+            }
+            if (x + size.x > area.xMax)
+            {
+                x = area.xMax - size.x;
+            }
+            return new Vector2(Mathf.Max(x, area.xMin), y);
         }
 
         internal void Hide()
