@@ -18,7 +18,8 @@ Once a release is tagged, pin it by adding the tag to the URL, for example `#v0.
 Create a **Panel Settings** asset (Assets > Create > UI Toolkit > Panel Settings Asset) and set its
 **Theme Style Sheet** to `Packages/com.hootonheroics.designsystem/Runtime/Styles/hh-theme.tss`.
 The theme brings Unity's default control styles, the tokens and the components, for every document
-on that panel. `hh-theme-high-contrast.tss` is the same with the high-contrast tokens.
+on that panel. `hh-theme-high-contrast.tss` and `hh-theme-light.tss` are the same with the
+high-contrast and light tokens.
 
 ## 3. Lay out the screen in UXML
 

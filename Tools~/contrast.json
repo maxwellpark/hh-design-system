@@ -12,6 +12,8 @@
     { "use": "Checked toggle tick on its fill", "text": "text", "on": "violet", "min": 3 },
     { "use": "Dropdown list item text", "text": "text", "on": "surface" },
     { "use": "Dropdown list checkmark", "text": "teal", "on": "surface", "min": 3 },
+    { "use": "Dropdown list item text, hovered", "text": "text", "on": "track" },
+    { "use": "Dropdown list checkmark, hovered", "text": "teal", "on": "track", "min": 3 },
     { "use": "Hovered list row text", "text": "text", "on": "track" },
     { "use": "Selected list row text", "text": "text", "on": "violet-ghost-hover", "over": "surface" },
     { "use": "Selected list row edge against a card", "text": "violet-light", "on": "surface", "min": 3 },
@@ -23,7 +25,7 @@
     { "use": "Success toast edge against its card", "text": "teal", "on": "surface", "min": 3 },
     { "use": "Warning toast edge against its card", "text": "peach", "on": "surface", "min": 3 },
     { "use": "Danger toast edge against its card", "text": "pink", "on": "surface", "min": 3 },
-    { "use": "Hold button fill against the button, hovered or not", "text": "text", "on": "button", "min": 3 },
+    { "use": "Hold button fill against the button, hovered or not", "text": "on-button", "on": "button", "min": 3 },
     { "use": "Icon button icon", "text": "violet-light", "on": "violet-ghost", "over": "surface", "min": 3 },
     { "use": "Icon button icon, hovered", "text": "violet-light", "on": "violet-ghost-hover", "over": "surface", "min": 3 },
     { "use": "Badge text, violet", "text": "bg", "on": "violet-light" },
@@ -76,8 +78,8 @@
       "min": 3,
       "accepted": { "ratio": 1.39, "why": "accepted by the owner 2026-12-02: the fill and handle carry the value, and lightening the track drops the fills under 3:1" }
     },
-    { "use": "Button text", "text": "text", "on": "button" },
-    { "use": "Button text, hovered", "text": "text", "on": "button-hover" },
+    { "use": "Button text", "text": "on-button", "on": "button" },
+    { "use": "Button text, hovered", "text": "on-button", "on": "button-hover" },
     {
       "use": "Focus ring on a button, against its fill",
       "text": "focus",
