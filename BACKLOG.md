@@ -9,34 +9,21 @@ asmdef with Unity 6000.0.85f2's own compiler and source generators; it doesn't i
 since the editor won't open a project without a licence. "Tests written" items are also held by `check.mjs`'s reference check,
 which fails on a control with no EditMode test.
 
-1. Darker button violets (owner, 2026-12-02): `--hh-color-button` #754EE6 and
-   `--hh-color-button-hover` #6E4AD9 in `hh-tokens.uss`, `HHTheme`, `Brand~/tokens.json` and
-   Godot's `hh_tokens.gd`, and the two button `accepted` entries leave `Tools~/contrast.json`. The
-   planted cases "accepted pair getting worse" and "accepted pair that now passes fails" in
-   `check.test.mjs` edit the old button values, so they move to the empty track's entry. Check:
-   `check.mjs` with only the track accepted, GOAL.md's below-AA row at "1 of 144, the empty track,
-   accepted by the owner" and its "every text colour meets AA" line ticked, `check-tokens.mjs`,
-   the planted cases, a CHANGELOG line, and the gate.
-
-2. A light theme, drafted for the owner's review: `hh-tokens-light.uss` and `hh-theme-light.tss`,
+1. A light theme, drafted for the owner's review: `hh-tokens-light.uss` and `hh-theme-light.tss`,
    every role inverted, with no accepted exceptions; the gallery's theme picker finds it by name,
    and the Basic UI sample's `themes` list and the sample READMEs gain it. Check: `check.mjs` holds
    every pair to AA in the light theme (3 themes), its `.meta` files, the theming guide and getting
    started name it, and the gate. The palette is the owner's to approve in the PR.
-
-3. Tooltips flip near an edge: `HHTooltip` places itself above the target, or shifts left, when
+2. Tooltips flip near an edge: `HHTooltip` places itself above the target, or shifts left, when
    below-left would leave the panel. Check: a test of the placement function for each edge, and
    the gate.
-
-4. One fade under a disabled container: a control inside a disabled tab view, list or scroll view
+3. One fade under a disabled container: a control inside a disabled tab view, list or scroll view
    fades once, to 0.4, not twice. Check: `check.mjs` (or a planted case) holds an `opacity: 1`
    rule for each focusable control under each container, and the gate.
-
-5. A badge corner class: `.hh-badge--corner` anchors a badge to its parent's top-right corner,
+4. A badge corner class: `.hh-badge--corner` anchors a badge to its parent's top-right corner,
    replacing the four inline styles the HUD sample uses today, which then switches to the class.
    Check: the reference, a test, the HUD sample, and the gate.
-
-6. Stacked dialogs and Escape: with two dialogs open, the `NavigationCancelEvent` for an Escape a
+5. Stacked dialogs and Escape: with two dialogs open, the `NavigationCancelEvent` for an Escape a
    dialog already handled on its key event doesn't also close the one beneath. Check: a test with
    two dialogs, the decisions entry updated, and the gate.
 
@@ -63,6 +50,7 @@ which fails on a control with no EditMode test.
 
 ## Done
 
+- 2026-12-02: darker button violets (owner's choice): `button` #754EE6 and `button-hover` #6E4AD9 in the tokens, `HHTheme`, `tokens.json` and Godot; the two button exceptions are now plain AA pairs, the accepted-pair planted cases use the empty track, and GOAL's AA line is ticked (branch `max/button-violets`).
 - 2026-12-02: owner decisions: the Blocked choices decided, the empty track's exception accepted, and the 52 defaults in `decisions.md` reviewed (20 look and feel one by one, the rest accepted); GOAL.md confirmed; six items added to Ready (branch `max/owner-decisions`).
 - 2026-11-30: pause menu cancel: `NavigationCancelEvent` on the open menu resumes, or during a Hold to quit hold only releases it, and `Resume` releases any hold; a static Esc `HHKeyHint` after Resume; the sample table requires `HHKeyHint` for PauseMenu, with a planted case (branch `max/pause-cancel`).
 - 2026-11-30: HUD sample's key prompt: a B `HHKeyHint` beside the bag button, in a row of their own, sinking while the button holds the pointer (its capture and capture-out, so only a press Clickable acts on sinks it); the sample table requires `HHKeyHint`, with a planted case (branch `max/hud-key-hint`).

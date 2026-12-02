@@ -1,6 +1,9 @@
 # Changelog
 
 ## [Unreleased]
+- Buttons use darker violets, `--hh-color-button` #754EE6 and `--hh-color-button-hover` #6E4AD9,
+  so their white text meets AA (4.8:1 and 5.2:1, from 4.0 and 2.5); hover is now slightly darker
+  than rest rather than lighter. Games that set these tokens themselves are unaffected.
 - The Pause menu sample closes on cancel (Escape, or a pad's back button), with an Esc
   `HHKeyHint` beside Resume; during a Hold to quit hold, cancel only lets go of the hold.
 - The HUD sample has a B `HHKeyHint` beside the bag button, which sinks while the button is held,
