@@ -48,7 +48,7 @@ namespace HootonHeroics.DesignSystem.Tests
             badge.Corner = false;
             Assert.That(badge.ClassListContains(HHBadge.CornerUssClassName), Is.False);
 
-            var root = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Packages/com.hootonheroics.designsystem/Tests/Editor/Fixtures/controls.uxml").Instantiate();
+            var root = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(Fixture).Instantiate();
             var pinned = root.Q<HHBadge>("corner-badge");
             Assert.That(pinned.Corner, Is.True);
             Assert.That(pinned.text, Is.EqualTo("2"));
