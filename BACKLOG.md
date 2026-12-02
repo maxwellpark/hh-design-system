@@ -9,12 +9,7 @@ asmdef with Unity 6000.0.85f2's own compiler and source generators; it doesn't i
 since the editor won't open a project without a licence. "Tests written" items are also held by `check.mjs`'s reference check,
 which fails on a control with no EditMode test.
 
-1. Text caret and selection colour from the tokens: check in Unity 6 whether the default theme's
-   caret and selection colours read on the light theme's inputs; if not, set `--unity-cursor-color`
-   and `--unity-selection-color` on `.hh-text-field`'s input from the tokens (names checked against
-   6000.0). Check: the gate's class check, and a capture in the light theme.
-
-2. An MCP server for the design system, so an agent building a game's UI uses the real controls
+1. An MCP server for the design system, so an agent building a game's UI uses the real controls
    and tokens rather than guessing: `Tools~/mcp/server.mjs`, read-only, over stdio, on Node 22 with
    no npm dependencies like the other tools. It reads the package's own files each call, so it
    can't drift.
@@ -72,6 +67,7 @@ which fails on a control with no EditMode test.
 
 ## Done
 
+- 2026-12-02: text caret and selection colour: `--unity-cursor-color` (`text`) and `--unity-selection-color` (`violet-ghost-hover`) on the text field's input, names read from 6000.0's `TextInputBaseField`; two contrast pairs in each theme; resolving `var()` there and the look are left to a Unity run (branch `max/caret-colours`).
 - 2026-12-02: stacked dialogs and Escape: `HHDialog.HandleCancelOnce` lets one press, sent as a key and as a cancel, close only the top dialog, using up the second in the same frame within 0.1s; a two-dialog test with injected frame and time, the decision updated (branch `max/dialog-escape`).
 - 2026-12-02: badge corner class: `HHBadge.Corner` and `.hh-badge--corner` pin a badge over its parent's top-right corner (a dot closer in); the HUD sample's bag badge and a gallery Inbox button use it; a test with a UXML fixture, the reference and the decision updated (branch `max/badge-corner`).
 - 2026-12-02: one fade under a disabled container: an `opacity: 1` rule for each of the 13 fading controls under each of the four containers' `:disabled`, held by a new `check.mjs` rule that derives both lists from the stylesheet, with two planted cases (branch `max/single-fade`).
