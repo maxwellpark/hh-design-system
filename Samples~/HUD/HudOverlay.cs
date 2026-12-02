@@ -58,10 +58,7 @@ public class HudOverlay : MonoBehaviour
     private VisualElement BuildBag()
     {
         var bag = new HHButton(OpenBag) { text = "Bag", Ghost = true };
-        bagBadge = new HHBadge { Tone = HHTone.Teal };
-        bagBadge.style.position = Position.Absolute;
-        bagBadge.style.top = -6;
-        bagBadge.style.right = -6;
+        bagBadge = new HHBadge { Tone = HHTone.Teal, Corner = true };
         bag.Add(bagBadge);
 
         // Holding the button stands in for holding the key, so the sample needs no input system. The cap follows the

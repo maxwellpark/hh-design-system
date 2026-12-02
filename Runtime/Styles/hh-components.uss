@@ -415,6 +415,18 @@
     border-color: var(--hh-color-violet);
 }
 
+/* Pinned over the parent's top-right corner, outside its layout; a dot sits closer in, being smaller */
+.hh-badge.hh-badge--corner {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+}
+
+.hh-badge.hh-badge--corner.hh-badge--dot {
+    top: -2px;
+    right: -2px;
+}
+
 /* The dialog is its own scrim, covering its parent; it shows only while open */
 .hh-dialog {
     position: absolute;
