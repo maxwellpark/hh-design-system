@@ -38,6 +38,23 @@ namespace HootonHeroics.DesignSystem.Tests
         }
 
         [Test]
+        public void CornerPinsTheBadgeByClassAndUxmlSetsIt()
+        {
+            var badge = new HHBadge { Count = 2 };
+            Assert.That(badge.Corner, Is.False);
+
+            badge.Corner = true;
+            Assert.That(badge.ClassListContains(HHBadge.CornerUssClassName), Is.True);
+            badge.Corner = false;
+            Assert.That(badge.ClassListContains(HHBadge.CornerUssClassName), Is.False);
+
+            var root = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Packages/com.hootonheroics.designsystem/Tests/Editor/Fixtures/controls.uxml").Instantiate();
+            var pinned = root.Q<HHBadge>("corner-badge");
+            Assert.That(pinned.Corner, Is.True);
+            Assert.That(pinned.text, Is.EqualTo("2"));
+        }
+
+        [Test]
         public void DotBadgeHidesItsCountAndShowsItAgain()
         {
             var badge = new HHBadge { Count = 5, Dot = true };

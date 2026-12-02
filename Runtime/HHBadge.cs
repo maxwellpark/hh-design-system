@@ -2,7 +2,8 @@ using UnityEngine.UIElements;
 
 namespace HootonHeroics.DesignSystem
 {
-    /// UXML: <hh:HHBadge count="3" tone="Pink" /> or <hh:HHBadge dot="true" />
+    /// UXML: <hh:HHBadge count="3" tone="Pink" /> or <hh:HHBadge dot="true" />; with corner="true" inside a control,
+    /// it sits over the control's top-right corner.
     [UxmlElement]
     public partial class HHBadge : Label
     {
@@ -11,6 +12,7 @@ namespace HootonHeroics.DesignSystem
         public const string TealUssClassName = UssClassName + "--teal";
         public const string PinkUssClassName = UssClassName + "--pink";
         public const string PeachUssClassName = UssClassName + "--peach";
+        public const string CornerUssClassName = UssClassName + "--corner";
         public const int MaxShown = 99;
 
         private int count;
@@ -42,6 +44,14 @@ namespace HootonHeroics.DesignSystem
                 EnableInClassList(DotUssClassName, value);
                 Count = count;
             }
+        }
+
+        /// Pins the badge over its parent's top-right corner, out of the parent's layout.
+        [UxmlAttribute]
+        public bool Corner
+        {
+            get => ClassListContains(CornerUssClassName);
+            set => EnableInClassList(CornerUssClassName, value);
         }
 
         [UxmlAttribute]

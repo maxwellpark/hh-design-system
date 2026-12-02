@@ -32,7 +32,7 @@ from one tokens file, with the controls a game's menus, settings screens and HUD
 | Tokens | `node Tools~/check.mjs` | 33 |
 | Check cases | `node Tools~/check.test.mjs` | 120/120 |
 | Contrast pairs below AA | `node Tools~/check.mjs` (accepted lines) | 2 of 228, the empty track and the focus ring on a button, accepted by the owner |
-| EditMode tests | unity-packages' `unity-verify` | 101 written, 0 run |
+| EditMode tests | unity-packages' `unity-verify` | 102 written, 0 run |
 
 ## Out of scope
 
