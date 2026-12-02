@@ -217,7 +217,7 @@ corner class, and stacked dialogs ignore the cancel of an Escape already handled
 - Owner 2026-12-02: the teal focus ring on a filled button is accepted at 2.93:1 against the
   button's fill. Its outer edge is about 8:1 against the card, so the ring stands out, and the
   button keeps the owner's colour; on a hovered button it is 3.2:1. Both are pairs the check holds.
-- Default 2026-12-02 [needs-review]: the light theme's palette, drafted for the owner. Text is
+- Owner 2026-12-02: the light theme's palette, drafted and then approved by the owner. Text is
   #16172B on a #F2F2F8 page and white cards. Buttons are violet (#7048DE, hover #7C58E8, lighter on
   hover so the focus ring keeps 3:1 against both) under white `on-button` text, and focus is a deep
   navy (#081428). The tones darken (teal #074038, pink #780C36, peach #5A3000) and the track is
