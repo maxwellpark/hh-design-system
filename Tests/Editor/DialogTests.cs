@@ -149,6 +149,40 @@ namespace HootonHeroics.DesignSystem.Tests
         }
 
         [Test]
+        public void OneEscapeClosesOnlyTheTopOfTwoDialogs()
+        {
+            var frame = 100;
+            var previous = HHDialog.CurrentFrame;
+            HHDialog.CurrentFrame = () => frame;
+            try
+            {
+                var root = new VisualElement();
+                var under = new HHDialog { Title = "Settings" };
+                var over = new HHDialog { Title = "Discard changes?" };
+                root.Add(under);
+                root.Add(over);
+                under.Open();
+                over.Open();
+
+                Assert.That(over.HandleCancelOnce(), Is.True, "the key event closes the top dialog");
+                Assert.That(over.IsOpen, Is.False);
+                Assert.That(under.HandleCancelOnce(), Is.True, "the same press's cancel is used up");
+                Assert.That(under.IsOpen, Is.True, "so the dialog beneath stays open");
+
+                frame++;
+                Assert.That(under.HandleCancelOnce(), Is.True, "the next press closes it");
+                Assert.That(under.IsOpen, Is.False);
+                frame++;
+                Assert.That(under.HandleCancelOnce(), Is.False, "a closed dialog doesn't take a later press");
+            }
+            finally
+            {
+                HHDialog.CurrentFrame = previous;
+                HHDialog.cancelFrame = -1;
+            }
+        }
+
+        [Test]
         public void TreeOrderPutsLaterSiblingsAndDescendantsAfter()
         {
             var root = new VisualElement();

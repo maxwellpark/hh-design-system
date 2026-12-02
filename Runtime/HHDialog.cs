@@ -46,14 +46,14 @@ namespace HootonHeroics.DesignSystem
 
             RegisterCallback<KeyDownEvent>(e =>
             {
-                if (e.keyCode == KeyCode.Escape && HandleCancel())
+                if (e.keyCode == KeyCode.Escape && HandleCancelOnce())
                 {
                     e.StopPropagation();
                 }
             });
             RegisterCallback<NavigationCancelEvent>(e =>
             {
-                if (HandleCancel())
+                if (HandleCancelOnce())
                 {
                     e.StopPropagation();
                 }
@@ -125,6 +125,28 @@ namespace HootonHeroics.DesignSystem
             {
                 Close();
             }
+        }
+
+        // One Escape press reaches the dialogs twice, as a key event and as Unity's cancel, and closing the top dialog
+        // moves focus into the one beneath, so the second would close that too. Whichever comes first closes a dialog;
+        // the other, in the same frame, is used up without closing anything. Tests set CurrentFrame.
+        internal static int cancelFrame = -1;
+        internal static Func<int> CurrentFrame = () => Time.frameCount;
+
+        /// True when the cancel was used: it closed this dialog, or a dialog already closed on this frame's cancel.
+        internal bool HandleCancelOnce()
+        {
+            var frame = CurrentFrame();
+            if (frame == cancelFrame)
+            {
+                return true;
+            }
+            if (!HandleCancel())
+            {
+                return false;
+            }
+            cancelFrame = frame;
+            return true;
         }
 
         /// True when the cancel was used to close the dialog.
