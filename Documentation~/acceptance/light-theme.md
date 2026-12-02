@@ -16,14 +16,15 @@ without a licence (Blocked on owner).
 | violet-light | #A78BFA | #3B1E9C | the accent for text, icons and edges, so it turns deep |
 | violet-ghost | 14% violet | 12% violet | ghost buttons |
 | violet-ghost-hover | 22% violet | 20% violet | |
-| button | #754EE6 | #CDBDFF | lavender under dark text |
-| button-hover | #6E4AD9 | #BBA5FF | |
+| button | #754EE6 | #7048DE | violet under white text |
+| button-hover | #6E4AD9 | #7C58E8 | lighter on hover, so the focus ring keeps 3:1 |
+| on-button (new) | #F3F3FB | #FFFFFF | button text and the hold bar |
 | teal | #45D6C4 | #074038 | deep, so the page colour reads on it in badges |
 | pink | #FF5C8A | #780C36 | |
 | peach | #FFB25C | #5A3000 | |
 | text | #F3F3FB | #16172B | |
 | text-dim | 62% text | 72% text | |
-| focus | #45D6C4 | #063A62 | a deep blue |
+| focus | #45D6C4 | #081428 | a deep navy, 3:1 or more against both button fills |
 | scrim | 72% bg | 45% text | |
 
 ## Claims
@@ -35,6 +36,7 @@ without a licence (Blocked on owner).
 | A light pair below its minimum fails | the planted case "a light theme pair below AA fails" | pass | verified |
 | The gallery's picker lists it with no code change | `HHGallery.TokenFiles` finds every `hh-tokens*.uss` | | verified by reading |
 | The samples, README and guides name it | the diff | | verified |
+| Buttons use `on-button`, which equals `text` in the dark and high-contrast themes, so neither changes | the token files; `check.mjs` (33 tokens match `HHTheme`); `check-tokens.mjs` | pass | verified |
 | Toasts draw the card edge, so one over the light page is outlined (the default theme's edge equals its surface, so nothing changes there) | `.hh-toast` in `hh-components.uss` | | verified by reading |
 | It compiles, editor and player | the compile gate | 20 of 20 | verified |
 | It looks like a coherent light theme | | | unverified, the owner's call |
@@ -42,9 +44,9 @@ without a licence (Blocked on owner).
 The tightest pairs, all 3:1 minimums:
 
 ```
+ok    3.22 < 3 focus on button: Focus ring on a button, against its fill
 ok    3.32 < 3 pink on track: Pink progress fill or segment against the track
 ok    3.32 < 3 track on surface: Empty track of a slider, progress bar, segmented bar or scroller against a card
-ok    3.41 < 3 peach on track: Peach progress fill or segment against the track
 ```
 
 ## Behaviour transcript
@@ -52,7 +54,7 @@ ok    3.41 < 3 peach on track: Peach progress fill or segment against the track
 `node Tools~/check.mjs` (last line), `node Tools~/check.test.mjs`, `node Tools~/unity-compile.mjs HEAD` (last line):
 
 ```
-78 .meta files ok, 32 tokens match HHTheme, 228 contrast pairs checked across 3 theme(s), 21 controls referenced, 23 types in the component reference
+78 .meta files ok, 33 tokens match HHTheme, 228 contrast pairs checked across 3 theme(s), 21 controls referenced, 23 types in the component reference
 120/120 passed
 ok   HEAD compiles: 20 assembly builds with the compiler and generators of Unity 6000.0.85f2
 ```
@@ -61,7 +63,7 @@ ok   HEAD compiles: 20 assembly builds with the compiler and generators of Unity
 
 1. Open the gallery and pick `hh-tokens-light.uss` in its theme picker: every card is white on a
    pale page, with dark text.
-2. Look at the Buttons card: Play is lavender with dark text; hover darkens it a little.
+2. Look at the Buttons card: Play is violet with white text; hover lightens it a little.
 3. Look at Badges and Progress: the tones are deep teal, pink and brown, and each fill stands out
    from its track.
 4. Type in a text field and select some of it: the caret and the selection show on the pale input.

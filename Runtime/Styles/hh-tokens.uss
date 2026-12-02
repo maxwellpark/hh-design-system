@@ -9,6 +9,7 @@
     --hh-color-violet-ghost: rgba(130, 87, 255, 0.14);
     --hh-color-button: #754EE6;
     --hh-color-button-hover: #6E4AD9;
+    --hh-color-on-button: #F3F3FB;
     --hh-color-violet-ghost-hover: rgba(130, 87, 255, 0.22);
     --hh-color-teal: #45D6C4;
     --hh-color-pink: #FF5C8A;

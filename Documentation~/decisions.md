@@ -218,10 +218,15 @@ corner class, and stacked dialogs ignore the cancel of an Escape already handled
   button's fill. Its outer edge is about 8:1 against the card, so the ring stands out, and the
   button keeps the owner's colour; on a hovered button it is 3.2:1. Both are pairs the check holds.
 - Default 2026-12-02 [needs-review]: the light theme's palette, drafted for the owner. Text is
-  #16172B on a #F2F2F8 page and white cards. Buttons are lavender (#CDBDFF, hover #BBA5FF) under
-  dark text, since the `Button text` pair uses the text token. The tones darken (teal #074038, pink
-  #780C36, peach #5A3000) and the track is #8A8AAE. Badges draw the page colour on the tones, and
-  each tone must stand 3:1 against a track that stands 3:1 against the white card, which leaves
-  only deep tones. Violet-light, the accent for text and edges, becomes a deep violet (#3B1E9C),
-  and focus a deep blue (#063A62). Why: every pair then passes AA with no exceptions. To change:
-  `hh-tokens-light.uss`, which the check holds to AA.
+  #16172B on a #F2F2F8 page and white cards. Buttons are violet (#7048DE, hover #7C58E8, lighter on
+  hover so the focus ring keeps 3:1 against both) under white `on-button` text, and focus is a deep
+  navy (#081428). The tones darken (teal #074038, pink #780C36, peach #5A3000) and the track is
+  #8A8AAE: hovered rows put text on the track, so it stays light, and each tone must stand 3:1
+  against it and against the white card, which leaves only deep tones. Violet-light, the accent for
+  text and edges, becomes a deep violet (#3B1E9C). Why: every pair then passes AA with no
+  exceptions. To change: `hh-tokens-light.uss`, which the check holds to AA.
+- Owner 2026-12-02: buttons draw their text and hold bar in their own token, `--hh-color-on-button`,
+  so a theme can put white text on a violet button while its body text is dark. It equals `text` in
+  the default and high-contrast themes, so they look as before. Badges keep `bg` on the tones: an
+  on-tone token wouldn't lighten the light theme's tones, since the track, not the badges, holds
+  them deep.

@@ -23,7 +23,7 @@ package's own file. A warmer palette might start:
 }
 ```
 
-Every token not shown keeps its default value: review `track`, `card-edge`, `focus`, `teal`, `pink`
+Every token not shown keeps its default value: review `track`, `card-edge`, `on-button`, `focus`, `teal`, `pink`
 and `peach` too, or they stay the default blues and purples. `HHTheme`, the C# mirror of the palette,
 stays at the default values, so code reading it won't follow your theme; `HHTokens` reads the
 resolved values instead.
