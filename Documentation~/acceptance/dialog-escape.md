@@ -7,10 +7,10 @@ owner's machine through unity-verify).
 
 | Claim | Evidence | Result | Status |
 |---|---|---|---|
-| With two dialogs open, one press closes the top one and its second event, in the same frame, leaves the one beneath open; the next press closes that; a closed dialog takes no later press | `DialogTests.OneEscapeClosesOnlyTheTopOfTwoDialogs`, with `HHDialog.CurrentFrame` injected | | written, not run |
+| With two dialogs open, one press closes the top one and its second event, in the same frame within 0.1s, leaves the one beneath open; the next press closes that, even in a frame that hasn't advanced; a closed dialog takes no later press | `DialogTests.OneEscapeClosesOnlyTheTopOfTwoDialogs`, with `HHDialog.CurrentFrame` and `Now` injected | | written, not run |
 | Whichever comes first, the key event or the cancel, is the one that closes | `HandleCancelOnce` sits behind both handlers and records the frame when it closes | | verified by reading |
 | A required-choice dialog still ignores both, and a cancel in a frame with no close behaves as before | `HandleCancelOnce` records the frame only when `HandleCancel` closes | | verified by reading |
-| The test restores the frame source and the recorded frame, so it can't leak into other tests | the test's `finally` | | verified by reading |
+| The test resets the recorded press before it runs and restores both sources after, so it can't leak | the test's set-up and `finally` | | verified by reading |
 | It compiles, editor and player | the compile gate | 20 of 20 | verified |
 | Unity sends both events for one press in the same frame | | | unverified |
 
@@ -29,6 +29,10 @@ ok   HEAD compiles: 20 assembly builds with the compiler and generators of Unity
    second dialog from it if the game has one, or build two in the gallery's Overlays card.
 2. Press Escape once: only the top dialog closes, and focus is in the one beneath.
 3. Press Escape again: that one closes too.
+4. In the gallery window (edit mode, no Play), open a dialog and press Escape twice, a second
+   apart, reopening between: each press closes it.
+5. Known gap, recorded in decisions.md: in the Pause menu sample, a dialog over the open menu
+   closes on Escape and the same press's cancel then reaches the menu and resumes.
 
 ## Unverified
 
