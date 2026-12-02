@@ -183,8 +183,8 @@ A single-line text input with a label, and an optional placeholder hint drawn di
 ```
 
 - **Classes:** `.hh-text-field`
-- **States:** `:hover`, `:focus` (focus ring), `:disabled`; an empty field with `placeholder-text` shows it in `--hh-color-text-dim`.
-- **Tokens:** `--hh-color-bg`, `--hh-color-focus`, `--hh-color-text`, `--hh-color-text-dim`, `--hh-color-violet-light`, `--hh-duration-fast`, `--hh-easing-standard`, `--hh-font-size-md`, `--hh-radius-sm`, `--hh-space-1`, `--hh-space-2`
+- **States:** `:hover`, `:focus` (focus ring), `:disabled`; an empty field with `placeholder-text` shows it in `--hh-color-text-dim`. The caret is the text colour and the selection violet-ghost-hover, in every theme.
+- **Tokens:** `--hh-color-bg`, `--hh-color-focus`, `--hh-color-text`, `--hh-color-text-dim`, `--hh-color-violet-ghost-hover`, `--hh-color-violet-light`, `--hh-duration-fast`, `--hh-easing-standard`, `--hh-font-size-md`, `--hh-radius-sm`, `--hh-space-1`, `--hh-space-2`
 
 ## HHRadioGroup
 
