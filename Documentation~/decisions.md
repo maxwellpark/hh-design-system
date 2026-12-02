@@ -236,3 +236,11 @@ corner class (done 2026-12-02), and stacked dialogs ignore the cancel of an Esca
   the default and high-contrast themes, so they look as before. Badges keep `bg` on the tones: an
   on-tone token wouldn't lighten the light theme's tones, since the track, not the badges, holds
   them deep.
+- Default 2026-12-02 [needs-review]: the design system's MCP server (owner's item) has five tools,
+  `list_controls`, `get_control`, `get_tokens`, `check_contrast` and `check_uxml`, all read-only.
+  It reads only the package it sits in, found from its own location, never writes, spawns a process
+  or opens the network, takes no path, checks names against the reference and token lists, and
+  caps input at 200 characters (20,000 for UXML). It has no dependencies, speaks newline-delimited
+  JSON-RPC 2.0 and answers protocol versions 2024-11-05, 2025-03-26 and 2025-06-18. Why: an agent
+  needs the real controls, tokens and checks, and a server that can only read can be registered
+  anywhere. To change: `Tools~/mcp/server.mjs` and its tests.
