@@ -59,4 +59,5 @@ ok   HEAD compiles: 6 assembly builds with the compiler and generators of Unity 
 ## Unverified
 
 The timing, placement and event routing in a live panel, and the five tests. Near the bottom or
-right edge of the screen the label isn't flipped back on screen (a recorded decision).
+right edge the label wasn't flipped back on screen then; since 2026-12-02 it is, see
+`tooltip-flip.md`.

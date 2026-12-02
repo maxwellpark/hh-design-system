@@ -10,7 +10,7 @@ cloud; they run on the owner's machine through unity-verify).
 | With room, the label goes below the target's left edge, 4px down | `TooltipTests.PlacementGoesBelowLeftWhenThereIsRoom` | | written, not run |
 | Near the bottom it goes above; near the right it shifts left; in the corner, both | `TooltipTests.PlacementFlipsAboveAtTheBottomAndShiftsLeftAtTheRight` | | written, not run |
 | With no room above it stays below, it never passes the left edge, and an area not laid out leaves it below-left | `TooltipTests.PlacementStaysBelowWithNoRoomAboveAndNeverPastTheLeftEdge` | | written, not run |
-| `Show` places it at once, then again with its real size on its first geometry change, so it never needs a size before layout | `HHTooltip.Show` and `Reposition` | | verified by reading |
+| `Show` places it with its size when it has one; a label never laid out waits hidden for its first layout, and a second `Show` while shown only repositions it, so there's no unplaced or flickering frame | `HHTooltip.Show` and `Reposition` | | verified by reading |
 | It compiles, editor and player, with the tests | the compile gate | 20 of 20 | verified |
 | A tooltip on a control at the bottom right of a screen shows fully | | | unverified |
 
@@ -31,4 +31,4 @@ ok   HEAD compiles: 20 assembly builds with the compiler and generators of Unity
 
 ## Unverified
 
-Rendering, and whether the one-frame first placement flickers before it moves.
+Rendering, and the hidden first frame in a live panel.
