@@ -23,7 +23,7 @@ package's own file. A warmer palette might start:
 }
 ```
 
-Every token not shown keeps its default value: review `track`, `card-edge`, `focus`, `teal`, `pink`
+Every token not shown keeps its default value: review `track`, `card-edge`, `on-button`, `focus`, `teal`, `pink`
 and `peach` too, or they stay the default blues and purples. `HHTheme`, the C# mirror of the palette,
 stays at the default values, so code reading it won't follow your theme; `HHTokens` reads the
 resolved values instead.
@@ -49,14 +49,16 @@ the new values.
 
 ## 3. Check the contrast
 
-`Tools~/contrast.json` lists every pair of colours the controls draw: `text` on `on`, needing
-4.5:1 unless the pair's `min` says otherwise (3:1 for edges, rings, fills and icons, as WCAG AA
-allows). Check your values against each pair with any contrast checker. A pair with `over` sits on a
+`Tools~/contrast.json` lists every pair of colours the controls draw: `text` on `on`, needing 4.5:1
+unless the pair's `min` says otherwise (3:1 for edges, rings, fills and icons, as WCAG AA allows).
+Check your values against each pair with any contrast checker. A pair with `over` sits on a
 translucent colour, such as `violet-ghost`: blend that colour onto `over` first, then measure. The
-default values themselves fall short on three pairs (button text, and the empty track on a card),
-which wait on a palette choice, so check those too. A theme added to the package itself (as `Runtime/Styles/hh-tokens-<name>.uss`
-with a `hh-theme-<name>.tss` that imports it) is checked by `node Tools~/check.mjs`, which fails on
-any pair below its minimum, a missing or extra token, or a missing theme sheet.
+default values themselves fall short on two pairs, the empty track on a card and the focus ring
+against a button's fill, both accepted by the owner, so check those too. The package's own
+high-contrast and light themes pass every pair outright, and make good starting points. A theme
+added to the package itself (as `Runtime/Styles/hh-tokens-<name>.uss` with a `hh-theme-<name>.tss`
+that imports it) is checked by `node Tools~/check.mjs`, which fails on any pair below its minimum, a
+missing or extra token, or a missing theme sheet.
 
 ## 4. Let players switch
 

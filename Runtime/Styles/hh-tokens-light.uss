@@ -1,0 +1,42 @@
+/* The light theme, a draft for the owner's review: the same tokens as hh-tokens.uss, every contrast pair passing AA
+   outright. Text turns dark; buttons stay violet under their own white text (on-button). The tones darken to stand 3:1
+   against a track that itself stands 3:1 against the white card */
+:root {
+    --hh-color-bg: #F2F2F8;
+    --hh-color-surface: #FFFFFF;
+    --hh-color-card-edge: #D3D3E3;
+    --hh-color-track: #8A8AAE;
+    --hh-color-violet: #8B66F0;
+    --hh-color-violet-light: #3B1E9C;
+    --hh-color-violet-ghost: rgba(130, 87, 255, 0.12);
+    --hh-color-button: #7048DE;
+    --hh-color-button-hover: #7C58E8;
+    --hh-color-on-button: #FFFFFF;
+    --hh-color-violet-ghost-hover: rgba(130, 87, 255, 0.20);
+    --hh-color-teal: #074038;
+    --hh-color-pink: #780C36;
+    --hh-color-peach: #5A3000;
+    --hh-color-text: #16172B;
+    --hh-color-text-dim: rgba(22, 23, 43, 0.72);
+    --hh-color-focus: #081428;
+    --hh-color-scrim: rgba(22, 23, 43, 0.45);
+
+    --hh-space-1: 4px;
+    --hh-space-2: 8px;
+    --hh-space-3: 12px;
+    --hh-space-4: 16px;
+    --hh-space-6: 24px;
+
+    --hh-radius-sm: 6px;
+    --hh-radius-md: 12px;
+    --hh-radius-lg: 20px;
+
+    --hh-font-size-sm: 12px;
+    --hh-font-size-md: 14px;
+    --hh-font-size-lg: 18px;
+    --hh-font-size-xl: 28px;
+
+    --hh-duration-fast: 0.12s;
+    --hh-duration-normal: 0.2s;
+    --hh-easing-standard: ease-out;
+}

@@ -217,3 +217,16 @@ corner class, and stacked dialogs ignore the cancel of an Escape already handled
 - Owner 2026-12-02: the teal focus ring on a filled button is accepted at 2.93:1 against the
   button's fill. Its outer edge is about 8:1 against the card, so the ring stands out, and the
   button keeps the owner's colour; on a hovered button it is 3.2:1. Both are pairs the check holds.
+- Owner 2026-12-02: the light theme's palette, drafted and then approved by the owner. Text is
+  #16172B on a #F2F2F8 page and white cards. Buttons are violet (#7048DE, hover #7C58E8, lighter on
+  hover so the focus ring keeps 3:1 against both) under white `on-button` text, and focus is a deep
+  navy (#081428). The tones darken (teal #074038, pink #780C36, peach #5A3000) and the track is
+  #8A8AAE: hovered rows put text on the track, so it stays light, and each tone must stand 3:1
+  against it and against the white card, which leaves only deep tones. Violet-light, the accent for
+  text and edges, becomes a deep violet (#3B1E9C). Why: every pair then passes AA with no
+  exceptions. To change: `hh-tokens-light.uss`, which the check holds to AA.
+- Owner 2026-12-02: buttons draw their text and hold bar in their own token, `--hh-color-on-button`,
+  so a theme can put white text on a violet button while its body text is dark. It equals `text` in
+  the default and high-contrast themes, so they look as before. Badges keep `bg` on the tones: an
+  on-tone token wouldn't lighten the light theme's tones, since the track, not the badges, holds
+  them deep.
