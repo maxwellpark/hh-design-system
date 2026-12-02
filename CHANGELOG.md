@@ -1,6 +1,9 @@
 # Changelog
 
 ## [Unreleased]
+- `HHTextField`'s caret and text selection take their colours from the tokens (`text` and
+  `violet-ghost-hover`) through Unity's `--unity-cursor-color` and `--unity-selection-color`, so they
+  read on the input in every theme, the light one included.
 - With two `HHDialog`s open, one Escape closes only the top one: Unity sends the press as a key and
   as a cancel, and the second is now used up in that frame instead of closing the dialog beneath.
 - `HHBadge` gains `corner`: it pins the badge over its parent's top-right corner, out of the

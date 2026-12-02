@@ -298,6 +298,13 @@
     transition-timing-function: var(--hh-easing-standard);
 }
 
+/* The caret and selection come from the tokens, so they read on the input in every theme; Unity 6000.0's text input
+   reads these two custom properties itself, and keeps its own colours if a value doesn't resolve */
+.hh-text-field.unity-base-field .unity-base-text-field__input {
+    --unity-cursor-color: var(--hh-color-text);
+    --unity-selection-color: var(--hh-color-violet-ghost-hover);
+}
+
 /* Placeholder text is dim, so it reads as a hint rather than a value; the extra class outranks the input rule */
 .hh-text-field.unity-base-field .unity-base-text-field__input--placeholder {
     color: var(--hh-color-text-dim);
