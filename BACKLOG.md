@@ -22,6 +22,11 @@ which fails on a control with no EditMode test.
    dialog already handled on its key event doesn't also close the one beneath. Check: a test with
    two dialogs, the decisions entry updated, and the gate.
 
+5. Text caret and selection colour from the tokens: check in Unity 6 whether the default theme's
+   caret and selection colours read on the light theme's inputs; if not, set `--unity-cursor-color`
+   and `--unity-selection-color` on `.hh-text-field`'s input from the tokens (names checked against
+   6000.0). Check: the gate's class check, and a capture in the light theme.
+
 ## Blocked on owner
 
 - A transparent cut-out of the studio mark. `Brand~/hh-logo.png` (and the website's copy) is
@@ -35,6 +40,8 @@ which fails on a control with no EditMode test.
 - Tag `v0.2.0` once it opens cleanly; tags wait on an ask. Then an OpenUPM submission, prepared for
   the owner to send (decided 2026-12-02).
 - Captures of the component gallery and the samples in each theme, from an editor with graphics.
+- Approve or adjust the light theme's palette (`hh-tokens-light.uss`, drafted 2026-12-02): lavender
+  buttons under dark text and deep teal, pink and peach follow from the contrast pairs as they stand.
 
 ## Ideas
 
@@ -45,7 +52,7 @@ which fails on a control with no EditMode test.
 
 ## Done
 
-- 2026-12-02: light theme draft: `hh-tokens-light.uss` and `hh-theme-light.tss`, every pair passing AA outright (74 pairs, a third theme in the check), dark text on white cards, lavender buttons, deep tones; the gallery picker finds it, the Basic UI sample's themes, the READMEs and the guides name it, and a planted light-theme case; the palette awaits the owner (branch `max/light-theme`).
+- 2026-12-02: light theme draft: `hh-tokens-light.uss` and `hh-theme-light.tss`, every pair passing AA outright (76 pairs, a third theme in the check), dark text on white cards, lavender buttons, deep tones; the gallery picker finds it, the Basic UI sample's themes, the READMEs and the guides name it, and a planted light-theme case; the palette awaits the owner (branch `max/light-theme`).
 - 2026-12-02: darker button violets (owner's choice): `button` #754EE6 and `button-hover` #6E4AD9 in the tokens, `HHTheme`, `tokens.json` and Godot; the two button exceptions are now plain AA pairs, the focus ring on a button is a new pair (accepted at 2.93 by the owner), the accepted-pair planted cases use the empty track, and GOAL's AA line is ticked (branch `max/button-violets`).
 - 2026-12-02: owner decisions: the Blocked choices decided, the empty track's exception accepted, and the 52 defaults in `decisions.md` reviewed (20 look and feel one by one, the rest accepted); GOAL.md confirmed; six items added to Ready (branch `max/owner-decisions`).
 - 2026-11-30: pause menu cancel: `NavigationCancelEvent` on the open menu resumes, or during a Hold to quit hold only releases it, and `Resume` releases any hold; a static Esc `HHKeyHint` after Resume; the sample table requires `HHKeyHint` for PauseMenu, with a planted case (branch `max/pause-cancel`).

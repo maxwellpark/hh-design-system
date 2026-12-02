@@ -30,11 +30,12 @@ without a licence (Blocked on owner).
 
 | Claim | Evidence | Result | Status |
 |---|---|---|---|
-| Every one of the 74 pairs passes AA in the light theme, with no accepted exceptions | `check.mjs`, now over three themes | 222 pairs | verified |
+| Every one of the 76 pairs passes AA in the light theme, with no accepted exceptions, including two new ones for a hovered dropdown row | `check.mjs`, now over three themes | 228 pairs | verified |
 | The light theme has exactly the default's tokens, and a theme sheet imports it | `check.mjs`'s theme checks | pass | verified |
 | A light pair below its minimum fails | the planted case "a light theme pair below AA fails" | pass | verified |
 | The gallery's picker lists it with no code change | `HHGallery.TokenFiles` finds every `hh-tokens*.uss` | | verified by reading |
 | The samples, README and guides name it | the diff | | verified |
+| Toasts draw the card edge, so one over the light page is outlined (the default theme's edge equals its surface, so nothing changes there) | `.hh-toast` in `hh-components.uss` | | verified by reading |
 | It compiles, editor and player | the compile gate | 20 of 20 | verified |
 | It looks like a coherent light theme | | | unverified, the owner's call |
 
@@ -51,7 +52,7 @@ ok    3.41 < 3 peach on track: Peach progress fill or segment against the track
 `node Tools~/check.mjs` (last line), `node Tools~/check.test.mjs`, `node Tools~/unity-compile.mjs HEAD` (last line):
 
 ```
-78 .meta files ok, 32 tokens match HHTheme, 222 contrast pairs checked across 3 theme(s), 21 controls referenced, 23 types in the component reference
+78 .meta files ok, 32 tokens match HHTheme, 228 contrast pairs checked across 3 theme(s), 21 controls referenced, 23 types in the component reference
 120/120 passed
 ok   HEAD compiles: 20 assembly builds with the compiler and generators of Unity 6000.0.85f2
 ```
@@ -63,9 +64,12 @@ ok   HEAD compiles: 20 assembly builds with the compiler and generators of Unity
 2. Look at the Buttons card: Play is lavender with dark text; hover darkens it a little.
 3. Look at Badges and Progress: the tones are deep teal, pink and brown, and each fill stands out
    from its track.
-4. Run the Basic UI sample with the three theme sheets in `themes`: the Theme button cycles
+4. Type in a text field and select some of it: the caret and the selection show on the pale input.
+5. Show a toast over the page: it has a faint outline as well as its coloured left bar.
+6. Run the Basic UI sample with the three theme sheets in `themes`: the Theme button cycles
    dark, high contrast and light.
 
 ## Unverified
 
-Rendering, and whether the palette suits the brand: the owner's call in this PR.
+Rendering, the default theme's caret and selection colours on the light inputs (Ready item 5), and
+whether the palette suits the brand: the owner's call, under Blocked on owner.

@@ -12,6 +12,8 @@
     { "use": "Checked toggle tick on its fill", "text": "text", "on": "violet", "min": 3 },
     { "use": "Dropdown list item text", "text": "text", "on": "surface" },
     { "use": "Dropdown list checkmark", "text": "teal", "on": "surface", "min": 3 },
+    { "use": "Dropdown list item text, hovered", "text": "text", "on": "track" },
+    { "use": "Dropdown list checkmark, hovered", "text": "teal", "on": "track", "min": 3 },
     { "use": "Hovered list row text", "text": "text", "on": "track" },
     { "use": "Selected list row text", "text": "text", "on": "violet-ghost-hover", "over": "surface" },
     { "use": "Selected list row edge against a card", "text": "violet-light", "on": "surface", "min": 3 },

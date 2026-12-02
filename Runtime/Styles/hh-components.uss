@@ -525,6 +525,10 @@
     align-items: center;
     margin-top: var(--hh-space-2);
     padding: var(--hh-space-3) var(--hh-space-4);
+    /* The card edge outlines it, as cards and dialogs are, so a toast doesn't vanish on a light page; the left bar
+       carries its tone */
+    border-width: 1px;
+    border-color: var(--hh-color-card-edge);
     border-left-width: 4px;
     border-left-color: var(--hh-color-violet-light);
     border-radius: var(--hh-radius-md);
