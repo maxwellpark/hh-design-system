@@ -65,12 +65,17 @@ test("tools/list declares five read-only tools, each with an object input schema
     assert.equal(tool.annotations.readOnlyHint, true, tool.name);
     assert.ok(tool.description.length > 20, tool.name);
   }
+  const min = tools.find((t) => t.name === "check_contrast").inputSchema.properties.min;
+  assert.deepEqual([min.minimum, min.maximum], [1, 21]);
 });
 
 test("list_controls and get_control read the component reference", async () => {
   const list = JSON.parse((await callTool("list_controls", {})).body);
   const button = list.find((c) => c.name === "HHButton");
   assert.equal(button.extends, "Button");
+  for (const control of list) {
+    assert.ok(control.summary.length > 0 && control.summary.length <= 200, `${control.name}'s summary is one short sentence`);
+  }
   assert.ok(list.some((c) => c.name === "HHKeyHint"));
   const section = await callTool("get_control", { name: "hhbutton" });
   assert.equal(section.isError, false);
@@ -124,6 +129,9 @@ test("check_uxml holds hh: elements and attributes to the reference", async () =
   const good = JSON.parse((await callTool("check_uxml", { uxml: '<hh:HHButton text="Play" ghost="true" name="play" />' })).body);
   assert.deepEqual(good, { elements: 1, ok: true, problems: [] });
   const uxml = '<ui:UXML>\n  <hh:HHButton text="Play" colour="red" />\n  <hh:HHWidget />\n</ui:UXML>';
+  const none = JSON.parse((await callTool("check_uxml", { uxml: '<ui:Button text="Play" />' })).body);
+  assert.equal(none.elements, 0);
+  assert.match(none.note, /no hh: elements/);
   const bad = JSON.parse((await callTool("check_uxml", { uxml })).body);
   assert.equal(bad.ok, false);
   assert.deepEqual(bad.problems, ["line 2: hh:HHButton has no colour attribute", "line 3: hh:HHWidget isn't in the component reference"]);

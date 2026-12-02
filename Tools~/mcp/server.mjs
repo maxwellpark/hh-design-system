@@ -26,7 +26,9 @@ function controls() {
       const name = section.split(/\s/)[0];
       const paragraph = section.split("\n\n")[1] ?? "";
       const base = paragraph.match(/Extends `([^`]+)`/)?.[1] ?? null;
-      return { name, base, summary: paragraph.replace(/\s*Extends `[^`]+`\.\s*$/, "").trim(), text: `## ${section.trimEnd()}` };
+      const about = paragraph.replace(/\s*Extends `[^`]+`\.\s*$/, "").trim();
+      const summary = about.match(/^.*?\.(?=\s|$)/s)?.[0] ?? about;
+      return { name, base, summary, text: `## ${section.trimEnd()}` };
     });
 }
 
@@ -84,7 +86,7 @@ const hex = ([r, g, b, a]) => `#${[r, g, b].map((c) => c.toString(16).padStart(2
 const tools = [
   {
     name: "list_controls",
-    description: "Lists every control and type in the design system's component reference, with the Unity type it extends and a one-line summary.",
+    description: "Lists every control and type in the design system's component reference, with the Unity type it extends and the first sentence of its description.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     run: () => controls().map(({ name, base, summary }) => ({ name, extends: base, summary })),
   },
@@ -122,11 +124,11 @@ const tools = [
     inputSchema: {
       type: "object",
       properties: {
-        foreground: { type: "string", description: "Text, icon or edge colour: a token such as text, or #RRGGBB, #RRGGBBAA, rgb() or rgba()." },
+        foreground: { type: "string", description: "Text, icon or edge colour: a token such as text, or #RRGGBB, #RRGGBBAA, rgb() or rgba() (not three-digit #RGB)." },
         background: { type: "string", description: "The colour it sits on, as a token or literal." },
         over: { type: "string", description: "What a translucent background sits on, as a token or opaque literal." },
         theme: { type: "string", description: "The theme tokens are read from; default when omitted." },
-        min: { type: "number", description: "The ratio to meet: 4.5 for text (the default), 3 for large text, edges, rings and icons." },
+        min: { type: "number", minimum: 1, maximum: 21, description: "The ratio to meet: 4.5 for text (the default), 3 for large text, edges, rings and icons." },
       },
       required: ["foreground", "background"],
       additionalProperties: false,
@@ -167,7 +169,8 @@ const tools = [
           problems.push(`line ${line + 1}: hh:${type} has no ${name} attribute`);
         }
       }
-      return { elements: found.length, ok: problems.length === 0, problems };
+      const note = found.length === 0 ? { note: "no hh: elements found, so nothing was checked" } : {};
+      return { elements: found.length, ok: problems.length === 0, problems, ...note };
     },
   },
 ];
@@ -193,6 +196,24 @@ function call(id, params) {
       process.stderr.write(`hh-design-system mcp: ${e.stack ?? e}\n`);
     }
     reply(id, { content: [{ type: "text", text: e instanceof ToolError ? e.message : `internal error: ${e.message}` }], isError: true });
+  }
+}
+
+// Anything thrown outside a tool is answered, not fatal, so one bad request can't take the server down
+function handleSafely(line) {
+  let id;
+  try {
+    id = JSON.parse(line)?.id;
+  } catch {
+    id = undefined;
+  }
+  try {
+    handle(line);
+  } catch (e) {
+    process.stderr.write(`hh-design-system mcp: ${e.stack ?? e}\n`);
+    if (id !== undefined) {
+      error(id, -32603, "internal error");
+    }
   }
 }
 
@@ -237,7 +258,7 @@ if (!existsSync(join(root, "Documentation~", "components.md"))) {
 const lines = createInterface({ input: process.stdin, crlfDelay: Infinity });
 lines.on("line", (line) => {
   if (line.trim() !== "") {
-    handle(line);
+    handleSafely(line);
   }
 });
-lines.on("close", () => process.exit(0));
+// No exit call on close: once stdin ends nothing keeps the process alive, and it exits after stdout drains
