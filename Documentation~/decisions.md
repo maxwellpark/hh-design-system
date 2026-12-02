@@ -79,10 +79,13 @@
   beyond that. Why: a high `max-visible` shouldn't push cards off-screen. To change: `.hh-toast-stack`.
 - Default 2026-11-26 [reviewed 2026-12-02]: the scrim is `bg` at 72%. Why: dark enough to set the card
   apart from a busy game scene behind it. To change: `--hh-color-scrim` and its mirrors.
-- Default 2026-11-26 [reviewed 2026-12-02]: Escape closes a dialog on its `KeyDownEvent`, and the
-  `NavigationCancelEvent` Unity sends for the same key goes on to whatever regains focus. Why:
-  harmless with one dialog open. To change: with stacked dialogs, ignore a cancel in the frame a
-  key Escape was handled.
+- Default 2026-11-26 [reviewed 2026-12-02]: Escape closes a dialog on its `KeyDownEvent`, and on
+  Unity's `NavigationCancelEvent` for the same press. Since 2026-12-02 (owner), whichever reaches a
+  dialog first closes it and the other is used up in that frame (within 0.1s, since an editor
+  window's frame may not advance between presses), so with two dialogs open one
+  press closes only the top one, though closing it moves focus into the one beneath. Why: a press
+  is one request. A cancel that lands outside every dialog (focus returned to, say, a pause menu)
+  isn't caught, so the pause menu would also see it. To change: `HHDialog.HandleCancelOnce`.
 - Default 2026-11-26 [reviewed 2026-12-02]: stylesheets are checked by a small parser in `check.mjs`, with
   the property list taken from strings in Unity 6000.0's `UnityEngine.UIElementsModule.dll`, plus
   `top` and `all`, which aren't among them. Why: the
@@ -197,7 +200,7 @@
 Owner decisions, 2026-12-02. Every default above was reviewed: the look-and-feel ones one by one,
 the tooling and layout ones accepted as they stand. Four were kept with a follow-up in BACKLOG.md:
 tooltips flip near a panel edge (done 2026-12-02), a control under a disabled container fades once, badges gain a
-corner class (done 2026-12-02), and stacked dialogs ignore the cancel of an Escape already handled.
+corner class (done 2026-12-02), and stacked dialogs ignore the cancel of an Escape already handled (done 2026-12-02).
 
 - Owner 2026-12-02: buttons move to darker violets, `button` #754EE6 (4.8:1 with white text) and
   `button-hover` #6E4AD9 (5.2:1), replacing the two accepted exceptions. The hover fill is 2.9:1

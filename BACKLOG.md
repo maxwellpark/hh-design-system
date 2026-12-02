@@ -9,16 +9,12 @@ asmdef with Unity 6000.0.85f2's own compiler and source generators; it doesn't i
 since the editor won't open a project without a licence. "Tests written" items are also held by `check.mjs`'s reference check,
 which fails on a control with no EditMode test.
 
-1. Stacked dialogs and Escape: with two dialogs open, the `NavigationCancelEvent` for an Escape a
-   dialog already handled on its key event doesn't also close the one beneath. Check: a test with
-   two dialogs, the decisions entry updated, and the gate.
-
-2. Text caret and selection colour from the tokens: check in Unity 6 whether the default theme's
+1. Text caret and selection colour from the tokens: check in Unity 6 whether the default theme's
    caret and selection colours read on the light theme's inputs; if not, set `--unity-cursor-color`
    and `--unity-selection-color` on `.hh-text-field`'s input from the tokens (names checked against
    6000.0). Check: the gate's class check, and a capture in the light theme.
 
-3. An MCP server for the design system, so an agent building a game's UI uses the real controls
+2. An MCP server for the design system, so an agent building a game's UI uses the real controls
    and tokens rather than guessing: `Tools~/mcp/server.mjs`, read-only, over stdio, on Node 22 with
    no npm dependencies like the other tools. It reads the package's own files each call, so it
    can't drift.
@@ -76,6 +72,7 @@ which fails on a control with no EditMode test.
 
 ## Done
 
+- 2026-12-02: stacked dialogs and Escape: `HHDialog.HandleCancelOnce` lets one press, sent as a key and as a cancel, close only the top dialog, using up the second in the same frame within 0.1s; a two-dialog test with injected frame and time, the decision updated (branch `max/dialog-escape`).
 - 2026-12-02: badge corner class: `HHBadge.Corner` and `.hh-badge--corner` pin a badge over its parent's top-right corner (a dot closer in); the HUD sample's bag badge and a gallery Inbox button use it; a test with a UXML fixture, the reference and the decision updated (branch `max/badge-corner`).
 - 2026-12-02: one fade under a disabled container: an `opacity: 1` rule for each of the 13 fading controls under each of the four containers' `:disabled`, held by a new `check.mjs` rule that derives both lists from the stylesheet, with two planted cases (branch `max/single-fade`).
 - 2026-12-02: tooltip edge flipping: `HHTooltip.Place` puts the label below-left, above near the bottom and shifted left near the right, kept inside the document, applied once the label is laid out; three placement tests (branch `max/tooltip-flip`).
