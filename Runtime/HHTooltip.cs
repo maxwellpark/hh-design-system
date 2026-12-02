@@ -3,7 +3,7 @@ using UnityEngine.UIElements;
 
 namespace HootonHeroics.DesignSystem
 {
-    /// Shows a label below its target after a hover or focus delay, since runtime panels don't show `tooltip`; icon buttons have one already.
+    /// Shows a label below its target (above it near the bottom of the document) after a hover or focus delay, since runtime panels don't show `tooltip`; icon buttons have one already.
     public class HHTooltip : Manipulator
     {
         public const string UssClassName = "hh-tooltip";
@@ -96,12 +96,22 @@ namespace HootonHeroics.DesignSystem
                 return;
             }
             label.text = Text;
-            MoveTo(Place(layer.WorldToLocal(target.worldBound), Vector2.zero, Area(layer)));
+            if (label.parent == layer)
+            {
+                // Shown already, as when focus follows a hover: place it again rather than restart below-left
+                Reposition(layer);
+                return;
+            }
+            // A label never laid out has no size, so it waits hidden for its first layout rather than show unplaced
+            var size = label.layout.size;
+            var known = size.x > 0f && size.y > 0f;
+            label.style.visibility = known ? Visibility.Visible : Visibility.Hidden;
+            MoveTo(Place(layer.WorldToLocal(target.worldBound), known ? size : Vector2.zero, Area(layer)));
             layer.Add(label);
             label.RegisterCallbackOnce<GeometryChangedEvent>(_ => Reposition(layer));
         }
 
-        // The label's size is known only after layout, so the first placement assumes none and this one corrects it
+        // Places the label with its laid-out size, and shows it; new text that changes its size moves it again
         private void Reposition(VisualElement layer)
         {
             if (label.parent != layer || target == null)
@@ -109,6 +119,7 @@ namespace HootonHeroics.DesignSystem
                 return;
             }
             MoveTo(Place(layer.WorldToLocal(target.worldBound), label.layout.size, Area(layer)));
+            label.style.visibility = Visibility.Visible;
         }
 
         private static Rect Area(VisualElement layer)
@@ -129,7 +140,7 @@ namespace HootonHeroics.DesignSystem
         {
             var x = target.xMin;
             var y = target.yMax + Gap;
-            if (area.width <= 0f || area.height <= 0f)
+            if (!(area.width > 0f && area.height > 0f))
             {
                 return new Vector2(x, y);
             }

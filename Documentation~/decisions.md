@@ -193,7 +193,7 @@
 
 Owner decisions, 2026-12-02. Every default above was reviewed: the look-and-feel ones one by one,
 the tooling and layout ones accepted as they stand. Four were kept with a follow-up in BACKLOG.md:
-tooltips flip near a panel edge, a control under a disabled container fades once, badges gain a
+tooltips flip near a panel edge (done 2026-12-02), a control under a disabled container fades once, badges gain a
 corner class, and stacked dialogs ignore the cancel of an Escape already handled.
 
 - Owner 2026-12-02: buttons move to darker violets, `button` #754EE6 (4.8:1 with white text) and
