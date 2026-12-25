@@ -124,6 +124,7 @@ With the checkout at `/path/to/hh-design-system`:
   await splash.finished
   ```
 - **Unity:** the tokens are `Runtime/Styles/hh-tokens.uss` and `HHTheme`. The splash component is planned and needs a Unity compile and play check before it ships.
+- **Web builds, both engines:** call `HHWebPage.MarkReady()` in Unity, or `preload("res://addons/hh_studio/hh_web_page.gd").mark_ready()` in Godot, once the first screen can be used; shipwright's `web-check --ready-marker` waits for it, and its `web-phone` fits the page to a phone.
 - **Check:** `bash Tools~/verify.sh` runs `Tools~/check.mjs`, both check test files, `Tools~/check-tokens.mjs` and the Godot tests (Node and a Godot 4.7 binary as `godot` or `GODOT`).
 
 ## Licence

@@ -1,9 +1,10 @@
 using UnityEngine;
 using UnityEngine.UIElements;
+using PointerType = UnityEngine.UIElements.PointerType;
 
 namespace HootonHeroics.DesignSystem
 {
-    /// Shows a label below its target (above it near the bottom of the document) after a hover or focus delay, since runtime panels don't show `tooltip`; icon buttons have one already.
+    /// Shows a label below its target (above it near the bottom of the document) after a hover or focus delay, or while a finger rests on it, since runtime panels don't show `tooltip`; icon buttons have one already.
     public class HHTooltip : Manipulator
     {
         public const string UssClassName = "hh-tooltip";
@@ -52,7 +53,10 @@ namespace HootonHeroics.DesignSystem
             target.RegisterCallback<FocusOutEvent>(OnLeave);
             target.RegisterCallback<DetachFromPanelEvent>(OnLeave);
             target.RegisterCallback<KeyDownEvent>(OnKey);
-            target.RegisterCallback<PointerDownEvent>(OnLeave);
+            // Trickle down, since a button's own handler runs first otherwise and may end the event there
+            target.RegisterCallback<PointerDownEvent>(OnPress, TrickleDown.TrickleDown);
+            target.RegisterCallback<PointerUpEvent>(OnRelease, TrickleDown.TrickleDown);
+            target.RegisterCallback<PointerCancelEvent>(OnLeave, TrickleDown.TrickleDown);
         }
 
         protected override void UnregisterCallbacksFromTarget()
@@ -63,7 +67,9 @@ namespace HootonHeroics.DesignSystem
             target.UnregisterCallback<FocusOutEvent>(OnLeave);
             target.UnregisterCallback<DetachFromPanelEvent>(OnLeave);
             target.UnregisterCallback<KeyDownEvent>(OnKey);
-            target.UnregisterCallback<PointerDownEvent>(OnLeave);
+            target.UnregisterCallback<PointerDownEvent>(OnPress, TrickleDown.TrickleDown);
+            target.UnregisterCallback<PointerUpEvent>(OnRelease, TrickleDown.TrickleDown);
+            target.UnregisterCallback<PointerCancelEvent>(OnLeave, TrickleDown.TrickleDown);
             Hide();
         }
 
@@ -76,6 +82,40 @@ namespace HootonHeroics.DesignSystem
         private void OnLeave(EventBase e)
         {
             Hide();
+        }
+
+        private void OnPress(PointerDownEvent e)
+        {
+            Hide();
+            if (IsFinger(e.pointerType))
+            {
+                var pointer = e.pointerId;
+                pending = target.schedule.Execute(() => ShowHeld(pointer)).StartingIn(DelayMs);
+            }
+        }
+
+        private void OnRelease(PointerUpEvent e)
+        {
+            if (IsFinger(e.pointerType))
+            {
+                Hide();
+            }
+        }
+
+        /// A finger or a pen has no hover before it presses, so a hold stands in for one.
+        internal static bool IsFinger(string pointerType)
+        {
+            return pointerType == PointerType.touch || pointerType == PointerType.pen;
+        }
+
+        /// Shows the label under a held finger, and lets go of the press so that lifting the finger does not also click.
+        internal void ShowHeld(int pointer)
+        {
+            Show();
+            if (IsShowing && target.HasPointerCapture(pointer))
+            {
+                target.ReleasePointer(pointer);
+            }
         }
 
         private void OnKey(KeyDownEvent e)
