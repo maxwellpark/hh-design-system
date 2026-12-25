@@ -1,6 +1,10 @@
 # Changelog
 
 ## [Unreleased]
+- `HHTooltip` works on a touch screen: it shows once a finger or pen has rested on its target for the
+  delay, hides when it lifts, and that lift does not click. Before, a press always hid it.
+- `HHWebPage.MarkReady()` in Unity and `hh_web_page.gd`'s `mark_ready()` in Godot tell a web build's page
+  that the game can be used, which shipwright's `web-check --ready-marker` waits for.
 - `Tools~/mcp/server.mjs`: a read-only MCP server so an AI coding agent can list the controls, read
   one's reference, get each theme's tokens, check a colour pair's contrast and check UXML against
   the reference. The README shows how to register it in Claude Code, Codex and Cursor. The parsing

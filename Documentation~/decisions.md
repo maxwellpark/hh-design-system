@@ -1,5 +1,8 @@
 # Decisions
 
+- Default 2026-12-25 [needs-review]: on a touch screen a tooltip shows after the finger has rested for the same 500ms, and
+  the lift does not click. Why: a finger cannot hover, and one that is reading a delete button should not press it. To
+  change: `HHTooltip.ShowHeld`. On an `HHHoldButton` the hold would be let go, so don't give one a tooltip.
 - Default 2026-11-26 [reviewed 2026-12-02]: Unity 6 (6000.0) is the minimum. Why: `[UxmlElement]` replaced
   `UxmlFactory`, which Unity 6 deprecates. To change: keep
   both registration styles behind `#if UNITY_6000_0_OR_NEWER` and set `"unity"` back.

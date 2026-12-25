@@ -1,6 +1,7 @@
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.UIElements;
+using PointerType = UnityEngine.UIElements.PointerType;
 
 namespace HootonHeroics.DesignSystem.Tests
 {
@@ -50,6 +51,19 @@ namespace HootonHeroics.DesignSystem.Tests
 
             target.RemoveManipulator(tooltip);
             Assert.That(tooltip.IsShowing, Is.False);
+        }
+
+        [Test]
+        public void AFingerOrAPenHoldsWhereAMouseHovers()
+        {
+            Assert.That(HHTooltip.IsFinger(PointerType.touch), Is.True);
+            Assert.That(HHTooltip.IsFinger(PointerType.pen), Is.True);
+            Assert.That(HHTooltip.IsFinger(PointerType.mouse), Is.False);
+
+            var (_, target, tooltip) = Setup("Settings");
+            tooltip.ShowHeld(PointerId.touchPointerIdBase);
+            Assert.That(tooltip.IsShowing, Is.True);
+            Assert.That(target.HasPointerCapture(PointerId.touchPointerIdBase), Is.False);
         }
 
         [Test]

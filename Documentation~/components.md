@@ -314,7 +314,7 @@ The corner that holds toasts. `Show(text, tone, seconds, actionLabel, onAction)`
 
 ## HHTooltip
 
-A manipulator, not an element: `element.AddManipulator(new HHTooltip("Save"))`. Without text it shows the element's `tooltip`. It shows after a hover or focus delay (500 ms by default), draws below the element, left-aligned with a 4 px gap, or above it near the bottom of the document and shifted left near its right edge, in the document just under the panel root so the HH stylesheets reach it, and hides on click, Escape, pointer leave, blur or detach.
+A manipulator, not an element: `element.AddManipulator(new HHTooltip("Save"))`. Without text it shows the element's `tooltip`. It shows after a hover or focus delay (500 ms by default), draws below the element, left-aligned with a 4 px gap, or above it near the bottom of the document and shifted left near its right edge, in the document just under the panel root so the HH stylesheets reach it, and hides on click, Escape, pointer leave, blur or detach. On a touch screen it shows once a finger has rested on the element for the same delay, hides when the finger lifts, and that lift does not click; a quick tap clicks as usual.
 
 - **Classes:** `.hh-tooltip`
 - **States:** Shown while hovered or focused; `IsShowing` reports it.
